@@ -1,16 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { Volume2, VolumeX } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
-import { buildImageKitUrl } from "@/lib/imagekit";
+import { EDITORIAL_MEDIA } from "@/lib/constants";
 
-const HERO_VIDEO_URL =
-  "https://ik.imagekit.io/Tradelyzetech/tradelyze/editorial/hero-atelier-emerald.mp4";
-
-const HERO_POSTER_URL =
-  "https://ik.imagekit.io/Tradelyzetech/tradelyze/editorial/hero-atelier-emerald-poster.jpg";
+const HERO_VIDEO_URL = EDITORIAL_MEDIA.heroVideo;
+const HERO_POSTER_URL = EDITORIAL_MEDIA.heroPoster;
 
 // Exact 1920x1080 region covering the bottom-right corner mark with radial feather margin
 const PATCH_X = 1692;
@@ -21,6 +17,7 @@ const PATCH_H = 94;
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const patchPaintedRef = useRef(false);
   const [isMuted, setIsMuted] = useState(true);
   const [coverVisible, setCoverVisible] = useState(true);
 
@@ -57,9 +54,9 @@ export function Hero() {
         PATCH_H / 2,
         PATCH_W * 0.5
       );
-      grad.addColorStop(0, "rgba(7, 37, 27, 0.98)");
-      grad.addColorStop(0.7, "rgba(7, 37, 27, 0.90)");
-      grad.addColorStop(1, "rgba(7, 37, 27, 0)");
+      grad.addColorStop(0, "rgba(22, 8, 18, 0.98)");
+      grad.addColorStop(0.7, "rgba(22, 8, 18, 0.90)");
+      grad.addColorStop(1, "rgba(22, 8, 18, 0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, PATCH_W, PATCH_H);
     };
@@ -168,20 +165,20 @@ export function Hero() {
         paintFallbackSatin();
       }
 
+      patchPaintedRef.current = true;
+
       if (!video.paused && !cancelled) {
         setCoverVisible(false);
       }
     };
 
-    const videoWithCallback = video as HTMLVideoElement & {
-      requestVideoFrameCallback?: (cb: () => void) => number;
-      cancelVideoFrameCallback?: (id: number) => void;
-    };
-
     const scheduleNextFrame = () => {
       if (cancelled) return;
-      if (typeof videoWithCallback.requestVideoFrameCallback === "function") {
-        vfcId = videoWithCallback.requestVideoFrameCallback(() => {
+      const vidWithVfc = video as HTMLVideoElement & {
+        requestVideoFrameCallback?: (cb: () => void) => number;
+      };
+      if (typeof vidWithVfc.requestVideoFrameCallback === "function") {
+        vfcId = vidWithVfc.requestVideoFrameCallback(() => {
           renderPatchFrame();
           scheduleNextFrame();
         });
@@ -219,11 +216,14 @@ export function Hero() {
       video.removeEventListener("seeked", handleFrameReady);
       window.removeEventListener("resize", syncOverlayBox);
       resizeObserver?.disconnect();
+      const vidWithCancel = video as HTMLVideoElement & {
+        cancelVideoFrameCallback?: (id: number) => void;
+      };
       if (
         vfcId !== null &&
-        typeof videoWithCallback.cancelVideoFrameCallback === "function"
+        typeof vidWithCancel.cancelVideoFrameCallback === "function"
       ) {
-        videoWithCallback.cancelVideoFrameCallback(vfcId);
+        vidWithCancel.cancelVideoFrameCallback(vfcId);
       }
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
@@ -242,42 +242,36 @@ export function Hero() {
     }
   };
 
-  const optimizedPoster = buildImageKitUrl(HERO_POSTER_URL, {
-    width: 1920,
-    quality: 85,
-  });
-
   return (
     <section
       aria-label={`${BRAND_CONFIG.name} Atelier Film`}
-      className="relative w-full overflow-hidden bg-velvet-noir select-none"
+      className="relative w-full bg-velvet-noir overflow-hidden select-none"
     >
       <video
         ref={videoRef}
         src={HERO_VIDEO_URL}
-        poster={optimizedPoster}
+        poster={HERO_POSTER_URL}
         crossOrigin="anonymous"
         autoPlay
         muted={isMuted}
         loop
         playsInline
         preload="auto"
-        className="block w-full aspect-video md:aspect-auto md:h-[calc(100svh-104px)] md:min-h-[540px] md:max-h-[820px] object-cover object-center"
+        className="w-full aspect-video md:aspect-auto md:h-[calc(100svh-104px)] md:min-h-[540px] md:max-h-[820px] block object-cover object-center"
       />
 
-      {/* Clean SSR poster shield covering video before hydration & first canvas patch */}
+      {/* Clean SSR poster shield covering video before React hydration & first canvas patch */}
       {coverVisible ? (
-        <Image
-          src={optimizedPoster}
-          alt={`${BRAND_CONFIG.name} fine lab-grown diamond jewelry`}
-          fill
-          priority
-          sizes="100vw"
-          className="pointer-events-none z-10 object-cover object-center"
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={HERO_POSTER_URL}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 w-full h-full object-cover object-center"
         />
       ) : null}
 
-      {/* Real-time feathered patch aligned pixel-accurately above video */}
+      {/* Real-time feathered satin patch aligned pixel-accurately above video */}
       <canvas
         ref={canvasRef}
         width={PATCH_W}
@@ -290,16 +284,16 @@ export function Hero() {
         type="button"
         onClick={handleToggleAudio}
         aria-label={isMuted ? "Unmute hero video" : "Mute hero video"}
-        className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full border border-pure-white/35 bg-velvet-noir/80 px-3.5 py-2 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-pure-white backdrop-blur-md shadow-lg transition-colors hover:bg-plum-noir"
+        className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 z-30 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-velvet-noir/75 hover:bg-velvet-noir/95 backdrop-blur-md border border-pure-white/40 text-pure-white font-inter text-[10px] sm:text-[11px] uppercase tracking-[1.6px] transition-colors shadow-lg"
       >
         {isMuted ? (
           <>
-            <VolumeX className="h-3.5 w-3.5" />
+            <VolumeX className="w-3.5 h-3.5 text-pure-white" />
             <span>Unmute</span>
           </>
         ) : (
           <>
-            <Volume2 className="h-3.5 w-3.5" />
+            <Volume2 className="w-3.5 h-3.5 text-pure-white" />
             <span>Mute</span>
           </>
         )}

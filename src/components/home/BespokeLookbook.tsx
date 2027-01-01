@@ -1,92 +1,143 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { CATALOG_MEDIA, EDITORIAL_MEDIA } from "@/lib/constants";
+import { ArrowRight, Compass, Gem, Calendar } from "lucide-react";
+import { BRAND_CONFIG } from "@/config/brand";
+import { EDITORIAL_MEDIA } from "@/lib/constants";
 import { MediaImage } from "@/components/media/MediaImage";
+
+const BESPOKE_PATHWAYS = [
+  {
+    number: "01",
+    icon: Compass,
+    title: "Design Your Own Ring",
+    description:
+      "Pair your ideal diamond cut, carat weight, and 14K, 18K, or Platinum mounting with our bespoke studio team.",
+    href: "/custom-order",
+    cta: "Start Bespoke Inquiry",
+  },
+  {
+    number: "02",
+    icon: Gem,
+    title: "Matched Bridal Silhouettes",
+    description:
+      "Flush-fitting cathedral solitaires and micro-pavé bands crafted together for effortless daily alignment.",
+    href: "/shop?category=sets",
+    cta: "Explore Bridal Sets",
+  },
+  {
+    number: "03",
+    icon: Calendar,
+    title: "Private Virtual Concierge",
+    description:
+      "Receive guided IGI/GIA stone recommendations, carat proportions, and US & CA ring sizing advice one-on-one.",
+    href: "/contact",
+    cta: "Connect with Concierge",
+  },
+] as const;
 
 export function BespokeLookbook() {
   return (
-    <section className="w-full bg-velvet-noir text-pure-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 xl:px-10 border-y border-pure-white/10">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-        {/* Left Copy */}
-        <div className="lg:col-span-5 space-y-6">
-          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-pure-white/65">
-            Bridal &amp; Bespoke Lookbook
-          </p>
-          <h2 className="font-serif text-4xl sm:text-5xl font-light leading-[1.08]">
-            One-of-One Pieces,
-            <br />
-            <span className="italic">Designed Around You</span>
-          </h2>
-          <p className="max-w-md text-sm leading-relaxed text-pure-white/75">
-            From your initial inspiration photo to photorealistic 3D CAD
-            renders and microscopic hand setting — our jewelers craft heirloom
-            solitaires and bridal suites tailored precisely to your vision.
-          </p>
-          <div className="grid grid-cols-2 gap-4 pt-2">
-            {[
-              { num: "01", title: "Stone Selection", note: "Curated IGI/GIA stones" },
-              { num: "02", title: "3D CAD Approval", note: "Preview before casting" },
-              { num: "03", title: "Master Setting", note: "Micro-pavé precision" },
-              { num: "04", title: "Insured Air", note: "Doorstep US & CA" },
-            ].map((s) => (
-              <div key={s.num} className="border border-pure-white/15 p-4">
-                <p className="font-serif text-xl text-pure-white/60">{s.num}</p>
-                <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em]">
-                  {s.title}
-                </p>
-                <p className="mt-0.5 text-xs text-pure-white/65">{s.note}</p>
-              </div>
-            ))}
+    <section className="w-full bg-velvet-noir text-pure-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-y border-pure-white/20 select-none overflow-hidden">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        {/* Left Editorial Narrative & Pathways */}
+        <div className="lg:col-span-6">
+          <div className="inline-flex items-center gap-2.5 bg-plum-noir border border-pure-white/30 px-3.5 py-1.5 mb-6">
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-pure-white"
+              aria-hidden="true"
+            />
+            <span className="font-inter text-[10px] uppercase tracking-[0.22em] text-pearl font-medium">
+              Bespoke Atelier &amp; Private Styling
+            </span>
           </div>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Link
-              href="/custom-order"
-              className="inline-flex items-center gap-2 bg-pure-white px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-velvet-noir hover:bg-pearl transition-colors"
-            >
-              <span>Start Custom Order</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/our-craft"
-              className="border border-pure-white/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-pure-white hover:bg-pure-white/10 transition-colors"
-            >
-              Our Craft
-            </Link>
+
+          <h2 className="font-cormorant text-[40px] sm:text-[50px] lg:text-[56px] leading-[1.04] font-normal text-pure-white tracking-tight">
+            Crafted for Milestones.
+            <span className="block italic text-pearl/85 mt-1">
+              Tailored to Your Vision.
+            </span>
+          </h2>
+
+          <p className="font-inter font-light text-[14.5px] sm:text-[15.5px] leading-[1.75] text-pearl/80 max-w-xl mt-5">
+            From custom engagement rings built around an IGI-certified center
+            stone to matched bridal stacks, every {BRAND_CONFIG.name} piece is
+            finished to order in recycled solid gold and 950 platinum.
+          </p>
+
+          {/* 3 Architectural Pathways */}
+          <div className="mt-9 border-t border-pure-white/10 divide-y divide-pure-white/10">
+            {BESPOKE_PATHWAYS.map((pathway) => {
+              const Icon = pathway.icon;
+              return (
+                <Link
+                  key={pathway.number}
+                  href={pathway.href}
+                  className="group py-5 flex items-start justify-between gap-5 transition-colors hover:bg-pure-white/[0.03] px-2 -mx-2"
+                >
+                  <div className="flex items-start gap-4">
+                    <span className="font-cormorant text-[22px] text-pure-white/80 leading-none pt-0.5">
+                      {pathway.number}
+                    </span>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <Icon className="w-4 h-4 text-pure-white/85 stroke-[1.5]" />
+                        <h3 className="font-cormorant text-[23px] font-normal text-pure-white group-hover:text-pearl transition-colors">
+                          {pathway.title}
+                        </h3>
+                      </div>
+                      <p className="font-inter font-light text-[13px] text-pearl/65 leading-[1.6] mt-1 max-w-md">
+                        {pathway.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 font-inter text-[10.5px] uppercase tracking-[1.6px] text-pure-white shrink-0 pt-1.5 group-hover:translate-x-1 transition-transform">
+                    {pathway.cta}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
 
-        {/* Right Editorial Image Collage */}
-        <div className="lg:col-span-7 grid grid-cols-2 gap-4">
-          <div className="relative aspect-[4/5] w-full overflow-hidden border border-pure-white/15">
-            <MediaImage
-              src={CATALOG_MEDIA.p10Bridal1}
-              alt="Signature bridal diamond suite"
-              fill
-              sizes="(max-width: 1024px) 50vw, 30vw"
-              transformWidth={900}
-              className="object-cover"
-            />
-          </div>
-          <div className="grid grid-rows-2 gap-4">
-            <div className="relative w-full overflow-hidden border border-pure-white/15">
-              <MediaImage
-                src={EDITORIAL_MEDIA.craftSettingMacro}
-                alt="Master diamond hand setting"
-                fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                transformWidth={760}
-                className="object-cover"
-              />
-            </div>
-            <div className="relative w-full overflow-hidden border border-pure-white/15">
+        {/* Right Editorial Layered Lookbook Composition */}
+        <div className="lg:col-span-6 relative">
+          <div className="relative lg:pl-8">
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-pure-white/25 bg-plum-noir">
               <MediaImage
                 src={EDITORIAL_MEDIA.aboutWear}
-                alt="Lab-grown diamond jewelry worn"
+                alt={`Editorial model wearing ${BRAND_CONFIG.name} lab-grown diamond jewelry`}
                 fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                transformWidth={760}
-                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                transformWidth={1000}
+                className="object-cover object-center"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-velvet-noir/70 via-transparent to-transparent pointer-events-none" />
+            </div>
+
+            {/* Secondary Inset Atelier Craft Frame */}
+            <div className="hidden sm:block sm:w-[48%] lg:w-[46%] mt-5 sm:mt-0 sm:absolute sm:-bottom-6 sm:left-0 bg-plum-noir border border-pure-white/35 p-2 shadow-[0_24px_48px_rgba(0,0,0,0.45)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden">
+                <MediaImage
+                  src={EDITORIAL_MEDIA.craftFinishedArtistry}
+                  alt={`Mirror-polished solid gold diamond setting crafted by ${BRAND_CONFIG.name}`}
+                  fill
+                  sizes="420px"
+                  transformWidth={640}
+                  className="object-cover"
+                />
+              </div>
+              <div className="px-2 pt-2.5 pb-1 flex items-center justify-between">
+                <span className="font-inter text-[10px] uppercase tracking-[1.6px] text-pearl">
+                  Hand-Set Architecture
+                </span>
+                <Link
+                  href="/our-craft"
+                  className="font-inter text-[10px] uppercase tracking-[1.4px] text-pure-white hover:text-pearl underline underline-offset-4"
+                >
+                  Studio Craft
+                </Link>
+              </div>
             </div>
           </div>
         </div>

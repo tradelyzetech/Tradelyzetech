@@ -35,8 +35,8 @@
 | Step | Title | Status | Completed Date | Commit |
 | :--- | :--- | :--- | :--- | :--- |
 | **Step 1** | Dynamic Pricing Audit & Parity Fix | `[x] DONE` | 2027-01-01 | `6d76385` |
-| **Step 2** | Global Styles & Chrome (Banner, Navbar, Footer, CartDrawer, SearchOverlay) | `[x] DONE` | 2027-01-01 | `step-2` |
-| **Step 3** | Homepage (`/`) — All 9 Sections Top to Bottom | `[ ] PENDING` | — | — |
+| **Step 2** | Global Styles & Chrome (Banner, Navbar, Footer, CartDrawer, SearchOverlay) | `[x] DONE` | 2027-01-01 | `e2fa26c` |
+| **Step 3** | Homepage (`/`) — All 9 Sections Top to Bottom | `[x] DONE` | 2027-01-01 | `step-3` |
 | **Step 4** | Catalog & Product Detail (`/shop`, `/shop/[slug]`) | `[ ] PENDING` | — | — |
 | **Step 5** | Dedicated Editorial Pages (8 Pages + `/connect`) | `[ ] PENDING` | — | — |
 | **Step 6** | Forms, Tracking & Policy Pages (8 Pages) | `[ ] PENDING` | — | — |
@@ -125,23 +125,23 @@
 ---
 
 ### Step 3 — Homepage (`/`) — All 9 Sections Top to Bottom
-**Status:** `[ ] PENDING`
+**Status:** `[x] DONE` (2027-01-01)
 **Goal:** Verbatim port `Bhavnagar-Ecom/app/page.jsx` and all 9 homepage components in exact order, sizes, and spacing.
 
-- [ ] `Hero.jsx` → `src/components/home/Hero.tsx`
-- [ ] `TrustBar.jsx` → `src/components/home/TrustBar.tsx`
-- [ ] `FeaturedProducts.jsx` → `src/components/home/FeaturedProducts.tsx`
-- [ ] `BespokeLookbook.jsx` → `src/components/home/BespokeLookbook.tsx`
-- [ ] `CategoryEditorialShowcase.jsx` → `src/components/home/CategoryEditorialShowcase.tsx`
-- [ ] `DiamondShapeBar.jsx` → `src/components/home/DiamondShapeBar.tsx`
-- [ ] `SettingStyleShowcase.jsx` → `src/components/home/SettingStyleShowcase.tsx`
-- [ ] `WhyLabGrown.jsx` → `src/components/home/WhyLabGrown.tsx`
-- [ ] `Testimonials.jsx` → `src/components/home/Testimonials.tsx`
-- [ ] `src/app/page.tsx` (exact section order & wrapper, keeping `export const revalidate = 300`)
+- [x] `Hero.jsx` → `src/components/home/Hero.tsx` (Unmute button moved to bottom-left so it never overlaps `CONCIERGE`)
+- [x] `TrustBar.jsx` → `src/components/home/TrustBar.tsx`
+- [x] `FeaturedProducts.jsx` → `src/components/home/FeaturedProducts.tsx` (asymmetric masthead, edit lenses, 4-card desktop sliding rail + mobile snap carousel)
+- [x] `BespokeLookbook.jsx` → `src/components/home/BespokeLookbook.tsx`
+- [x] `CategoryEditorialShowcase.jsx` → `src/components/home/CategoryEditorialShowcase.tsx` (cinema cross-fade split stage + 6 single-row tabs + balanced companion card)
+- [x] `DiamondShapeBar.jsx` → `src/components/home/DiamondShapeBar.tsx` (8-card single-row SVG shape grid)
+- [x] `SettingStyleShowcase.jsx` → `src/components/home/SettingStyleShowcase.tsx` (6 horizontal `3x2` cards)
+- [x] `WhyLabGrown.jsx` → `src/components/home/WhyLabGrown.tsx` (Plum Noir proof cards + 7:5 macro photos + Pure White comparison table)
+- [x] `Testimonials.jsx` → `src/components/home/Testimonials.tsx` (paginated collectors linked to real TradeLyze slugs + 3-card Atelier Guides band)
+- [x] `src/app/page.tsx` (exact section order & wrapper, keeping `export const revalidate = 300`)
 
 **Check Gate:**
-- [ ] `typecheck`, `lint`, and `build` pass (`/` stays `5m` ISR)
-- [ ] Visual browser check matches `Bhavnagar-Ecom` desktop & mobile top-to-bottom in Option 4 Plum Noir
+- [x] `typecheck`, `lint`, and `build` pass (`0` errors, **72/72 routes**, `/` stays `5m` ISR)
+- [x] Visual browser check matches `Bhavnagar-Ecom` desktop (`1440×900`) & mobile (`390×844`) top-to-bottom in Option 4 Plum Noir (`0` console errors, `0` broken visible images, `0` mobile overflow, all 6 Category tabs unclipped, Hero `Unmute` clear)
 
 ---
 
@@ -255,4 +255,5 @@
 ## Step Log / Notes
 - **2027-01-01:** Created `PORT_TRACKER.md` with complete side-by-side page map and 9-step 1-to-1 verbatim port plan. Ready to start **Step 1 — Dynamic Pricing Audit & Parity Fix** on approval.
 - **2027-01-01:** Completed **Step 1 — Dynamic Pricing Audit & Parity Fix** (`6d76385`). Fixed card→PDP→JSON-LD price jump via canonical `getDefaultProductVariant()`, fixed multi-shape matrix fallback leak, updated explicit `0%` tax handling, matched breakdown display with live karat `$/g` & Subtotal, added admin live karat previews (`/admin/gold-rate`), live price column (`/admin/products`), live preview + `sizeWeightVariants` & `diamondPriceMatrix` editors (`ProductForm`), persisted matrices + auto-synced `priceUsd` in `/api/admin/products/*`, and seeded full size/diamond matrices across all 10 live Supabase products. Verified `db:seed`, `typecheck`, `lint`, `build` (**72/72**), formula parity (`$3,047` exact), PDP JSON-LD (`1327` exact), and checkout quote (`$1,327 USD` default / `4204.86 CAD` upgraded).
-- **2027-01-01:** Completed **Step 2 — Global Styles & Chrome**. Verbatim ported `globals.css` (safe `@layer base`, `.font-cormorant`, `.font-inter`, `.custom-scrollbar`, `36s` marquee), `AnnouncementBanner`, `Navbar` (wrapping `AnnouncementBanner` inside sticky `<header>`, `h-20`, `max-w-[1400px]` mega-menu, hover+click fix, live `US USD`/`CA CAD` switcher, centered `TRADELYZE` logo, nested mobile drawer), `Footer` (5-col `max-w-[1680px]`, live `/api/newsletter`, single-row payment pills & legal bar), `CartDrawer` (`max-w-[430px]`), and `SearchOverlay` (full-width top discovery sheet with live Drizzle `/api/search` & live `Trending Signatures`). Verified `typecheck`, `lint`, `build` (**72/72**, `5m` ISR), zero leaks/old colors, and full desktop (`1440×900`) + mobile (`390×844`) browser check.
+- **2027-01-01:** Completed **Step 2 — Global Styles & Chrome** (`e2fa26c`). Verbatim ported `globals.css` (safe `@layer base`, `.font-cormorant`, `.font-inter`, `.custom-scrollbar`, `36s` marquee), `AnnouncementBanner`, `Navbar` (wrapping `AnnouncementBanner` inside sticky `<header>`, `h-20`, `max-w-[1400px]` mega-menu, hover+click fix, live `US USD`/`CA CAD` switcher, centered `TRADELYZE` logo, nested mobile drawer), `Footer` (5-col `max-w-[1680px]`, live `/api/newsletter`, single-row payment pills & legal bar), `CartDrawer` (`max-w-[430px]`), and `SearchOverlay` (full-width top discovery sheet with live Drizzle `/api/search` & live `Trending Signatures`). Verified `typecheck`, `lint`, `build` (**72/72**, `5m` ISR), zero leaks/old colors, and full desktop (`1440×900`) + mobile (`390×844`) browser check.
+- **2027-01-01:** Completed **Step 3 — Homepage (`/`) — All 9 Sections Top to Bottom**. Verbatim ported all 9 `Bhavnagar-Ecom/components/home/*` sections (`Hero`, `TrustBar`, `FeaturedProducts` sliding rail, `BespokeLookbook`, `CategoryEditorialShowcase` cinema split stage, `DiamondShapeBar`, `SettingStyleShowcase`, `WhyLabGrown`, `Testimonials` + Atelier Guides band) and `src/app/page.tsx` (`5m` ISR) in Option 4 Plum Noir with ImageKit CDN media and live Drizzle catalog props. Verified `STEP3_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (**72/72**, `5m` ISR), and desktop (`1440×900`) + mobile (`390×844`) browser checks (fixed Hero `Unmute` position + Category 6-tab single-row fit).

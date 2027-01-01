@@ -1,7 +1,6 @@
 import {
-  getActiveCollections,
   getAllActiveProducts,
-  getVisibleSettingStyles,
+  getFeaturedProducts,
 } from "@/lib/catalog";
 import { Hero } from "@/components/home/Hero";
 import { TrustBar } from "@/components/home/TrustBar";
@@ -16,39 +15,38 @@ import { Testimonials } from "@/components/home/Testimonials";
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const [products, collections, settingStyles] = await Promise.all([
+  const [featuredProducts, allProducts] = await Promise.all([
+    getFeaturedProducts(8),
     getAllActiveProducts(),
-    getActiveCollections(),
-    getVisibleSettingStyles(),
   ]);
 
   return (
-    <div className="bg-pure-white text-ink">
-      {/* 1. Full-Bleed Atelier Film (ImageKit CDN + Backup Poster) */}
+    <div className="min-h-svh flex flex-col bg-pure-white">
+      {/* 1. Editorial Hero */}
       <Hero />
 
       {/* 2. Imperial Plum Noir Provenance Strip */}
       <TrustBar />
 
-      {/* 3. Signature Collection with Interactive Edit Lenses & Metal Swatches */}
-      <FeaturedProducts products={products} />
+      {/* 3. Signature Collection with Edit Lenses & Sliding Carousel */}
+      <FeaturedProducts products={featuredProducts} />
 
       {/* 4. Velvet Noir High-Contrast Bespoke & Bridal Lookbook */}
       <BespokeLookbook />
 
-      {/* 5. Cool Pearl Editorial Category Gallery */}
-      <CategoryEditorialShowcase collections={collections} />
+      {/* 5. Pearl Editorial Category Cinema Stage */}
+      <CategoryEditorialShowcase products={allProducts} />
 
-      {/* 6. Sculpted Diamond Shapes (12 Silhouettes) */}
+      {/* 6. Sculpted Diamond Shapes */}
       <DiamondShapeBar />
 
-      {/* 7. Architectural Setting Styles (ImageKit Studio Cards) */}
-      <SettingStyleShowcase styles={settingStyles} />
+      {/* 7. Architectural Setting Styles */}
+      <SettingStyleShowcase />
 
       {/* 8. Imperial Plum Noir "Why Lab-Grown?" & Certification Proof */}
       <WhyLabGrown />
 
-      {/* 9. Verified USA & Canada Collector Stories + Concierge Gateway */}
+      {/* 9. Verified US & CA Collector Stories & Concierge Gateway */}
       <Testimonials />
     </div>
   );
