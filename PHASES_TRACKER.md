@@ -10,7 +10,7 @@
 | Phase | Name | Status | Completed Date |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Brand, Business & Stack Lock | `[x] DONE` | 2027-01-01 |
-| **Phase 1** | Accounts & Clean Foundation Setup | `[ ] PENDING` | — |
+| **Phase 1** | Accounts & Clean Foundation Setup | `[~] IN PROGRESS` | — |
 | **Phase 2** | Database Schema & Drizzle ORM | `[ ] PENDING` | — |
 | **Phase 3** | ImageKit CDN, Auth & Security Baseline | `[ ] PENDING` | — |
 | **Phase 4** | Core Layout, Design System & Currency/WhatsApp | `[ ] PENDING` | — |
@@ -39,29 +39,32 @@
 ---
 
 ## Phase 1 — Accounts & Clean Foundation Setup
-**Status:** `[ ] PENDING`
+**Status:** `[~] IN PROGRESS`
 **Goal:** Set up a brand-new, clean, type-safe project connected to your new GitHub repo, Vercel project, and fresh Supabase project.
 
 **What You Need to Provide:**
-- New Supabase project URL + Anon Key + Service Role Key + Postgres `DATABASE_URL` *(never reuse `Bhavnagar-Ecom` keys)*
-- Confirm target GitHub repo (create/connect) & Vercel project
+- Push commit `cb64b69` to `https://github.com/tradelyzetech/Tradelyzetech.git` (via GitHub Desktop)
+- Grant Vercel's GitHub App access to `tradelyzetech` org so `tradelyze-ecommerce` auto-deploys on push (currently Vercel only sees `dipak08v14`)
+- Add the **Supabase** plugin OR create a new Supabase project & share URL / Anon Key / Service Role Key / Postgres `DATABASE_URL` *(never reuse `Bhavnagar-Ecom` keys)*
 
 **Tasks:**
-- [ ] Initialize fresh **Next.js (latest, App Router) + TypeScript + Tailwind CSS (latest)** project
-- [ ] Configure ESLint, TypeScript strict settings, and clean folder structure (`src/app`, `src/components`, `src/db`, `src/lib`, `src/config`)
-- [ ] Create centralized config files:
-  - [ ] `src/config/brand.ts` (working name `TradeLyze`, placeholder contact/socials/domain via env)
-  - [ ] `src/config/currency.ts` (`USD` for USA, `CAD` for Canada, symbols & formatting)
-- [ ] Create clean `.env.example` (documented, no secrets) and `.env.local` (gitignored — never create `env.txt`)
-- [ ] Verify `.gitignore` covers `.env*`, build outputs, and temp files
-- [ ] Connect new **GitHub** repo and push initial clean foundation
-- [ ] Connect **Vercel** project and add preview environment variables
-- [ ] Confirm empty `vercel.json` is not needed (or only add necessary settings)
+- [x] Initialize fresh **Next.js 16.5.3 (App Router) + React 19.3.1 + TypeScript 5.9 + Tailwind CSS 4.3.5** project
+- [x] Configure ESLint, TypeScript strict settings, and clean folder structure (`src/app`, `src/config`)
+- [x] Create centralized config files:
+  - [x] `src/config/brand.ts` (working name `TradeLyze`, placeholder contact/socials/domain via env)
+  - [x] `src/config/currency.ts` (`USD` for USA, `CAD` for Canada, symbols & formatting)
+- [x] Create clean `.env.example` (documented, no secrets) — `.env.local` pending Supabase keys
+- [x] Verify `.gitignore` covers `.env*`, `env.txt`, build outputs, and temp files
+- [x] Initial local git commit created (`cb64b69` on `main`)
+- [ ] Push to GitHub `origin main` (`https://github.com/tradelyzetech/Tradelyzetech.git`) & link to Vercel project
+- [x] Create fresh **Vercel** project `tradelyze-ecommerce` (`prj_Adfe3g3GFi6wSQzVD7iF446jXMT7`) & deploy live (`https://tradelyze-ecommerce.vercel.app`)
+- [ ] Connect new **Supabase** project & set `.env.local` + Vercel environment variables
 
 **Check Gate:**
-- [ ] `npm run build` and TypeScript check pass with 0 errors
-- [ ] Live Vercel preview URL loads cleanly with `TradeLyze` placeholder page
-- [ ] No client brand strings (`iratva`, `Blush & Brilliance`, `Bhavnagar`) anywhere in repo
+- [x] `npm run typecheck`, `npm run lint`, and `npm run build` pass with 0 errors
+- [x] Live Vercel URL loads cleanly (`https://tradelyze-ecommerce.vercel.app` — `READY`)
+- [x] Zero client brand strings (`iratva`, `Blush & Brilliance`, `Bhavnagar`) in code or configs
+- [ ] GitHub ↔ Vercel auto-deploy linked & new Supabase project connected
 
 ---
 
@@ -274,4 +277,5 @@
 ---
 
 ## Phase Log / Notes
-- **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete. Waiting for user instruction to start Phase 1.
+- **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete.
+- **2027-01-01:** Phase 1 foundation built & verified (`next 16.5.3`, `react 19.3.1`, `tailwindcss 4.3.5`, TypeScript strict, ESLint clean, initial commit `cb64b69`). Created Vercel project `tradelyze-ecommerce` and deployed live to `https://tradelyze-ecommerce.vercel.app`. Waiting on GitHub push/link & new Supabase project connection to close Phase 1.
