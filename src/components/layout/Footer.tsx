@@ -141,7 +141,6 @@ export function Footer() {
             <div className="flex items-center gap-3 pt-1">
               <Link
                 href="/connect"
-                prefetch={false}
                 aria-label="Instagram & Social Channels"
                 className="w-9 h-9 rounded-full border border-pure-white/20 hover:border-pure-white hover:text-pure-white flex items-center justify-center text-pearl/80 transition-colors"
               >
@@ -151,7 +150,6 @@ export function Footer() {
               </Link>
               <Link
                 href="/connect"
-                prefetch={false}
                 aria-label="Pinterest"
                 className="w-9 h-9 rounded-full border border-pure-white/20 hover:border-pure-white hover:text-pure-white flex items-center justify-center text-pearl/80 transition-colors"
               >
@@ -161,7 +159,6 @@ export function Footer() {
               </Link>
               <Link
                 href="/connect"
-                prefetch={false}
                 aria-label="YouTube"
                 className="w-9 h-9 rounded-full border border-pure-white/20 hover:border-pure-white hover:text-pure-white flex items-center justify-center text-pearl/80 transition-colors"
               >
@@ -171,7 +168,6 @@ export function Footer() {
               </Link>
               <Link
                 href="/connect"
-                prefetch={false}
                 aria-label="Facebook"
                 className="w-9 h-9 rounded-full border border-pure-white/20 hover:border-pure-white hover:text-pure-white flex items-center justify-center text-pearl/80 transition-colors"
               >
@@ -418,7 +414,6 @@ export function Footer() {
                 </Link>
                 <Link
                   href="/connect"
-                  prefetch={false}
                   className="text-[11px] font-inter font-medium uppercase tracking-[1.5px] text-pearl/70 hover:text-pure-white transition-colors"
                 >
                   Social Hub

@@ -37,8 +37,8 @@
 | **Step 1** | Dynamic Pricing Audit & Parity Fix | `[x] DONE` | 2027-01-01 | `6d76385` |
 | **Step 2** | Global Styles & Chrome (Banner, Navbar, Footer, CartDrawer, SearchOverlay) | `[x] DONE` | 2027-01-01 | `e2fa26c` |
 | **Step 3** | Homepage (`/`) — All 9 Sections Top to Bottom | `[x] DONE` | 2027-01-01 | `1cd88f7` |
-| **Step 4** | Catalog & Product Detail (`/shop`, `/shop/[slug]`) | `[x] DONE` | 2027-01-01 | `step-4` |
-| **Step 5** | Dedicated Editorial Pages (8 Pages + `/connect`) | `[ ] PENDING` | — | — |
+| **Step 4** | Catalog & Product Detail (`/shop`, `/shop/[slug]`) | `[x] DONE` | 2027-01-01 | `072bf96` |
+| **Step 5** | Dedicated Editorial Pages (8 Pages + `/connect`) | `[x] DONE` | 2027-01-01 | *(this commit)* |
 | **Step 6** | Forms, Tracking & Policy Pages (8 Pages) | `[ ] PENDING` | — | — |
 | **Step 7** | Commerce & Account Pages (8 Pages) | `[ ] PENDING` | — | — |
 | **Step 8** | Admin Dashboard UI Polish | `[ ] PENDING` | — | — |
@@ -163,23 +163,23 @@
 ---
 
 ### Step 5 — Dedicated Editorial Pages (8 Pages + `/connect`)
-**Status:** `[ ] PENDING`
+**Status:** `[x] DONE` (2027-01-01)
 **Goal:** Replace generic `EditorialPageLayout` with each dedicated verbatim `Bhavnagar-Ecom` component.
 
-- [ ] `AboutExperience.jsx` → `/about`
-- [ ] `CraftShowcase.jsx` → `/our-craft`
-- [ ] `WhyLabGrownExperience.jsx` → `/why-lab-grown`
-- [ ] `DiamondEducationHub.jsx` → `/learn`
-- [ ] `CertificatePortal.jsx` → `/certificate`
-- [ ] `SizeGuideExperience.jsx` → `/size-guide`
-- [ ] `JewelryCareExperience.jsx` → `/care`
-- [ ] `OffersExperience.jsx` → `/offers` (keep `revalidate = 300`)
-- [ ] `app/connect/page.jsx` → `src/app/connect/page.tsx` (using `BRAND_CONFIG` links)
+- [x] `AboutExperience.jsx` → `/about`
+- [x] `CraftShowcase.jsx` → `/our-craft`
+- [x] `WhyLabGrownExperience.jsx` → `/why-lab-grown` (currency-aware via `useCurrency()`)
+- [x] `DiamondEducationHub.jsx` → `/learn`
+- [x] `CertificatePortal.jsx` → `/certificate`
+- [x] `SizeGuideExperience.jsx` → `/size-guide`
+- [x] `JewelryCareExperience.jsx` → `/care`
+- [x] `OffersExperience.jsx` → `/offers` (`revalidate = 300`, server-fetched products & `getActivePromoCodes()`, `/shop?collection=` links)
+- [x] `app/connect/page.jsx` → `src/app/connect/page.tsx` (using `BRAND_CONFIG` links; removed `prefetch={false}` in `Footer.tsx`)
 
 **Check Gate:**
-- [ ] `typecheck`, `lint`, and `build` pass
-- [ ] Visual browser check on all 9 pages matches `Bhavnagar-Ecom` layouts & info in Option 4 Plum Noir
-- [ ] Zero client-brand strings or un-mirrored Supabase URLs
+- [x] `typecheck`, `lint`, and `build` pass (`0` errors, `0` warnings, **73/73 routes**, all 9 Step 5 routes `5m` ISR)
+- [x] Visual browser check on all 9 pages matches `Bhavnagar-Ecom` layouts & interactive controls on desktop (`1440×900`) & mobile (`390×844`) in Option 4 Plum Noir (`0` console errors, `0` broken images, `0` horizontal overflow)
+- [x] Zero client-brand strings or un-mirrored Supabase URLs (`STEP5_CLEAN_SCAN: OK`)
 
 ---
 
@@ -257,4 +257,5 @@
 - **2027-01-01:** Completed **Step 1 — Dynamic Pricing Audit & Parity Fix** (`6d76385`). Fixed card→PDP→JSON-LD price jump via canonical `getDefaultProductVariant()`, fixed multi-shape matrix fallback leak, updated explicit `0%` tax handling, matched breakdown display with live karat `$/g` & Subtotal, added admin live karat previews (`/admin/gold-rate`), live price column (`/admin/products`), live preview + `sizeWeightVariants` & `diamondPriceMatrix` editors (`ProductForm`), persisted matrices + auto-synced `priceUsd` in `/api/admin/products/*`, and seeded full size/diamond matrices across all 10 live Supabase products. Verified `db:seed`, `typecheck`, `lint`, `build` (**72/72**), formula parity (`$3,047` exact), PDP JSON-LD (`1327` exact), and checkout quote (`$1,327 USD` default / `4204.86 CAD` upgraded).
 - **2027-01-01:** Completed **Step 2 — Global Styles & Chrome** (`e2fa26c`). Verbatim ported `globals.css` (safe `@layer base`, `.font-cormorant`, `.font-inter`, `.custom-scrollbar`, `36s` marquee), `AnnouncementBanner`, `Navbar` (wrapping `AnnouncementBanner` inside sticky `<header>`, `h-20`, `max-w-[1400px]` mega-menu, hover+click fix, live `US USD`/`CA CAD` switcher, centered `TRADELYZE` logo, nested mobile drawer), `Footer` (5-col `max-w-[1680px]`, live `/api/newsletter`, single-row payment pills & legal bar), `CartDrawer` (`max-w-[430px]`), and `SearchOverlay` (full-width top discovery sheet with live Drizzle `/api/search` & live `Trending Signatures`). Verified `typecheck`, `lint`, `build` (**72/72**, `5m` ISR), zero leaks/old colors, and full desktop (`1440×900`) + mobile (`390×844`) browser check.
 - **2027-01-01:** Completed **Step 3 — Homepage (`/`) — All 9 Sections Top to Bottom** (`1cd88f7`). Verbatim ported all 9 `Bhavnagar-Ecom/components/home/*` sections (`Hero`, `TrustBar`, `FeaturedProducts` sliding rail, `BespokeLookbook`, `CategoryEditorialShowcase` cinema split stage, `DiamondShapeBar`, `SettingStyleShowcase`, `WhyLabGrown`, `Testimonials` + Atelier Guides band) and `src/app/page.tsx` (`5m` ISR) in Option 4 Plum Noir with ImageKit CDN media and live Drizzle catalog props. Verified `STEP3_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (**72/72**, `5m` ISR), and desktop (`1440×900`) + mobile (`390×844`) browser checks (fixed Hero `Unmute` position + Category 6-tab single-row fit).
-- **2027-01-01:** Completed **Step 4 — Catalog & Product Detail (`/shop`, `/shop/[slug]`)**. Verbatim ported `ProductCard` (with shared `src/lib/wishlist.ts`, swatches, hover `Add to Bag`, `compact` prop wired into homepage sections), `ShopCatalogClient` + `/shop` (`5m` ISR, live snapshot strip, inline toolbar, 3/4-col density toggle, slide-out `Refine Selection` drawer), `ProductGallery` (vertical rail + lightbox zoom), `ProductConfigurator` (sticky gallery, Step 1 breakdown accordion, framed 3-step configurator, engraving popover, Find My Size modal, US/CA delivery estimator, Technical Dossier tabs, Velvet Noir Presentation Suite), `ProductReviews`, and `/shop/[slug]` (`5m` ISR + `Product` JSON-LD + Complete the Look). Verified `STEP4_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (**72/72**), and full browser pass (`$1,327` card === PDP initial → `$3,047` `18K`/`2.50 ct`/`US 8` → `CartDrawer` `$3,047`, ZIP `10001` estimate, `0` errors, `0` overflow).
+- **2027-01-01:** Completed **Step 4 — Catalog & Product Detail (`/shop`, `/shop/[slug]`)** (`072bf96`). Verbatim ported `ProductCard` (with shared `src/lib/wishlist.ts`, swatches, hover `Add to Bag`, `compact` prop wired into homepage sections), `ShopCatalogClient` + `/shop` (`5m` ISR, live snapshot strip, inline toolbar, 3/4-col density toggle, slide-out `Refine Selection` drawer), `ProductGallery` (vertical rail + lightbox zoom), `ProductConfigurator` (sticky gallery, Step 1 breakdown accordion, framed 3-step configurator, engraving popover, Find My Size modal, US/CA delivery estimator, Technical Dossier tabs, Velvet Noir Presentation Suite), `ProductReviews`, and `/shop/[slug]` (`5m` ISR + `Product` JSON-LD + Complete the Look). Verified `STEP4_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (**72/72**), and full browser pass (`$1,327` card === PDP initial → `$3,047` `18K`/`2.50 ct`/`US 8` → `CartDrawer` `$3,047`, ZIP `10001` estimate, `0` errors, `0` overflow).
+- **2027-01-01:** Completed **Step 5 — Dedicated Editorial Pages (8 Pages + `/connect`)**. Added `getActivePromoCodes()` to `src/lib/catalog.ts`; verbatim ported `AboutExperience`, `CraftShowcase`, `WhyLabGrownExperience` (with `useCurrency()`), `DiamondEducationHub`, `CertificatePortal`, `SizeGuideExperience`, `JewelryCareExperience`, `OffersExperience` (server-fetched `products` & `promos`, `5m` ISR, `/shop?collection=...`), and new `/connect` (removed `prefetch={false}` in `Footer.tsx`) in Option 4 Plum Noir with ImageKit CDN `EDITORIAL_MEDIA` and `BRAND_CONFIG`. Verified `STEP5_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (`0` errors/warnings, **73/73**, all 9 routes `5m` ISR), and full desktop (`1440×900`) + mobile (`390×844`) interactive browser pass. *(Minor polish logged for Step 9: marquee `X` fade mask, mobile `/learn` hero anchor truncation, mobile `/offers` budget pill visibility & floating Concierge FAB clearance.)*

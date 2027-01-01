@@ -6,6 +6,7 @@ import {
   homepageSettings,
   pricingConfig,
   products,
+  promoCodes,
   reviews,
   settingStyles,
   type Product,
@@ -91,6 +92,16 @@ export interface ReviewView {
   reviewText: string | null;
   isVerifiedPurchase: boolean;
   createdAt: string;
+}
+
+export interface PromoCodeView {
+  id: string;
+  code: string;
+  discountPercentage: number;
+  collectionName: string | null;
+  collectionSlug: string | null;
+  startDate: string | null;
+  endDate: string | null;
 }
 
 function parseColourOptions(raw: string[]): ColourSwatchOption[] {
@@ -351,6 +362,55 @@ export async function getProductBySlug(slug: string): Promise<ProductView | null
     return null;
   }
 }
+
+export const getActivePromoCodes = unstable_cache(
+  async (): Promise<PromoCodeView[]> => {
+    try {
+      const db = getDb();
+      const rows = await db
+        .select({
+          id: promoCodes.id,
+          code: promoCodes.code,
+          discountPercentage: promoCodes.discountPercentage,
+          collectionName: collections.name,
+          collectionSlug: collections.slug,
+          startDate: promoCodes.startDate,
+          endDate: promoCodes.endDate,
+        })
+        .from(promoCodes)
+        .leftJoin(collections, eq(promoCodes.collectionId, collections.id))
+        .where(eq(promoCodes.isActive, true))
+        .orderBy(desc(promoCodes.discountPercentage));
+
+      const now = new Date();
+      return rows
+        .filter((row) => {
+          if (!row.code) return false;
+          if (row.startDate && now < row.startDate) return false;
+          if (row.endDate) {
+            const end = new Date(row.endDate);
+            end.setHours(23, 59, 59, 999);
+            if (now > end) return false;
+          }
+          return true;
+        })
+        .map((row) => ({
+          id: row.id,
+          code: row.code,
+          discountPercentage: Number(row.discountPercentage) || 0,
+          collectionName: row.collectionName,
+          collectionSlug: row.collectionSlug,
+          startDate: row.startDate ? row.startDate.toISOString() : null,
+          endDate: row.endDate ? row.endDate.toISOString() : null,
+        }));
+    } catch (err) {
+      console.error("getActivePromoCodes failed:", err);
+      return [];
+    }
+  },
+  ["active-promo-codes"],
+  { revalidate: 300, tags: ["catalog", "pricing"] }
+);
 
 export async function getApprovedReviewsForProduct(
   productId: string
