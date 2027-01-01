@@ -1,0 +1,277 @@
+# TradeLyze — Phases Execution Tracker
+
+> **Companion Doc:** See [PROJECT_PLAN.md](./PROJECT_PLAN.md) for locked Phase 0 decisions and the `Bhavnagar-Ecom` audit notes.
+> **How we use this file:** Work **one phase at a time**. Tick every task inside the phase, verify the **Check Gate**, mark the phase **DONE**, and only then move to the next phase.
+
+---
+
+## Overall Progress Overview
+
+| Phase | Name | Status | Completed Date |
+| :--- | :--- | :--- | :--- |
+| **Phase 0** | Brand, Business & Stack Lock | `[x] DONE` | 2027-01-01 |
+| **Phase 1** | Accounts & Clean Foundation Setup | `[ ] PENDING` | — |
+| **Phase 2** | Database Schema & Drizzle ORM | `[ ] PENDING` | — |
+| **Phase 3** | ImageKit CDN, Auth & Security Baseline | `[ ] PENDING` | — |
+| **Phase 4** | Core Layout, Design System & Currency/WhatsApp | `[ ] PENDING` | — |
+| **Phase 5** | SEO-First Storefront Pages (SSR + ISR) | `[ ] PENDING` | — |
+| **Phase 6** | Cart, Account, Checkout, Payments & Emails | `[ ] PENDING` | — |
+| **Phase 7** | Admin Dashboard (`/admin`) | `[ ] PENDING` | — |
+| **Phase 8** | Performance, Load Readiness & Launch QA | `[ ] PENDING` | — |
+
+---
+
+## Phase 0 — Brand, Business & Stack Lock
+**Status:** `[x] DONE` (2027-01-01)
+**Goal:** Lock every major business, market, payment, and technology decision before writing any code.
+
+- [x] Confirm build strategy: **Clean Foundation + Selective Port** from `Bhavnagar-Ecom`
+- [x] Lock working brand name (**TradeLyze**) & jewelry type (**Lab-grown diamond**)
+- [x] Lock target market (**USA & Canada only**) & currency (**USD / CAD**)
+- [x] Lock payments (**Cashfree International** + **PayPal Business India**, no COD)
+- [x] Lock pricing model (**Full dynamic pricing** ported from `Bhavnagar-Ecom`)
+- [x] Lock tech stack: **Next.js (latest, App Router) + TypeScript + Tailwind CSS (latest) + Supabase PostgreSQL + Drizzle ORM + ImageKit + Supabase Auth + Vercel + GitHub**
+- [x] Lock notifications: **Resend (transactional email)** + **WhatsApp button**
+- [x] Save decisions in `PROJECT_PLAN.md`
+
+**Check Gate:** All Phase 0 decisions recorded and confirmed. ✅
+
+---
+
+## Phase 1 — Accounts & Clean Foundation Setup
+**Status:** `[ ] PENDING`
+**Goal:** Set up a brand-new, clean, type-safe project connected to your new GitHub repo, Vercel project, and fresh Supabase project.
+
+**What You Need to Provide:**
+- New Supabase project URL + Anon Key + Service Role Key + Postgres `DATABASE_URL` *(never reuse `Bhavnagar-Ecom` keys)*
+- Confirm target GitHub repo (create/connect) & Vercel project
+
+**Tasks:**
+- [ ] Initialize fresh **Next.js (latest, App Router) + TypeScript + Tailwind CSS (latest)** project
+- [ ] Configure ESLint, TypeScript strict settings, and clean folder structure (`src/app`, `src/components`, `src/db`, `src/lib`, `src/config`)
+- [ ] Create centralized config files:
+  - [ ] `src/config/brand.ts` (working name `TradeLyze`, placeholder contact/socials/domain via env)
+  - [ ] `src/config/currency.ts` (`USD` for USA, `CAD` for Canada, symbols & formatting)
+- [ ] Create clean `.env.example` (documented, no secrets) and `.env.local` (gitignored — never create `env.txt`)
+- [ ] Verify `.gitignore` covers `.env*`, build outputs, and temp files
+- [ ] Connect new **GitHub** repo and push initial clean foundation
+- [ ] Connect **Vercel** project and add preview environment variables
+- [ ] Confirm empty `vercel.json` is not needed (or only add necessary settings)
+
+**Check Gate:**
+- [ ] `npm run build` and TypeScript check pass with 0 errors
+- [ ] Live Vercel preview URL loads cleanly with `TradeLyze` placeholder page
+- [ ] No client brand strings (`iratva`, `Blush & Brilliance`, `Bhavnagar`) anywhere in repo
+
+---
+
+## Phase 2 — Database Schema & Drizzle ORM (Supabase PostgreSQL)
+**Status:** `[ ] PENDING`
+**Goal:** Replace raw SQL files with a clean, typed, version-controlled Drizzle ORM schema on your new Supabase PostgreSQL database.
+
+**What You Need to Provide:**
+- Confirm Postgres `DATABASE_URL` is set in `.env.local` (pooler URL for serverless)
+
+**Tasks:**
+- [ ] Install and configure **Drizzle ORM** (`drizzle-orm`, `drizzle-kit`, `postgres`)
+- [ ] Inspect `Bhavnagar-Ecom/COMPLETE_DATABASE_SETUP.sql` and `supabase-rls-policies.sql` to capture all required fields accurately
+- [ ] Design & define typed Drizzle schema (`src/db/schema/`):
+  - [ ] `products` (slug, category, description, metal, karat, weight, stones, diamond matrix, size/color variants, stock, SKU, active flags, SEO fields)
+  - [ ] `collections` & `setting_styles`
+  - [ ] `gold_rates` & `currency_rates` (live gold rate + `USD`/`CAD` FX rate)
+  - [ ] `orders` & `order_items` (currency, snapshot pricing breakdown, payment provider, status, tracking, engraving)
+  - [ ] `admin_users` (server-checked roles)
+  - [ ] `promo_codes` (discount type, min order, limits, expiry, active flag)
+  - [ ] `reviews` (rating, comment, verified purchase flag, product link)
+  - [ ] `wishlists` (user-linked)
+  - [ ] `custom_orders` (bespoke inquiry submissions + ImageKit reference images)
+  - [ ] `contact_messages` & `newsletter_subscribers`
+  - [ ] `homepage_settings` (dynamic hero/banner/visible setting styles)
+- [ ] Add proper DB **indexes** (slugs, category, active flag, order number, user ID, created_at)
+- [ ] Configure Supabase **Row Level Security (RLS)** policies cleanly
+- [ ] Generate & run Drizzle migrations against the new Supabase project
+- [ ] Write a clean seed script (`src/db/seed.ts`) with sample lab-grown diamond products, collections, setting styles, gold rate, and FX rate
+
+**Check Gate:**
+- [ ] All tables, indexes, and RLS policies visible and verified in Supabase
+- [ ] Drizzle migration + seed script run cleanly from scratch without errors
+- [ ] Sample query returns properly typed product data
+
+---
+
+## Phase 3 — ImageKit CDN, Auth & Security Baseline
+**Status:** `[ ] PENDING`
+**Goal:** Wire fast global media delivery via ImageKit, customer/admin authentication via Supabase Auth, and lock down server-side security rules.
+
+**What You Need to Provide:**
+- **ImageKit** account keys (`NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT`, `NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY`, `IMAGEKIT_PRIVATE_KEY`)
+
+**Tasks:**
+- [ ] Configure **ImageKit** SDK & `next.config` `remotePatterns`
+- [ ] Build admin-only signed upload API route (images + product videos, strict MIME/size validation)
+- [ ] Build public custom-order reference image upload route (strict MIME/size validation + rate limit guard)
+- [ ] Build reusable `<MediaImage />` / `<MediaVideo />` component with auto WebP/AVIF, responsive sizes, lazy loading, and zoom-quality mode
+- [ ] Wire **Supabase Auth** (`@supabase/ssr`) with clean server/browser clients:
+  - [ ] Customer auth helpers
+  - [ ] Isolated server-side `requireAdmin()` helper (checks session JWT + `admin_users` table in DB — never client-only checks)
+- [ ] Add security headers in `next.config` (CSP-safe defaults, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`)
+- [ ] Confirm **zero** debug endpoints (no `/api/debug`, no `fs.writeFileSync`)
+
+**Check Gate:**
+- [ ] Test image uploaded via admin API lands in ImageKit and serves optimized WebP/AVIF
+- [ ] Unauthenticated / non-admin request to admin API returns `401` / `403`
+- [ ] Auth session refresh works properly across SSR pages
+
+---
+
+## Phase 4 — Core Layout, Design System & Currency/WhatsApp
+**Status:** `[ ] PENDING`
+**Goal:** Build the luxury visual shell, navigation, reusable UI primitives, country/currency switcher (`USD`/`CAD`), and WhatsApp button.
+
+**What You Need to Provide:**
+- Confirm visual palette/style direction (reuse/refine `Bhavnagar-Ecom` luxury look or adjust)
+- **WhatsApp Business number** (with country code) for inquiry/chat button
+
+**Tasks:**
+- [ ] Set up typography (`Cormorant Garamond` + `Inter` via `next/font/google`) and Tailwind luxury theme tokens
+- [ ] Port & modularize layout components in TypeScript:
+  - [ ] `AnnouncementBanner`
+  - [ ] `Navbar` (mega menu / categories, search trigger, wishlist, account, cart count, country/currency selector)
+  - [ ] `Footer` (USA/Canada links, policies, newsletter signup, WhatsApp/contact)
+  - [ ] `CartDrawer` (live `USD`/`CAD` formatting)
+  - [ ] `SearchOverlay` (debounced search via server API)
+  - [ ] `WhatsAppButton` (floating button + contextual pre-filled product message helper)
+- [ ] Build **Country / Currency Context (`USD` / `CAD`)** with cookie persistence so SSR pages match the user's selected currency (no flicker!)
+- [ ] Build clean Cart Context/Store (synced nicely with localStorage/account)
+- [ ] Port shared UI icons (`StoneShapeIcons`) and reusable buttons/modals/inputs
+
+**Check Gate:**
+- [ ] Desktop, tablet, and mobile navigation + drawer + search work smoothly
+- [ ] Switching `USA (USD)` ↔ `Canada (CAD)` updates currency cleanly across layout & cart without hydration mismatch
+- [ ] WhatsApp button opens pre-filled chat link cleanly
+
+---
+
+## Phase 5 — SEO-First Storefront Pages (SSR + ISR)
+**Status:** `[ ] PENDING`
+**Goal:** Build every customer-facing page as clean, fast, SEO-first Server Components with proper caching, metadata, and structured data.
+
+**What You Need to Provide:**
+- Any copy/policy tweaks (shipping rules for USA & Canada, warranty, return window)
+
+**Tasks:**
+- [ ] Port **dynamic pricing utility (`src/lib/pricing.ts`)** & **SKU generator (`src/lib/sku.ts`)** in strict TypeScript with unit tests covering USD & CAD, gold rate, weight, making charges, and diamond matrix
+- [ ] **Homepage (`/`)** — Server-rendered with **ISR caching** (NO `force-dynamic` / `revalidate = 0`):
+  - [ ] Hero, TrustBar, FeaturedProducts, BespokeLookbook, CategoryEditorialShowcase, DiamondShapeBar, SettingStyleShowcase, WhyLabGrown, Testimonials
+- [ ] **Shop / Catalog (`/shop`)** — Server-fetched initial products + smooth client filtering/sorting/pagination (split into small components, NOT 1,400 lines)
+- [ ] **Product Detail (`/shop/[slug]`)** — **Server Component shell** + modular interactive client components:
+  - [ ] Gallery/zoom/video via ImageKit
+  - [ ] Karat/metal color/size/diamond shape/carat variant selectors + live dynamic pricing
+  - [ ] Engraving options
+  - [ ] **USA ZIP & Canada Postal Code** delivery estimator
+  - [ ] Reviews section + Related products + WhatsApp "Ask about this piece"
+  - [ ] Dynamic `generateMetadata` (title, description, canonical, OpenGraph/Twitter image)
+  - [ ] **Product JSON-LD Schema** (name, image, SKU, price, currency, availability, aggregateRating)
+- [ ] Supporting & Trust Pages (with proper metadata):
+  - [ ] `/about`, `/our-craft`, `/why-lab-grown`, `/learn`, `/certificate`, `/size-guide`, `/care`, `/offers`, `/custom-order`, `/contact`, `/track-order`, `/faq`
+  - [ ] Legal: `/privacy-policy`, `/terms-and-conditions`, `/return-refund-policy`, `/shipping-warranty`
+- [ ] Dynamic **`src/app/robots.ts`** and **`src/app/sitemap.ts`** driven strictly by `NEXT_PUBLIC_SITE_URL` (includes all active products + static pages)
+- [ ] Branded `not-found.tsx` (`404`) and `error.tsx` pages
+
+**Check Gate:**
+- [ ] Viewing page source on `/shop/[slug]` shows full product title, description, price, HTML content, and valid **Product JSON-LD**
+- [ ] `robots.txt` and `sitemap.xml` render dynamically with zero hardcoded client domains
+- [ ] No oversized monolithic page files; clean ISR caching enabled on homepage & catalog
+
+---
+
+## Phase 6 — Cart, Account, Checkout, Payments & Emails
+**Status:** `[ ] PENDING`
+**Goal:** Complete a bulletproof end-to-end buying journey with hardened server-side pricing, Cashfree International + PayPal Business (India), atomic stock updates, PDF invoices, and Resend emails.
+
+**What You Need to Provide:**
+- **Cashfree International** sandbox/live credentials (`APP_ID`, `SECRET_KEY`, webhook secret)
+- **PayPal Business (India)** sandbox/live credentials (`CLIENT_ID`, `CLIENT_SECRET`, webhook ID)
+- **Resend** API key & verified sender email/domain (once domain is ready; sandbox email works for testing)
+
+**Tasks:**
+- [ ] Customer pages: `/account/login`, `/account/register`, `/account/reset-password`, `/account` (orders/profile), `/wishlist`, `/cart`
+- [ ] Server-side **Checkout Quote API** (shared pricing engine):
+  - [ ] Fetches latest product, variant, gold rate, FX rate (`USD`/`CAD`), and promo code **from DB**
+  - [ ] Calculates subtotal, discount, insured shipping, and final total **on the server** (ignores any client-sent `amount`)
+- [ ] Build clean **Payment Adapter Layer**:
+  - [ ] **Cashfree International** order creation + server verification + webhook handler
+  - [ ] **PayPal Business (India)** order creation + server capture + webhook handler
+  - [ ] Confirm USD/CAD currency handling & export/buyer compliance details for both gateways
+- [ ] **Atomic Order & Stock Transaction** (Drizzle `db.transaction()`):
+  - [ ] Verify stock >= ordered quantity
+  - [ ] Decrement stock atomically (prevents overselling under concurrent buyers)
+  - [ ] Mark promo code usage count safely
+  - [ ] Save order with full price-breakdown snapshot & idempotency protection
+- [ ] Order confirmation page (`/order-confirmed/[id]`) & Order tracking page (`/track-order`)
+- [ ] Port & upgrade **PDF Invoice Generator** (`USD`/`CAD` + TradeLyze branding)
+- [ ] **Resend Transactional Emails**:
+  - [ ] Order confirmation email (customer + admin copy)
+  - [ ] Order status/shipping update email
+  - [ ] Custom-order & contact form notification emails
+
+**Check Gate:**
+- [ ] Sandbox test order passes end-to-end with **Cashfree International** (USD & CAD)
+- [ ] Sandbox test order passes end-to-end with **PayPal Business (India)** (USD & CAD)
+- [ ] Tampering with cart price/total from browser is rejected by server
+- [ ] Duplicate webhook / rapid double-click does NOT create duplicate orders or double-decrement stock
+- [ ] Transactional emails & PDF invoice generate cleanly
+
+---
+
+## Phase 7 — Admin Dashboard (`/admin`)
+**Status:** `[ ] PENDING`
+**Goal:** Give you a fast, secure, typed back-office to run your entire jewelry store without touching code.
+
+**Tasks:**
+- [ ] Admin login (`/admin/login`) & password reset (strictly protected by `requireAdmin()` server-side)
+- [ ] Dashboard overview (`/admin`): key revenue (`USD`/`CAD`), order counts, low-stock alerts
+- [ ] **Products manager** (`/admin/products` + `new` + `edit`): full dynamic pricing fields, diamond matrix, variants, SEO meta fields, **ImageKit** image/video uploader
+- [ ] **Collections** (`/admin/collections`) & **Setting Styles** (`/admin/setting-styles`)
+- [ ] **Gold Rate & Currency FX Rates** (`/admin/gold-rate`): update live gold rate + `USD`/`CAD` rate → triggers **ISR cache revalidation** automatically
+- [ ] **Orders manager** (`/admin/orders`): view snapshots, update status/tracking, send shipping update email via Resend, download PDF invoice
+- [ ] **Promo Codes** (`/admin/promo-codes`): create/edit/toggle coupons with caps & expiry
+- [ ] **Custom Orders / Contact Inquiries / Reviews moderation**
+- [ ] **Reports & Export** (`/admin/reports`): sales export (CSV/XLSX)
+- [ ] **Admin Users** (`/admin/admins`): invite/remove admins safely
+
+**Check Gate:**
+- [ ] Create new product with ImageKit photos → appears live on `/shop` and `/shop/[slug]` with SEO schema
+- [ ] Update gold rate / FX rate → storefront prices refresh automatically via revalidation
+- [ ] Update order status → customer sees update on `/track-order` and receives Resend email
+- [ ] Non-admin user cannot access any `/admin` page or `/api/admin/*` route
+
+---
+
+## Phase 8 — Performance, Load Readiness & Launch QA
+**Status:** `[ ] PENDING`
+**Goal:** Verify speed, SEO, security, reliability under traffic, and production readiness before going live.
+
+**What You Need to Provide:**
+- Final **brand name** (if renamed from `TradeLyze`) & custom **domain name**
+- Production keys for Supabase, ImageKit, Cashfree, PayPal, and Resend
+
+**Tasks:**
+- [ ] Swap final brand name in `src/config/brand.ts` (if changed) & point `NEXT_PUBLIC_SITE_URL` to live domain
+- [ ] Run **Lighthouse & Core Web Vitals** check on mobile & desktop (Home, Shop, Product page)
+- [ ] Validate SEO: Google Rich Results Test (Product JSON-LD), OpenGraph previews, `robots.txt`, `sitemap.xml`
+- [ ] Submit sitemap in **Google Search Console**
+- [ ] Full security review: secrets scan, RLS check, admin route checks, payment webhook checks, no leftover test/debug routes
+- [ ] Test heavy-load caching headers (`CDN` / `ISR` hits verified on homepage, shop, and product pages)
+- [ ] Set up **usage/budget alerts** on ImageKit, Supabase, Resend, and Vercel
+- [ ] Switch payment gateways from Sandbox → Live and run 1 small real test order (+ refund check)
+- [ ] Full mobile QA (iOS Safari + Android Chrome) across browse → cart → checkout → tracking
+
+**Check Gate:**
+- [ ] Every item above green ✅
+- [ ] **Ready for Public Launch!**
+
+---
+
+## Phase Log / Notes
+- **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete. Waiting for user instruction to start Phase 1.
