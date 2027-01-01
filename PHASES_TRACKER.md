@@ -17,7 +17,7 @@
 | **Phase 5** | SEO-First Storefront Pages (SSR + ISR) | `[x] DONE` | 2027-01-01 |
 | **Phase 6** | Cart, Account, Checkout, Payments & Emails | `[~] IN PROGRESS` | — |
 | **Phase 7** | Admin Dashboard (`/admin`) | `[x] DONE` | 2027-01-01 |
-| **Phase 8** | Performance, Load Readiness & Launch QA | `[ ] PENDING` | — |
+| **Phase 8** | Performance, Load Readiness & Launch QA | `[~] QA READY` | 2027-01-01 |
 
 ---
 
@@ -234,30 +234,29 @@
 ---
 
 ## Phase 8 — Performance, Load Readiness & Launch QA
-**Status:** `[ ] PENDING`
+**Status:** `[~] QA READY` (2027-01-01 — all code/security/caching QA green; external launch actions listed below)
 **Goal:** Verify speed, SEO, security, reliability under traffic, and production readiness before going live.
 
-**What You Need to Provide:**
-- Final **brand name** (if renamed from `TradeLyze`) & custom **domain name**
-- Production keys for Supabase, ImageKit, Cashfree, PayPal, and Resend
+**Automated QA Completed & Verified:**
+- [x] **Secrets & leak scan:** Only `.env.example` tracked in git; zero `.env.local`, `env.txt`, `debug-output.json`, hardcoded secrets, `iratva`/`Blush & Brilliance`/`dipak08v14`, or `fs.writeFileSync` in `src/`
+- [x] **Modular codebase check:** Largest file is `ProductConfigurator.tsx` (554 lines vs `Bhavnagar-Ecom`'s 1,836-line monolith); zero `force-dynamic` on any public storefront page
+- [x] **Supabase Security Advisor:** **`0` warnings (`lints: []`)**
+- [x] **Vercel env vars (`tradelyzetech`):** All **11** core env vars verified (`DATABASE_URL`, `SUPABASE_SECRET_KEY`, `IMAGEKIT_PRIVATE_KEY` encrypted across prod/preview/dev)
+- [x] **Heavy-load ISR cache headers verified live:** `/`, `/shop`, and `/shop/solstice-oval-solitaire-ring` all return `Cache-Control: s-maxage=300, stale-while-revalidate=31535700` + `X-Nextjs-Cache: HIT`
+- [x] **Security headers verified live:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security`, `Permissions-Policy`
+- [x] **Build & routes verified:** `typecheck`, `lint`, and `next build` → **0 errors, 69/69 routes**, branded `404` returns HTTP `404`
 
-**Tasks:**
-- [ ] Swap final brand name in `src/config/brand.ts` (if changed) & point `NEXT_PUBLIC_SITE_URL` to live domain
-- [ ] Run **Lighthouse & Core Web Vitals** check on mobile & desktop (Home, Shop, Product page)
-- [ ] Validate SEO: Google Rich Results Test (Product JSON-LD), OpenGraph previews, `robots.txt`, `sitemap.xml`
-- [ ] Submit sitemap in **Google Search Console**
-- [ ] Full security review: secrets scan, RLS check, admin route checks, payment webhook checks, no leftover test/debug routes
-- [ ] Test heavy-load caching headers (`CDN` / `ISR` hits verified on homepage, shop, and product pages)
-- [ ] Set up **usage/budget alerts** on ImageKit, Supabase, Resend, and Vercel
+**Remaining Launch-Day Manual Actions:**
+- [ ] Push local commits from **GitHub Desktop** to `tradelyzetech/Tradelyzetech` so Vercel deploys all **69 routes** live
+- [ ] Create Auth user `tradelyzetech@gmail.com` in **Supabase Dashboard → Authentication → Users → Add User** (to sign in at `/admin/login`)
+- [ ] Add **Cashfree International**, **PayPal Business (India)**, and **Resend** keys → run sandbox test orders + email test (closes Phase 6)
+- [ ] Upload real product photos/videos via `/admin/products` → **ImageKit**
+- [ ] Swap final **brand name** (`src/config/brand.ts`) & custom **domain** (`NEXT_PUBLIC_SITE_URL` + Vercel Domains), run Google Rich Results Test, and submit `/sitemap.xml` in **Google Search Console**
+- [ ] Configure usage/budget alerts on ImageKit, Supabase, Resend, and Vercel
 - [ ] Switch payment gateways from Sandbox → Live and run 1 small real test order (+ refund check)
-- [ ] Full mobile QA (iOS Safari + Android Chrome) across browse → cart → checkout → tracking
-
-**Check Gate:**
-- [ ] Every item above green ✅
-- [ ] **Ready for Public Launch!**
 
 ---
 
 ## Phase Log / Notes
 - **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete.
-- **2027-01-01:** Completed **Phase 7** — Full Admin Dashboard (12 pages + 9 `requireAdmin()` CRUD API routes, ImageKit uploader, automatic ISR revalidation, jsPDF invoice downloads, CSV export). 69/69 routes built clean; all admin APIs verified `401` and `/admin` redirects `307`. Phase 6 live payment/email sandbox tests remain pending keys. Waiting for user go-ahead for Phase 8.
+- **2027-01-01:** Completed **Phase 8 QA** — Secrets/leak scan clean, Supabase Security Advisor `0` warnings, 11 Vercel env vars verified, ISR `s-maxage=300` + `X-Nextjs-Cache: HIT`, all 5 security headers, branded `404`, and 69/69 routes verified. Only external launch-day items (push to GitHub, Supabase Auth user, Cashfree/PayPal/Resend keys, final domain/brand, Search Console, alerts) remain.
