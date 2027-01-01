@@ -4,19 +4,35 @@
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 
-  --color-ivory: #fdfcfb;
-  --color-linen: #f6f3ee;
-  --color-champagne: #e8dfd1;
-  --color-obsidian: #151514;
-  --color-graphite: #5a5751;
-  --color-emerald-atelier: #14362c;
-  --color-gold-accent: #a68247;
+  /* Option 4 — Pure White × Imperial Plum Noir */
+  --color-pure-white: #ffffff;
+  --color-pearl: #f7f4f6;
+  --color-plum-noir: #230f1d;
+  --color-velvet-noir: #160812;
+  --color-ink: #110d10;
+  --color-muted: #5c535a;
+  --color-border-pearl: #e3dce1;
 }
 
 html,
 body {
-  background-color: var(--color-ivory);
-  color: var(--color-obsidian);
+  background-color: var(--color-pure-white);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-plum-noir);
+  color: var(--color-pure-white);
+}
+
+/* Smooth horizontal carousels without clunky scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

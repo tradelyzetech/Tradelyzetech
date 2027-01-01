@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { BRAND_CONFIG } from "@/config/brand";
+import { CURRENCIES, DEFAULT_COUNTRY } from "@/config/currency";
+import { CurrencyProvider } from "@/components/providers/CurrencyProvider";
+import { CartProvider } from "@/components/providers/CartProvider";
+import { StorefrontChrome } from "@/components/layout/StorefrontChrome";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -37,7 +41,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fdfcfb",
+  themeColor: "#230f1d",
 };
 
 export default function RootLayout({
@@ -47,7 +51,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
-      <body className="min-h-svh antialiased">{children}</body>
+      <body className="min-h-svh antialiased bg-pure-white text-ink">
+        <CurrencyProvider
+          initialCountry={DEFAULT_COUNTRY}
+          initialCadPerUsdRate={CURRENCIES.CA.defaultRateFromUsd}
+        >
+          <CartProvider>
+            <StorefrontChrome>{children}</StorefrontChrome>
+          </CartProvider>
+        </CurrencyProvider>
+      </body>
     </html>
   );
 }

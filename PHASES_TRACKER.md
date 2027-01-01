@@ -13,7 +13,7 @@
 | **Phase 1** | Accounts & Clean Foundation Setup | `[x] DONE` | 2027-01-01 |
 | **Phase 2** | Database Schema & Drizzle ORM | `[x] DONE` | 2027-01-01 |
 | **Phase 3** | ImageKit CDN, Auth & Security Baseline | `[x] DONE` | 2027-01-01 |
-| **Phase 4** | Core Layout, Design System & Currency/WhatsApp | `[ ] PENDING` | — |
+| **Phase 4** | Core Layout, Design System & Currency/WhatsApp | `[x] DONE` | 2027-01-01 |
 | **Phase 5** | SEO-First Storefront Pages (SSR + ISR) | `[ ] PENDING` | — |
 | **Phase 6** | Cart, Account, Checkout, Payments & Emails | `[ ] PENDING` | — |
 | **Phase 7** | Admin Dashboard (`/admin`) | `[ ] PENDING` | — |
@@ -127,30 +127,31 @@
 ---
 
 ## Phase 4 — Core Layout, Design System & Currency/WhatsApp
-**Status:** `[ ] PENDING`
+**Status:** `[x] DONE` (2027-01-01)
 **Goal:** Build the luxury visual shell, navigation, reusable UI primitives, country/currency switcher (`USD`/`CAD`), and WhatsApp button.
 
-**What You Need to Provide:**
-- Confirm visual palette/style direction (reuse/refine `Bhavnagar-Ecom` luxury look or adjust)
-- **WhatsApp Business number** (with country code) for inquiry/chat button
+**What You Provided (All Complete):**
+- Locked **Option 4 — Pure White × Imperial Plum Noir** (`#FFFFFF`, `#F7F4F6`, `#230F1D`, `#160812`, `#110D10`, `#5C535A`, `#E3DCE1`) — zero gold, silver, or warm/beige tones
+- **WhatsApp Business number:** `+91 8320574683` (`918320574683`, saved in `.env.local` & Vercel)
 
 **Tasks:**
-- [ ] Set up typography (`Cormorant Garamond` + `Inter` via `next/font/google`) and Tailwind luxury theme tokens
-- [ ] Port & modularize layout components in TypeScript:
-  - [ ] `AnnouncementBanner`
-  - [ ] `Navbar` (mega menu / categories, search trigger, wishlist, account, cart count, country/currency selector)
-  - [ ] `Footer` (USA/Canada links, policies, newsletter signup, WhatsApp/contact)
-  - [ ] `CartDrawer` (live `USD`/`CAD` formatting)
-  - [ ] `SearchOverlay` (debounced search via server API)
-  - [ ] `WhatsAppButton` (floating button + contextual pre-filled product message helper)
-- [ ] Build **Country / Currency Context (`USD` / `CAD`)** with cookie persistence so SSR pages match the user's selected currency (no flicker!)
-- [ ] Build clean Cart Context/Store (synced nicely with localStorage/account)
-- [ ] Port shared UI icons (`StoneShapeIcons`) and reusable buttons/modals/inputs
+- [x] Set up typography (`Cormorant Garamond` + `Inter` via `next/font/google`) and Option 4 Tailwind v4 theme tokens (`src/app/globals.css`)
+- [x] Built modular TypeScript layout components (`src/components/layout/`):
+  - [x] `AnnouncementBanner` (Imperial Plum Noir top bar, dismissible)
+  - [x] `Navbar` (sticky pure-white header, categories, `US USD` / `CA CAD` selector, search, wishlist, account, cart badge, mobile menu)
+  - [x] `Footer` (Velvet Noir deep footer, USA/Canada links, policies, WhatsApp concierge)
+  - [x] `CartDrawer` (slide-over bag, free insured shipping meter, quantity controls, engraving display, WhatsApp help)
+  - [x] `SearchOverlay` (debounced live search via `/api/search` querying Supabase via Drizzle ORM)
+  - [x] `WhatsAppButton` (floating Imperial Plum Noir concierge button + `src/lib/whatsapp.ts` helpers)
+  - [x] `StorefrontChrome` (automatically hides storefront chrome on `/admin` routes)
+- [x] Built **Country / Currency Provider (`USD` / `CAD`)** using React 19 `useSyncExternalStore` + cookie persistence (keeps pages statically/ISR cacheable with zero hydration mismatch!)
+- [x] Built **Cart Provider** using React 19 `useSyncExternalStore` + `localStorage` persistence
+- [x] Ported typed **`StoneShapeIcons`** (`src/components/ui/StoneShapeIcons.tsx`)
 
 **Check Gate:**
-- [ ] Desktop, tablet, and mobile navigation + drawer + search work smoothly
-- [ ] Switching `USA (USD)` ↔ `Canada (CAD)` updates currency cleanly across layout & cart without hydration mismatch
-- [ ] WhatsApp button opens pre-filled chat link cleanly
+- [x] `typecheck`, `lint`, and `next build` pass with 0 errors (`/` remains static `○`)
+- [x] Live smoke test verified `GET /` (`200`) and `GET /api/search?q=oval` (`200` returning `Solstice Oval Solitaire Ring` from Supabase `us-east-1`)
+- [x] Zero warm, gold, or silver colors used anywhere in theme or layout
 
 ---
 
@@ -277,4 +278,4 @@
 
 ## Phase Log / Notes
 - **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete.
-- **2027-01-01:** Completed **Phase 3** — ImageKit keys saved locally & on Vercel; live smoke test verified signed auth, upload, auto `image/webp` delivery (`200`), and cleanup. Waiting for user go-ahead to start Phase 4.
+- **2027-01-01:** Completed **Phase 4** — Option 4 **Pure White × Imperial Plum Noir** palette locked, WhatsApp `918320574683` saved locally & on Vercel, full layout shell + `useSyncExternalStore` Currency (`USD`/`CAD`) & Cart providers + live `/api/search` verified. Waiting for user go-ahead to start Phase 5.

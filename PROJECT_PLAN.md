@@ -18,7 +18,7 @@
 | **Payments** | **1. Cashfree International**<br>**2. PayPal Business (India)** | Clean payment adapter layer supporting both, with server-side amount calculation & signature/webhook verification. No COD. |
 | **Pricing Model** | **Full Dynamic Pricing (ported from `Bhavnagar-Ecom`)** | Live gold rate + weight + making charges + diamond price matrix + size/karat variants. Upgraded to TypeScript, USD/CAD conversion, and strict server-side recalculation at checkout. |
 | **Framework** | **Next.js (latest, App Router) + TypeScript** | Latest React; Server Components + ISR caching for SEO & heavy traffic. |
-| **Styling** | **Tailwind CSS (latest)** | Clean luxury design system tokens. |
+| **Styling** | **Tailwind CSS (latest)** | **Option 4 — Pure White × Imperial Plum Noir** (`#FFFFFF`, `#F7F4F6`, `#230F1D`, `#160812`, `#110D10`, `#5C535A`, `#E3DCE1`) — zero warm, gold, or silver tones. |
 | **Database** | **PostgreSQL (New Supabase Project)** | Completely separate from the client's `Bhavnagar-Ecom` DB and keys. |
 | **ORM** | **Drizzle ORM** | 100% free, lightweight, fast serverless cold starts, typed schema & migrations. |
 | **Image CDN** | **ImageKit** | Free tier: 20 GB/mo bandwidth, 3 GB storage, auto WebP/AVIF, global CDN delivery. Set up usage alerts before launch. |
