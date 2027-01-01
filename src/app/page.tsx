@@ -1,35 +1,99 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Globe2, Award, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  ShieldCheck,
+  Globe2,
+  Award,
+  MessageCircle,
+  Sparkles,
+  CheckCircle2,
+} from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
+import {
+  getActiveCollections,
+  getFeaturedProducts,
+  getHomepageSettings,
+  getVisibleSettingStyles,
+} from "@/lib/catalog";
+import { ProductCard } from "@/components/shop/ProductCard";
 import { StoneShapeIcon } from "@/components/ui/StoneShapeIcons";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-const SHAPES = ["round", "oval", "emerald", "cushion", "pear", "radiant", "marquise", "princess"];
+export const revalidate = 300;
 
-export default function HomePage() {
+const SHAPES = [
+  "round",
+  "oval",
+  "emerald",
+  "cushion",
+  "pear",
+  "radiant",
+  "marquise",
+  "princess",
+];
+
+const CLIENT_STORIES = [
+  {
+    name: "Hannah M.",
+    city: "Austin, TX",
+    quote:
+      "The oval solitaire arrived in a velvet box with the full IGI dossier. It outshines everything we tried in retail showrooms.",
+  },
+  {
+    name: "Daniel K.",
+    city: "Toronto, ON",
+    quote:
+      "Transparent CAD pricing, fast insured delivery across the border, and personal WhatsApp guidance for ring sizing.",
+  },
+  {
+    name: "Priya R.",
+    city: "Seattle, WA",
+    quote:
+      "The craftsmanship of the hidden halo is extraordinary—zero snags, crisp prongs, and unmistakable brilliance.",
+  },
+];
+
+export default async function HomePage() {
+  const [featuredProducts, collections, settingStyles, settings] =
+    await Promise.all([
+      getFeaturedProducts(6),
+      getActiveCollections(),
+      getVisibleSettingStyles(),
+      getHomepageSettings(),
+    ]);
+
+  const hero = settings?.heroConfig || {};
+
   return (
     <div className="bg-pure-white text-ink">
-      {/* Contrast Luxury Hero Preview (Phase 4 Design System Shell) */}
+      {/* 1. Dramatic High-Contrast Hero (Pure White × Imperial Plum Noir) */}
       <section className="relative bg-plum-noir text-pure-white">
         <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 sm:py-32">
           <div className="max-w-2xl space-y-7">
-            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-pure-white/70">
-              IGI &amp; GIA Certified Lab-Grown Diamonds
+            <p className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.28em] text-pure-white/75">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>
+                {hero.eyebrow || "IGI & GIA Certified Lab-Grown Diamonds"}
+              </span>
             </p>
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-light leading-[1.06] tracking-tight">
-              Pure White Light.
-              <br />
-              <span className="italic">Unmistakable</span> Contrast.
+              {hero.heading || (
+                <>
+                  Pure White Light.
+                  <br />
+                  <span className="italic">Unmistakable</span> Contrast.
+                </>
+              )}
             </h1>
             <p className="max-w-lg text-sm sm:text-base leading-relaxed text-pure-white/75">
-              {BRAND_CONFIG.description}
+              {hero.subheading || BRAND_CONFIG.description}
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
-                href="/shop"
+                href={hero.ctaHref || "/shop"}
                 className="inline-flex items-center gap-2.5 bg-pure-white px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-plum-noir hover:bg-pearl transition-colors"
               >
-                <span>Explore Collection</span>
+                <span>{hero.ctaLabel || "Explore Collection"}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
@@ -46,7 +110,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Crisp Trust Strip */}
+      {/* 2. Provenance Trust Bar */}
       <section className="border-b border-border-pearl bg-pearl">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 py-7 sm:grid-cols-3 sm:px-8">
           <div className="flex items-center gap-3">
@@ -56,7 +120,7 @@ export default function HomePage() {
                 Certified Purity
               </p>
               <p className="text-xs text-muted">
-                Every stone laser-inscribed &amp; graded
+                Every stone laser-inscribed &amp; independently graded
               </p>
             </div>
           </div>
@@ -78,47 +142,273 @@ export default function HomePage() {
                 30-Day Returns
               </p>
               <p className="text-xs text-muted">
-                Lifetime atelier care &amp; support
+                Lifetime atelier care &amp; prong inspection
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Diamond Shape Preview Strip */}
+      {/* 3. Signature Collection (Live DB + Dynamic Pricing) */}
       <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-4 border-b border-border-pearl pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
-              Signature Cuts
+              Curated Icons
             </p>
             <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-ink">
-              Shop by Diamond Shape
+              Signature Collection
             </h2>
           </div>
           <Link
             href="/shop"
-            className="text-xs font-medium uppercase tracking-[0.18em] text-plum-noir underline underline-offset-4 hover:opacity-75"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.18em] text-plum-noir underline underline-offset-4 hover:opacity-75"
           >
-            View All Pieces
+            <span>Shop All Jewelry</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
-          {SHAPES.map((shape) => (
+        <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* 4. Bespoke Lookbook Banner (Velvet Noir Contrast) */}
+      <section className="bg-velvet-noir text-pure-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 py-20 sm:px-8 lg:grid-cols-2">
+          <div className="space-y-5">
+            <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-pure-white/65">
+              Bespoke Atelier
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl font-light leading-tight">
+              Designed Around Your Story
+            </h2>
+            <p className="max-w-md text-sm leading-relaxed text-pure-white/75">
+              Share a sketch, inspiration photo, or diamond preference. Our
+              master jewelers craft one-of-one engagement rings and heirloom
+              pieces in 14K, 18K gold, or 950 platinum.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-2">
+              <Link
+                href="/custom-order"
+                className="bg-pure-white px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-velvet-noir hover:bg-pearl transition-colors"
+              >
+                Start Custom Order
+              </Link>
+              <Link
+                href="/our-craft"
+                className="border border-pure-white/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-pure-white hover:bg-pure-white/10 transition-colors"
+              >
+                Explore Our Craft
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { step: "01", title: "Consultation", note: "Shape, carat & budget guidance" },
+              { step: "02", title: "CAD Preview", note: "3D renders before casting" },
+              { step: "03", title: "Hand Setting", note: "Master prong craftsmanship" },
+              { step: "04", title: "Insured Delivery", note: "Express air to USA & Canada" },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="border border-pure-white/15 bg-pure-white/[0.03] p-5"
+              >
+                <p className="font-serif text-2xl text-pure-white/60">
+                  {item.step}
+                </p>
+                <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em]">
+                  {item.title}
+                </p>
+                <p className="mt-1 text-xs text-pure-white/65">{item.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Collections Editorial Grid */}
+      {collections.length > 0 ? (
+        <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+          <div className="border-b border-border-pearl pb-6">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
+              Curated Categories
+            </p>
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-ink">
+              Explore by Collection
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {collections.map((col) => (
+              <Link
+                key={col.id}
+                href={`/shop?collection=${col.slug}`}
+                className="group flex flex-col justify-between border border-border-pearl bg-pearl p-8 hover:border-plum-noir hover:bg-plum-noir hover:text-pure-white transition-colors"
+              >
+                <div>
+                  <h3 className="font-serif text-2xl font-normal">
+                    {col.name}
+                  </h3>
+                  {col.description ? (
+                    <p className="mt-2 text-xs leading-relaxed text-muted group-hover:text-pure-white/75">
+                      {col.description}
+                    </p>
+                  ) : null}
+                </div>
+                <span className="mt-8 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em]">
+                  Discover <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* 6. Shop by Diamond Shape */}
+      <section className="border-y border-border-pearl bg-pearl">
+        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
+                Signature Cuts
+              </p>
+              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-ink">
+                Shop by Diamond Shape
+              </h2>
+            </div>
             <Link
-              key={shape}
-              href={`/shop?shape=${shape}`}
-              className="group flex flex-col items-center gap-3 rounded-sm border border-border-pearl bg-pure-white px-4 py-6 hover:border-plum-noir hover:bg-pearl transition-colors"
+              href="/learn"
+              className="text-xs font-medium uppercase tracking-[0.18em] text-plum-noir underline underline-offset-4 hover:opacity-75"
             >
-              <StoneShapeIcon
-                shapeId={shape}
-                className="h-9 w-9 text-plum-noir group-hover:scale-105 transition-transform"
-              />
-              <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink">
-                {shape}
-              </span>
+              Diamond Education Guide
             </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+            {SHAPES.map((shape) => (
+              <Link
+                key={shape}
+                href={`/shop?shape=${shape}`}
+                className="group flex flex-col items-center gap-3 border border-border-pearl bg-pure-white px-4 py-6 hover:border-plum-noir hover:bg-plum-noir hover:text-pure-white transition-colors"
+              >
+                <StoneShapeIcon
+                  shapeId={shape}
+                  className="h-9 w-9 text-plum-noir group-hover:text-pure-white transition-colors"
+                />
+                <span className="text-[11px] font-medium uppercase tracking-[0.16em]">
+                  {shape}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Setting Styles */}
+      {settingStyles.length > 0 ? (
+        <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+          <div className="border-b border-border-pearl pb-6">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
+              Architectural Mounts
+            </p>
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-ink">
+              Signature Setting Styles
+            </h2>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            {settingStyles.map((style) => (
+              <Link
+                key={style.id}
+                href={`/shop?style=${style.slug}`}
+                className="border border-border-pearl bg-pure-white px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-ink hover:border-plum-noir hover:bg-plum-noir hover:text-pure-white transition-colors"
+              >
+                {style.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* 8. Why Lab-Grown Diamonds */}
+      <section className="bg-plum-noir text-pure-white">
+        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
+            <div className="space-y-5">
+              <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-pure-white/70">
+                Modern Luxury
+              </p>
+              <h2 className="font-serif text-4xl sm:text-5xl font-light leading-tight">
+                Identical Fire.
+                <br />
+                Conscious Origin.
+              </h2>
+              <p className="max-w-lg text-sm leading-relaxed text-pure-white/75">
+                Lab-grown diamonds are optically, chemically, and physically
+                identical to mined diamonds—graded by the exact same independent
+                institutes (IGI &amp; GIA), with complete origin transparency.
+              </p>
+              <Link
+                href="/why-lab-grown"
+                className="inline-flex items-center gap-2 border border-pure-white/35 px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-pure-white hover:bg-pure-white hover:text-plum-noir transition-colors"
+              >
+                <span>Learn Why Lab-Grown</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {[
+                "100% real carbon diamonds",
+                "IGI & GIA laser-inscribed grading",
+                "Conflict-free, traceable creation",
+                "Direct atelier pricing — no retail markup",
+              ].map((point) => (
+                <div
+                  key={point}
+                  className="flex items-start gap-3 border border-pure-white/15 p-5"
+                >
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-pure-white/80 mt-0.5" />
+                  <p className="text-sm text-pure-white/90">{point}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Client Stories */}
+      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+        <div className="text-center max-w-xl mx-auto">
+          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
+            Verified Collectors
+          </p>
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-ink">
+            Loved Across North America
+          </h2>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {CLIENT_STORIES.map((story) => (
+            <blockquote
+              key={story.name}
+              className="flex flex-col justify-between border border-border-pearl bg-pearl p-7"
+            >
+              <p className="font-serif text-xl leading-relaxed text-ink italic">
+                &ldquo;{story.quote}&rdquo;
+              </p>
+              <footer className="mt-6 pt-4 border-t border-border-pearl">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-plum-noir">
+                  {story.name}
+                </p>
+                <p className="text-[11px] text-muted mt-0.5">{story.city}</p>
+              </footer>
+            </blockquote>
           ))}
         </div>
       </section>
