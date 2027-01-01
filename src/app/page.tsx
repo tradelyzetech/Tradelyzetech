@@ -68,7 +68,7 @@ export default async function HomePage() {
     <div className="bg-pure-white text-ink">
       {/* 1. Dramatic High-Contrast Hero (Pure White × Imperial Plum Noir) */}
       <section className="relative bg-plum-noir text-pure-white">
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 sm:py-32">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-24 sm:py-32">
           <div className="max-w-2xl space-y-7">
             <p className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.28em] text-pure-white/75">
               <Sparkles className="h-3.5 w-3.5" />
@@ -112,7 +112,7 @@ export default async function HomePage() {
 
       {/* 2. Provenance Trust Bar */}
       <section className="border-b border-border-pearl bg-pearl">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 py-7 sm:grid-cols-3 sm:px-8">
+        <div className="w-full grid grid-cols-1 gap-6 px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:grid-cols-3">
           <div className="flex items-center gap-3">
             <ShieldCheck className="h-5 w-5 text-plum-noir shrink-0" />
             <div>
@@ -150,7 +150,7 @@ export default async function HomePage() {
       </section>
 
       {/* 3. Signature Collection (Live DB + Dynamic Pricing) */}
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <section className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-16 md:py-24">
         <div className="flex flex-col items-start justify-between gap-4 border-b border-border-pearl pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
@@ -178,7 +178,7 @@ export default async function HomePage() {
 
       {/* 4. Bespoke Lookbook Banner (Velvet Noir Contrast) */}
       <section className="bg-velvet-noir text-pure-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 py-20 sm:px-8 lg:grid-cols-2">
+        <div className="w-full grid grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:px-8 xl:px-10 py-16 md:py-24 lg:grid-cols-2">
           <div className="space-y-5">
             <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-pure-white/65">
               Bespoke Atelier
@@ -233,7 +233,7 @@ export default async function HomePage() {
 
       {/* 5. Collections Editorial Grid */}
       {collections.length > 0 ? (
-        <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+        <section className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-16 md:py-24">
           <div className="border-b border-border-pearl pb-6">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
               Curated Categories
@@ -271,7 +271,7 @@ export default async function HomePage() {
 
       {/* 6. Shop by Diamond Shape */}
       <section className="border-y border-border-pearl bg-pearl">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-16 md:py-24">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
@@ -311,7 +311,7 @@ export default async function HomePage() {
 
       {/* 7. Setting Styles */}
       {settingStyles.length > 0 ? (
-        <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+        <section className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-16 md:py-24">
           <div className="border-b border-border-pearl pb-6">
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
               Architectural Mounts
@@ -337,7 +337,7 @@ export default async function HomePage() {
 
       {/* 8. Why Lab-Grown Diamonds */}
       <section className="bg-plum-noir text-pure-white">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-16 md:py-24">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
             <div className="space-y-5">
               <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-pure-white/70">
@@ -383,7 +383,7 @@ export default async function HomePage() {
       </section>
 
       {/* 9. Client Stories */}
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <section className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-16 md:py-24">
         <div className="text-center max-w-xl mx-auto">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
             Verified Collectors

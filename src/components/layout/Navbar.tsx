@@ -39,7 +39,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-border-pearl bg-pure-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
+        <div className="w-full flex h-18 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 xl:px-10">
           {/* Left: Mobile menu + Brand */}
           <div className="flex items-center gap-3">
             <button
@@ -138,7 +138,7 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         {mobileOpen ? (
-          <div className="border-t border-border-pearl bg-pure-white px-6 py-6 lg:hidden">
+          <div className="border-t border-border-pearl bg-pure-white px-4 sm:px-6 py-6 lg:hidden">
             <nav className="flex flex-col space-y-4">
               {NAV_LINKS.map((link) => (
                 <Link

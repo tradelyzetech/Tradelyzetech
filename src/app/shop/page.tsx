@@ -26,7 +26,7 @@ export default async function ShopPage() {
   return (
     <div className="bg-pure-white text-ink">
       <section className="border-b border-border-pearl bg-pearl">
-        <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-10 sm:py-14">
           <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-muted">
             Fine Collection
           </p>
@@ -43,7 +43,7 @@ export default async function ShopPage() {
 
       <Suspense
         fallback={
-          <div className="mx-auto max-w-7xl px-6 py-16 text-xs uppercase tracking-[0.2em] text-muted sm:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-16 text-xs uppercase tracking-[0.2em] text-muted">
             Loading collection...
           </div>
         }

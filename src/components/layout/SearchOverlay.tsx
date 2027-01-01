@@ -89,7 +89,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
         className="w-full bg-pure-white border-b border-border-pearl shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto max-w-4xl px-6 py-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8">
           <div className="flex items-center gap-4 border-b border-plum-noir pb-3">
             <Search className="h-5 w-5 text-plum-noir shrink-0" />
             <input

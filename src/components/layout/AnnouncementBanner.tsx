@@ -19,7 +19,7 @@ export function AnnouncementBanner({
 
   return (
     <div className="relative bg-plum-noir text-pure-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-center px-10 py-2.5 text-center">
+      <div className="w-full flex items-center justify-center px-10 py-2.5 text-center">
         <Link
           href={href}
           className="text-[11px] font-medium uppercase tracking-[0.2em] hover:opacity-85 transition-opacity"

@@ -3,7 +3,7 @@ import { Heart } from "lucide-react";
 
 export default function WishlistPage() {
   return (
-    <div className="mx-auto max-w-4xl px-6 py-24 text-center">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-20 sm:py-24 text-center">
       <Heart className="mx-auto h-10 w-10 text-plum-noir stroke-[1.25] mb-5" />
       <p className="text-[11px] uppercase tracking-[0.24em] text-muted">
         Saved Favorites

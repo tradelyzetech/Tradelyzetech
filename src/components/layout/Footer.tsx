@@ -33,8 +33,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-velvet-noir text-pure-white">
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8">
+    <footer className="w-full bg-velvet-noir text-pure-white px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 pt-14 sm:pt-16 pb-10">
+      <div className="max-w-[1680px] mx-auto">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand column */}
           <div className="lg:col-span-2 space-y-5">

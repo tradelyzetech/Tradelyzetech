@@ -94,7 +94,7 @@ export default function CustomOrderPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 sm:px-8">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-10 sm:py-16">
       <div className="text-center mb-10">
         <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-muted">
           Bespoke Atelier

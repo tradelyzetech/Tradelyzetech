@@ -27,7 +27,8 @@ export function InfoPageShell({
   return (
     <div className="bg-pure-white text-ink">
       <section className="bg-plum-noir text-pure-white">
-        <div className="mx-auto max-w-4xl px-6 py-20 sm:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-20">
+          <div className="max-w-4xl">
           <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-pure-white/70">
             {eyebrow}
           </p>
@@ -38,9 +39,11 @@ export function InfoPageShell({
             {intro}
           </p>
         </div>
+        </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 py-16 sm:px-8 space-y-12">
+      <section className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-12 sm:py-16">
+        <div className="max-w-4xl space-y-12">
         {sections.map((section) => (
           <div
             key={section.heading}
@@ -74,6 +77,7 @@ export function InfoPageShell({
             <MessageCircle className="h-4 w-4" />
             <span>Speak With Concierge</span>
           </a>
+        </div>
         </div>
       </section>
     </div>

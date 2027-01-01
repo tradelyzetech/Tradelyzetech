@@ -154,7 +154,7 @@ export function ShopCatalogClient({
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-12">
       {/* Category Pills + Sort */}
       <div className="flex flex-col gap-4 border-b border-border-pearl pb-6 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -370,7 +370,7 @@ export function ShopCatalogClient({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filtered.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

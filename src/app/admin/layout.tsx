@@ -17,7 +17,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     <div className="min-h-svh bg-pure-white text-ink">
       <AdminSidebar />
       <main className="lg:pl-64">
-        <div className="mx-auto max-w-6xl px-6 py-10 sm:px-8">{children}</div>
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">{children}</div>
       </main>
     </div>
   );

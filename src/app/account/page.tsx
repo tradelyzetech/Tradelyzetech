@@ -55,7 +55,7 @@ export default async function AccountPage() {
     .orderBy(desc(orders.createdAt));
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-14 sm:px-8">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-10 sm:py-14">
       <div className="border-b border-border-pearl pb-6">
         <p className="text-[11px] uppercase tracking-[0.22em] text-muted">
           Signed in as {user.email}

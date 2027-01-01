@@ -120,7 +120,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -168,7 +168,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 View All
               </Link>
             </div>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {related.map((item) => (
                 <ProductCard key={item.id} product={item} />
               ))}
