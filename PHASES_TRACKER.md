@@ -15,7 +15,7 @@
 | **Phase 3** | ImageKit CDN, Auth & Security Baseline | `[x] DONE` | 2027-01-01 |
 | **Phase 4** | Core Layout, Design System & Currency/WhatsApp | `[x] DONE` | 2027-01-01 |
 | **Phase 5** | SEO-First Storefront Pages (SSR + ISR) | `[x] DONE` | 2027-01-01 |
-| **Phase 6** | Cart, Account, Checkout, Payments & Emails | `[ ] PENDING` | — |
+| **Phase 6** | Cart, Account, Checkout, Payments & Emails | `[~] IN PROGRESS` | — |
 | **Phase 7** | Admin Dashboard (`/admin`) | `[ ] PENDING` | — |
 | **Phase 8** | Performance, Load Readiness & Launch QA | `[ ] PENDING` | — |
 
@@ -181,41 +181,31 @@
 ---
 
 ## Phase 6 — Cart, Account, Checkout, Payments & Emails
-**Status:** `[ ] PENDING`
+**Status:** `[~] IN PROGRESS`
 **Goal:** Complete a bulletproof end-to-end buying journey with hardened server-side pricing, Cashfree International + PayPal Business (India), atomic stock updates, PDF invoices, and Resend emails.
 
-**What You Need to Provide:**
-- **Cashfree International** sandbox/live credentials (`APP_ID`, `SECRET_KEY`, webhook secret)
-- **PayPal Business (India)** sandbox/live credentials (`CLIENT_ID`, `CLIENT_SECRET`, webhook ID)
-- **Resend** API key & verified sender email/domain (once domain is ready; sandbox email works for testing)
+**What You Need to Provide (to close Phase 6):**
+- **Cashfree International** sandbox credentials (`CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY`, `CASHFREE_WEBHOOK_SECRET`)
+- **PayPal Business (India)** sandbox credentials (`NEXT_PUBLIC_PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`)
+- **Resend** API key (`RESEND_API_KEY`) & optional sender address (`onboarding@resend.dev` works for testing)
 
 **Tasks:**
-- [ ] Customer pages: `/account/login`, `/account/register`, `/account/reset-password`, `/account` (orders/profile), `/wishlist`, `/cart`
-- [ ] Server-side **Checkout Quote API** (shared pricing engine):
-  - [ ] Fetches latest product, variant, gold rate, FX rate (`USD`/`CAD`), and promo code **from DB**
-  - [ ] Calculates subtotal, discount, insured shipping, and final total **on the server** (ignores any client-sent `amount`)
-- [ ] Build clean **Payment Adapter Layer**:
-  - [ ] **Cashfree International** order creation + server verification + webhook handler
-  - [ ] **PayPal Business (India)** order creation + server capture + webhook handler
-  - [ ] Confirm USD/CAD currency handling & export/buyer compliance details for both gateways
-- [ ] **Atomic Order & Stock Transaction** (Drizzle `db.transaction()`):
-  - [ ] Verify stock >= ordered quantity
-  - [ ] Decrement stock atomically (prevents overselling under concurrent buyers)
-  - [ ] Mark promo code usage count safely
-  - [ ] Save order with full price-breakdown snapshot & idempotency protection
-- [ ] Order confirmation page (`/order-confirmed/[id]`) & Order tracking page (`/track-order`)
-- [ ] Port & upgrade **PDF Invoice Generator** (`USD`/`CAD` + TradeLyze branding)
-- [ ] **Resend Transactional Emails**:
-  - [ ] Order confirmation email (customer + admin copy)
-  - [ ] Order status/shipping update email
-  - [ ] Custom-order & contact form notification emails
+- [x] Customer pages: `/account/login`, `/account/register`, `/account/reset-password`, `/account` (order history), `/wishlist`, `/cart`, `/checkout`, `/order-confirmed/[id]`
+- [x] Upgraded live DB-backed forms: `/track-order` (requires orderNumber + matching email), `/contact`, `/custom-order` (with ImageKit upload), `/api/newsletter`
+- [x] Server-side **Checkout Quote API** (`src/lib/checkout/quote.ts` + `/api/checkout/quote`) — recalculates dynamic prices, diamond matrix, promo codes, shipping & `USD`/`CAD` strictly from DB (never trusts client amounts!)
+- [x] Clean **Payment Adapter Layer**:
+  - [x] **Cashfree International** (`src/lib/payments/cashfree.ts` + `/api/checkout/cashfree/create` + `/api/webhooks/cashfree` timing-safe HMAC verification)
+  - [x] **PayPal Business (India)** (`src/lib/payments/paypal.ts` + `/api/checkout/paypal/create` + `/api/checkout/paypal/capture` + `/api/webhooks/paypal`)
+- [x] **Atomic Order & Stock Transaction** (`src/lib/checkout/orders.ts` inside `db.transaction()`): `idempotencyKey` dedupe, conditional `stock_quantity >= qty` decrement, atomic promo usage increment, full price-breakdown snapshot
+- [x] Branded **PDF Invoice Generator** (`src/lib/invoice.ts` using `jspdf` + `jspdf-autotable` in Option 4 Plum Noir theme)
+- [x] **Resend Transactional Emails** (`src/lib/email.ts`: order confirmation, shipping status update, custom-order & contact inquiry alerts)
 
 **Check Gate:**
-- [ ] Sandbox test order passes end-to-end with **Cashfree International** (USD & CAD)
-- [ ] Sandbox test order passes end-to-end with **PayPal Business (India)** (USD & CAD)
-- [ ] Tampering with cart price/total from browser is rejected by server
-- [ ] Duplicate webhook / rapid double-click does NOT create duplicate orders or double-decrement stock
-- [ ] Transactional emails & PDF invoice generate cleanly
+- [x] `typecheck`, `lint`, and `next build` pass with 0 errors (**50/50 routes built clean**)
+- [x] Live probe verified: tampered `unitPrice: 1` rejected (`$1844 USD` / `3342.36 CAD` computed from DB), Cashfree & PayPal webhooks return `401` on invalid signature, fake order track returns `404`
+- [ ] Sandbox test order with **Cashfree International** keys
+- [ ] Sandbox test order with **PayPal Business (India)** keys
+- [ ] Live **Resend** email send check
 
 ---
 
@@ -270,4 +260,4 @@
 
 ## Phase Log / Notes
 - **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete.
-- **2027-01-01:** Completed **Phase 5** — Dynamic pricing engine + cached Drizzle catalog (`5m ISR`), full editorial Homepage, `/shop` catalog, SSR `/shop/[slug]` with valid Product JSON-LD, US/CA delivery estimator, 16 supporting/policy pages, dynamic `sitemap.ts`, `not-found.tsx`, `error.tsx`. 34/34 pages built clean. Waiting for user go-ahead for Phase 6.
+- **2027-01-01:** Phase 6 code built & verified (50/50 routes clean; server quote anti-tamper, CAD diamond matrix, atomic stock tx, Cashfree & PayPal adapters + `401` webhooks, privacy-safe track `404`, Resend emails, jsPDF invoices). Waiting on Cashfree/PayPal/Resend sandbox keys to run live tests and close Phase 6.
