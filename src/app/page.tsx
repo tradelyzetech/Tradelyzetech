@@ -17,6 +17,7 @@ import {
 } from "@/lib/catalog";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { StoneShapeIcon } from "@/components/ui/StoneShapeIcons";
+import { Hero } from "@/components/home/Hero";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 300;
@@ -66,46 +67,43 @@ export default async function HomePage() {
 
   return (
     <div className="bg-pure-white text-ink">
-      {/* 1. Dramatic High-Contrast Hero (Pure White × Imperial Plum Noir) */}
-      <section className="relative bg-plum-noir text-pure-white">
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-24 sm:py-32">
-          <div className="max-w-2xl space-y-7">
-            <p className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.28em] text-pure-white/75">
+      {/* 1. Full-Bleed Cinematic Atelier Film (ImageKit CDN + Backup Poster) */}
+      <Hero />
+
+      {/* SEO Editorial Intro Strip (Pure White × Imperial Plum Noir) */}
+      <section className="w-full bg-plum-noir text-pure-white border-b border-pure-white/10">
+        <div className="w-full flex flex-col gap-6 px-4 sm:px-6 lg:px-8 xl:px-10 py-10 md:py-12 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="inline-flex items-center gap-2 text-[10.5px] font-medium uppercase tracking-[0.26em] text-pure-white/70">
               <Sparkles className="h-3.5 w-3.5" />
               <span>
                 {hero.eyebrow || "IGI & GIA Certified Lab-Grown Diamonds"}
               </span>
             </p>
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-light leading-[1.06] tracking-tight">
-              {hero.heading || (
-                <>
-                  Pure White Light.
-                  <br />
-                  <span className="italic">Unmistakable</span> Contrast.
-                </>
-              )}
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light leading-tight tracking-tight">
+              {hero.heading || "Pure White Light. Unmistakable Contrast."}
             </h1>
-            <p className="max-w-lg text-sm sm:text-base leading-relaxed text-pure-white/75">
+            <p className="text-xs sm:text-sm leading-relaxed text-pure-white/75">
               {hero.subheading || BRAND_CONFIG.description}
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href={hero.ctaHref || "/shop"}
-                className="inline-flex items-center gap-2.5 bg-pure-white px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-plum-noir hover:bg-pearl transition-colors"
-              >
-                <span>{hero.ctaLabel || "Explore Collection"}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 border border-pure-white/35 px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-pure-white hover:bg-pure-white/10 transition-colors"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Book Concierge</span>
-              </a>
-            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href={hero.ctaHref || "/shop"}
+              className="inline-flex items-center gap-2.5 bg-pure-white px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-plum-noir hover:bg-pearl transition-colors"
+            >
+              <span>{hero.ctaLabel || "Explore Collection"}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 border border-pure-white/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-pure-white hover:bg-pure-white/10 transition-colors"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>Book Concierge</span>
+            </a>
           </div>
         </div>
       </section>
