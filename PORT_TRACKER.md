@@ -34,8 +34,8 @@
 
 | Step | Title | Status | Completed Date | Commit |
 | :--- | :--- | :--- | :--- | :--- |
-| **Step 1** | Dynamic Pricing Audit & Parity Fix | `[x] DONE` | 2027-01-01 | `step-1` |
-| **Step 2** | Global Styles & Chrome (Banner, Navbar, Footer, CartDrawer, SearchOverlay) | `[ ] PENDING` | — | — |
+| **Step 1** | Dynamic Pricing Audit & Parity Fix | `[x] DONE` | 2027-01-01 | `6d76385` |
+| **Step 2** | Global Styles & Chrome (Banner, Navbar, Footer, CartDrawer, SearchOverlay) | `[x] DONE` | 2027-01-01 | `step-2` |
 | **Step 3** | Homepage (`/`) — All 9 Sections Top to Bottom | `[ ] PENDING` | — | — |
 | **Step 4** | Catalog & Product Detail (`/shop`, `/shop/[slug]`) | `[ ] PENDING` | — | — |
 | **Step 5** | Dedicated Editorial Pages (8 Pages + `/connect`) | `[ ] PENDING` | — | — |
@@ -106,21 +106,21 @@
 ---
 
 ### Step 2 — Global Styles & Chrome
-**Status:** `[ ] PENDING`
+**Status:** `[x] DONE` (2027-01-01)
 **Goal:** Verbatim port global typography/utilities + top bar, navbar, footer, cart drawer, and search overlay.
 
-- [ ] Port `globals.css` utilities safely inside Tailwind v4 `@layer` (no unlayered `* { margin: 0; padding: 0; }`)
-- [ ] Port `AnnouncementBanner.jsx` → `src/components/layout/AnnouncementBanner.tsx`
-- [ ] Port `Navbar.jsx` → `src/components/layout/Navbar.tsx` (exact heights, padding, mega-menu, mobile menu; keep `US USD`/`CA CAD` switcher)
-- [ ] Port `Footer.jsx` → `src/components/layout/Footer.tsx` (exact 5-column layout, spacing, newsletter `/api/newsletter`, Option 4 colors)
-- [ ] Port `CartDrawer.jsx` → `src/components/layout/CartDrawer.tsx`
-- [ ] Port `SearchOverlay.jsx` → `src/components/layout/SearchOverlay.tsx` (keep Drizzle `/api/search`)
-- [ ] Mirror any missing `Bhavnagar-Ecom` assets referenced by these files to ImageKit CDN
+- [x] Port `globals.css` utilities safely inside Tailwind v4 `@layer` (no unlayered `* { margin: 0; padding: 0; }`)
+- [x] Port `AnnouncementBanner.jsx` → `src/components/layout/AnnouncementBanner.tsx`
+- [x] Port `Navbar.jsx` → `src/components/layout/Navbar.tsx` (exact heights, padding, mega-menu, mobile menu; keep `US USD`/`CA CAD` switcher)
+- [x] Port `Footer.jsx` → `src/components/layout/Footer.tsx` (exact 5-column layout, spacing, newsletter `/api/newsletter`, Option 4 colors)
+- [x] Port `CartDrawer.jsx` → `src/components/layout/CartDrawer.tsx`
+- [x] Port `SearchOverlay.jsx` → `src/components/layout/SearchOverlay.tsx` (keep Drizzle `/api/search`)
+- [x] Mirror any missing `Bhavnagar-Ecom` assets referenced by these files to ImageKit CDN *(all already mirrored in Batch A)*
 
 **Check Gate:**
-- [ ] `typecheck`, `lint`, and `build` pass
-- [ ] Visual browser check confirms exact heights, spacing, menus, and mobile layout in Option 4 Plum Noir
-- [ ] Zero client-brand strings or warm/gold/silver/emerald colors
+- [x] `typecheck`, `lint`, and `build` pass (`0` errors, **72/72 routes**, `5m` ISR intact)
+- [x] Visual browser check confirms exact heights, spacing, menus, search sheet, footer single-row pills, and mobile drawer in Option 4 Plum Noir (`TRADELYZE` centered at `729.5px`, hover-click mega-menu fixed, `"oval"` search clean, zero `404`/console errors)
+- [x] Zero client-brand strings or warm/gold/silver/emerald colors (`STEP2_CLEAN_SCAN: OK`)
 
 ---
 
@@ -254,4 +254,5 @@
 
 ## Step Log / Notes
 - **2027-01-01:** Created `PORT_TRACKER.md` with complete side-by-side page map and 9-step 1-to-1 verbatim port plan. Ready to start **Step 1 — Dynamic Pricing Audit & Parity Fix** on approval.
-- **2027-01-01:** Completed **Step 1 — Dynamic Pricing Audit & Parity Fix**. Fixed card→PDP→JSON-LD price jump via canonical `getDefaultProductVariant()`, fixed multi-shape matrix fallback leak, updated explicit `0%` tax handling, matched breakdown display with live karat `$/g` & Subtotal, added admin live karat previews (`/admin/gold-rate`), live price column (`/admin/products`), live preview + `sizeWeightVariants` & `diamondPriceMatrix` editors (`ProductForm`), persisted matrices + auto-synced `priceUsd` in `/api/admin/products/*`, and seeded full size/diamond matrices across all 10 live Supabase products. Verified `db:seed`, `typecheck`, `lint`, `build` (**72/72**), formula parity (`$3,047` exact), PDP JSON-LD (`1327` exact), and checkout quote (`$1,327 USD` default / `4204.86 CAD` upgraded).
+- **2027-01-01:** Completed **Step 1 — Dynamic Pricing Audit & Parity Fix** (`6d76385`). Fixed card→PDP→JSON-LD price jump via canonical `getDefaultProductVariant()`, fixed multi-shape matrix fallback leak, updated explicit `0%` tax handling, matched breakdown display with live karat `$/g` & Subtotal, added admin live karat previews (`/admin/gold-rate`), live price column (`/admin/products`), live preview + `sizeWeightVariants` & `diamondPriceMatrix` editors (`ProductForm`), persisted matrices + auto-synced `priceUsd` in `/api/admin/products/*`, and seeded full size/diamond matrices across all 10 live Supabase products. Verified `db:seed`, `typecheck`, `lint`, `build` (**72/72**), formula parity (`$3,047` exact), PDP JSON-LD (`1327` exact), and checkout quote (`$1,327 USD` default / `4204.86 CAD` upgraded).
+- **2027-01-01:** Completed **Step 2 — Global Styles & Chrome**. Verbatim ported `globals.css` (safe `@layer base`, `.font-cormorant`, `.font-inter`, `.custom-scrollbar`, `36s` marquee), `AnnouncementBanner`, `Navbar` (wrapping `AnnouncementBanner` inside sticky `<header>`, `h-20`, `max-w-[1400px]` mega-menu, hover+click fix, live `US USD`/`CA CAD` switcher, centered `TRADELYZE` logo, nested mobile drawer), `Footer` (5-col `max-w-[1680px]`, live `/api/newsletter`, single-row payment pills & legal bar), `CartDrawer` (`max-w-[430px]`), and `SearchOverlay` (full-width top discovery sheet with live Drizzle `/api/search` & live `Trending Signatures`). Verified `typecheck`, `lint`, `build` (**72/72**, `5m` ISR), zero leaks/old colors, and full desktop (`1440×900`) + mobile (`390×844`) browser check.

@@ -1,35 +1,108 @@
 "use client";
 
-import Link from "next/link";
-import { BRAND_CONFIG } from "@/config/brand";
+import { useCallback, useSyncExternalStore } from "react";
+import { X } from "lucide-react";
 
-const MARQUEE_MESSAGES = [
-  "Complimentary Insured Express Shipping to USA & Canada on Orders Over $500",
-  "IGI & GIA Certified Lab-Grown Diamonds · Laser-Inscribed Authenticity",
-  "Country-Wise USD & CAD Checkout · Cashfree & PayPal Protected",
-  "30-Day Returns & Lifetime Atelier Care on Every Piece",
-];
+const STORAGE_KEY = "tlzPromoBannerDismissed";
+
+const listeners = new Set<() => void>();
+
+function subscribeBanner(callback: () => void) {
+  listeners.add(callback);
+  return () => {
+    listeners.delete(callback);
+  };
+}
+
+function getDismissedSnapshot(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.sessionStorage.getItem(STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+const DEFAULT_TRUST_SLIDES = [
+  {
+    id: "us-ca-shipping",
+    prefix: "Complimentary Gift Wrapping & Insured USA & Canada Shipping",
+    highlight: "IGI & GIA Certified",
+    suffix: "",
+  },
+  {
+    id: "us-ca-returns",
+    prefix: "Free 30-Day Hassle-Free Returns &",
+    highlight: "Lifetime Manufacturing Warranty",
+    suffix: "",
+  },
+  {
+    id: "currency-notice",
+    prefix: "Seamless Checkout in USD & CAD",
+    highlight: "Free Shipping Over $500 USD",
+    suffix: "",
+  },
+] as const;
 
 export function AnnouncementBanner() {
-  const repeated = [...MARQUEE_MESSAGES, ...MARQUEE_MESSAGES];
+  const isDismissed = useSyncExternalStore(
+    subscribeBanner,
+    getDismissedSnapshot,
+    () => false
+  );
+
+  const handleDismiss = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, "true");
+    } catch {
+      // ignore storage errors
+    }
+    listeners.forEach((listener) => listener());
+  }, []);
+
+  if (isDismissed) return null;
+
+  const renderSlideGroup = (groupKey: string) => (
+    <div key={groupKey} className="flex items-center shrink-0">
+      {DEFAULT_TRUST_SLIDES.map((slide) => (
+        <div
+          key={`${groupKey}-${slide.id}`}
+          className="flex items-center shrink-0 px-6 sm:px-10"
+        >
+          <p className="text-[10px] sm:text-[11px] font-inter font-normal text-pearl uppercase tracking-[1.8px] whitespace-nowrap">
+            {slide.prefix} &bull;{" "}
+            <span className="font-medium text-pure-white">
+              {slide.highlight}
+            </span>
+            {slide.suffix}
+          </p>
+          <span
+            className="ml-6 sm:ml-10 w-1 h-1 rotate-45 bg-pure-white/75 inline-block shrink-0"
+            aria-hidden="true"
+          />
+        </div>
+      ))}
+    </div>
+  );
 
   return (
-    <div
-      role="region"
-      aria-label={`${BRAND_CONFIG.name} announcements`}
-      className="relative w-full overflow-hidden bg-plum-noir text-pure-white py-2.5 select-none"
-    >
-      <div className="animate-announcement-marquee flex items-center gap-12 whitespace-nowrap">
-        {repeated.map((msg, idx) => (
-          <Link
-            key={`${idx}-${msg.slice(0, 12)}`}
-            href="/shop"
-            className="inline-flex items-center gap-12 text-[10.5px] font-medium uppercase tracking-[0.22em] text-pure-white/95 hover:text-pure-white transition-opacity"
-          >
-            <span>{msg}</span>
-            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-pure-white/50" />
-          </Link>
-        ))}
+    <div className="bg-plum-noir text-pure-white py-2 relative overflow-hidden border-b border-pure-white/20 select-none">
+      {/* Continuous seamless right-to-left scrolling marquee (duplicated twice for infinite loop) */}
+      <div className="animate-announcement-marquee items-center">
+        {renderSlideGroup("track-a")}
+        {renderSlideGroup("track-b")}
+      </div>
+
+      {/* Subtle right fade + dismiss button */}
+      <div className="absolute right-0 top-0 bottom-0 flex items-center pl-8 pr-3 sm:pr-4 bg-gradient-to-l from-plum-noir via-plum-noir/95 to-transparent z-10">
+        <button
+          type="button"
+          onClick={handleDismiss}
+          className="p-1 text-pearl/70 hover:text-pure-white transition-colors"
+          aria-label="Dismiss announcement"
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
       </div>
     </div>
   );

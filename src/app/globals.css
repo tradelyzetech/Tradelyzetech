@@ -14,21 +14,64 @@
   --color-border-pearl: #e3dce1;
 }
 
-html,
-body {
-  background-color: var(--color-pure-white);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background-color: var(--color-pure-white);
+    color: var(--color-ink);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-cormorant), Georgia, serif;
+  }
+
+  ::selection {
+    background-color: var(--color-plum-noir);
+    color: var(--color-pure-white);
+  }
 }
 
-::selection {
-  background-color: var(--color-plum-noir);
-  color: var(--color-pure-white);
+.font-cormorant {
+  font-family: var(--font-cormorant), Georgia, serif;
 }
 
-/* Smooth horizontal carousels without clunky scrollbars */
+.font-inter {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+/* Custom subtle scrollbar utility (ported from Bhavnagar-Ecom in Option 4 Plum Noir) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(35, 15, 29, 0.22);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(35, 15, 29, 0.55);
+}
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(35, 15, 29, 0.22) transparent;
+}
+
+/* Hide scrollbars cleanly for horizontal pill bars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -37,7 +80,7 @@ body {
   scrollbar-width: none;
 }
 
-/* Smooth infinite right-to-left announcement marquee */
+/* Smooth infinite right-to-left announcement marquee (36s verbatim cadence) */
 @keyframes announcement-marquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -50,7 +93,7 @@ body {
 .animate-announcement-marquee {
   display: flex;
   width: max-content;
-  animation: announcement-marquee 38s linear infinite;
+  animation: announcement-marquee 36s linear infinite;
 }
 
 .animate-announcement-marquee:hover {
