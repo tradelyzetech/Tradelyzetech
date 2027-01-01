@@ -228,7 +228,7 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
                 >
                   {filteredProducts.map((product) => (
                     <div key={product.id} className="w-1/4 shrink-0 px-2.5">
-                      <ProductCard product={product} />
+                      <ProductCard product={product} compact />
                     </div>
                   ))}
                 </div>
@@ -275,7 +275,7 @@ export function FeaturedProducts({ products }: FeaturedProductsProps) {
                     key={product.id}
                     className="w-[80%] sm:w-[46%] md:w-[32%] shrink-0 snap-start"
                   >
-                    <ProductCard product={product} />
+                    <ProductCard product={product} compact />
                   </div>
                 ))}
               </div>

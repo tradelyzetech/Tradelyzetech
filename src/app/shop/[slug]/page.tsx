@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
 import {
   getAllActiveProducts,
@@ -50,7 +50,9 @@ export async function generateMetadata({
       description,
       url: `${BRAND_CONFIG.siteUrl}${canonical}`,
       type: "website",
-      images: product.images[0] ? [{ url: product.images[0], alt: product.name }] : [],
+      images: product.images[0]
+        ? [{ url: product.images[0], alt: product.name }]
+        : [],
     },
     twitter: {
       card: "summary_large_image",
@@ -74,11 +76,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   }
 
   const reviewData = await getApprovedReviewsForProduct(product.id);
-  const related = allProducts
-    .filter((p) => p.id !== product.id)
-    .slice(0, 3);
+  const targetCat = product.category.toLowerCase().trim();
+  const sameCategory = allProducts.filter(
+    (p) => p.id !== product.id && p.category.toLowerCase().trim() === targetCat
+  );
+  const others = allProducts.filter(
+    (p) => p.id !== product.id && p.category.toLowerCase().trim() !== targetCat
+  );
+  const related = [...sameCategory, ...others].slice(0, 4);
 
-  // Valid Schema.org Product JSON-LD for Google Rich Results
+  // Valid Schema.org Product JSON-LD for Google Rich Results (synced with Step 1 default variant)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -114,68 +121,57 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   };
 
   return (
-    <div className="bg-pure-white text-ink">
+    <div className="min-h-screen flex flex-col bg-pure-white text-ink overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-8 flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-muted"
-        >
-          <Link href="/" className="hover:text-plum-noir">
-            Home
-          </Link>
-          <ChevronRight className="h-3 w-3" />
-          <Link href="/shop" className="hover:text-plum-noir">
-            Shop
-          </Link>
-          <ChevronRight className="h-3 w-3" />
-          <span className="truncate text-ink">{product.name}</span>
-        </nav>
+      <ProductConfigurator
+        product={product}
+        pricingConfig={pricingConfig}
+        reviewCount={reviewData.count}
+        reviewAverage={reviewData.average}
+      />
 
-        <ProductConfigurator
-          product={product}
-          pricingConfig={pricingConfig}
-          reviewCount={reviewData.count}
-          reviewAverage={reviewData.average}
-        />
-
-        <ProductReviews
-          reviews={reviewData.reviews}
-          count={reviewData.count}
-          average={reviewData.average}
-        />
-
-        {related.length > 0 ? (
-          <section className="mt-20 border-t border-border-pearl pt-16">
-            <div className="flex items-end justify-between mb-10">
+      {/* Full-Width Related Pieces ("Complete the Look") */}
+      {related.length > 0 && (
+        <section className="w-full bg-pure-white py-14 md:py-20 px-4 sm:px-6 lg:px-8">
+          <div className="w-full">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-border-pearl mb-8">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
-                  Complete Your Collection
-                </p>
-                <h2 className="mt-2 font-serif text-3xl font-normal text-ink">
-                  You May Also Admire
+                <span className="inline-flex items-center gap-2 font-inter font-medium text-[11px] tracking-[2.4px] uppercase text-plum-noir mb-2">
+                  <span className="w-5 h-[1px] bg-plum-noir" aria-hidden="true" />
+                  Curated Pairings
+                </span>
+                <h2 className="font-cormorant text-[34px] sm:text-[42px] text-ink font-normal leading-tight">
+                  Complete the Look
                 </h2>
               </div>
+
               <Link
                 href="/shop"
-                className="text-xs font-medium uppercase tracking-[0.18em] text-plum-noir underline underline-offset-4 hover:opacity-75"
+                className="inline-flex items-center gap-1.5 font-inter text-[11px] uppercase tracking-[1.8px] font-medium text-ink hover:text-plum-noir border-b border-ink pb-1 self-start sm:self-auto transition-colors"
               >
-                View All
+                Explore Full Collection <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {related.map((item) => (
-                <ProductCard key={item.id} product={item} />
+                <ProductCard key={item.id} product={item} compact />
               ))}
             </div>
-          </section>
-        ) : null}
-      </div>
+          </div>
+        </section>
+      )}
+
+      <ProductReviews
+        reviews={reviewData.reviews}
+        count={reviewData.count}
+        average={reviewData.average}
+        productSlug={product.slug}
+      />
     </div>
   );
 }

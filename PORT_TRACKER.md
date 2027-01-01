@@ -36,8 +36,8 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Step 1** | Dynamic Pricing Audit & Parity Fix | `[x] DONE` | 2027-01-01 | `6d76385` |
 | **Step 2** | Global Styles & Chrome (Banner, Navbar, Footer, CartDrawer, SearchOverlay) | `[x] DONE` | 2027-01-01 | `e2fa26c` |
-| **Step 3** | Homepage (`/`) — All 9 Sections Top to Bottom | `[x] DONE` | 2027-01-01 | `step-3` |
-| **Step 4** | Catalog & Product Detail (`/shop`, `/shop/[slug]`) | `[ ] PENDING` | — | — |
+| **Step 3** | Homepage (`/`) — All 9 Sections Top to Bottom | `[x] DONE` | 2027-01-01 | `1cd88f7` |
+| **Step 4** | Catalog & Product Detail (`/shop`, `/shop/[slug]`) | `[x] DONE` | 2027-01-01 | `step-4` |
 | **Step 5** | Dedicated Editorial Pages (8 Pages + `/connect`) | `[ ] PENDING` | — | — |
 | **Step 6** | Forms, Tracking & Policy Pages (8 Pages) | `[ ] PENDING` | — | — |
 | **Step 7** | Commerce & Account Pages (8 Pages) | `[ ] PENDING` | — | — |
@@ -146,19 +146,19 @@
 ---
 
 ### Step 4 — Catalog & Product Detail (`/shop`, `/shop/[slug]`)
-**Status:** `[ ] PENDING`
+**Status:** `[x] DONE` (2027-01-01)
 **Goal:** Verbatim port `/shop` catalog, `ProductCard`, and `/shop/[slug]` PDP experience while keeping SEO JSON-LD, ISR, and fixed dynamic pricing.
 
-- [ ] `ProductCard.jsx` → `src/components/shop/ProductCard.tsx`
-- [ ] `app/shop/page.jsx` → `src/app/shop/page.tsx` + `src/components/shop/ShopCatalogClient.tsx`
-- [ ] `ProductGallery.jsx` → `src/components/product/ProductGallery.tsx`
-- [ ] `AddToCartButton.jsx` / `app/shop/[slug]/page.jsx` → `src/components/product/ProductConfigurator.tsx` + `src/app/shop/[slug]/page.tsx` (preserve `generateStaticParams`, `generateMetadata`, `Product` JSON-LD, US/CA delivery check, dynamic pricing)
-- [ ] `ReviewSection.jsx` → `src/components/product/ProductReviews.tsx`
+- [x] `ProductCard.jsx` → `src/components/shop/ProductCard.tsx` (`compact` + full modes, `LIMITED OFFER` / `OUT OF STOCK`, wishlist heart via `src/lib/wishlist.ts`, interactive metal swatches, `Save $X`, desktop slide-in `Add to Bag`)
+- [x] `app/shop/page.jsx` → `src/app/shop/page.tsx` (`5m` ISR) + `src/components/shop/ShopCatalogClient.tsx` (Pearl masthead, live snapshot strip, category tabs with counts, inline toolbar, 3/4-col density toggle, slide-out `Refine Selection` drawer, Velvet Noir bottom concierge band)
+- [x] `ProductGallery.jsx` → `src/components/product/ProductGallery.tsx` (vertical thumbnail rail, swipe/arrows, video support, full-screen lightbox zoom)
+- [x] `AddToCartButton.jsx` / `app/shop/[slug]/page.jsx` → `src/components/product/ProductConfigurator.tsx` + `src/app/shop/[slug]/page.tsx` (preserve `generateStaticParams`, `generateMetadata`, `Product` JSON-LD, US/CA delivery check, dynamic pricing, engraving popover, Find My Size modal, Technical Dossier tabs, Velvet Noir Presentation Suite, Complete the Look 4-card grid)
+- [x] `ReviewSection.jsx` → `src/components/product/ProductReviews.tsx`
 
 **Check Gate:**
-- [ ] `typecheck`, `lint`, and `build` pass (all active products prerendered `5m` ISR)
-- [ ] Visual browser check on `/shop` and `/shop/[slug]` matches `Bhavnagar-Ecom` sizes, layout, gallery, and variant controls
-- [ ] Dynamic pricing updates live on karat/size/shape/carat changes
+- [x] `typecheck`, `lint`, and `build` pass (`0` errors, **72/72 routes**, all 10 active products prerendered `5m` ISR)
+- [x] Visual browser check on `/shop` and `/shop/classic-oval-solitaire-ring` matches `Bhavnagar-Ecom` sizes, layout, gallery, drawer, and modals on desktop (`1440×900`) & mobile (`390×844`) — `0` console errors, `0` broken images, `0` overflow
+- [x] Dynamic pricing verified end-to-end in browser: card `$1,327` === PDP initial `$1,327` → `18K` / `2.50 ct` / `US 8` = **`$3,047`** → `CartDrawer` **`$3,047`**
 
 ---
 
@@ -256,4 +256,5 @@
 - **2027-01-01:** Created `PORT_TRACKER.md` with complete side-by-side page map and 9-step 1-to-1 verbatim port plan. Ready to start **Step 1 — Dynamic Pricing Audit & Parity Fix** on approval.
 - **2027-01-01:** Completed **Step 1 — Dynamic Pricing Audit & Parity Fix** (`6d76385`). Fixed card→PDP→JSON-LD price jump via canonical `getDefaultProductVariant()`, fixed multi-shape matrix fallback leak, updated explicit `0%` tax handling, matched breakdown display with live karat `$/g` & Subtotal, added admin live karat previews (`/admin/gold-rate`), live price column (`/admin/products`), live preview + `sizeWeightVariants` & `diamondPriceMatrix` editors (`ProductForm`), persisted matrices + auto-synced `priceUsd` in `/api/admin/products/*`, and seeded full size/diamond matrices across all 10 live Supabase products. Verified `db:seed`, `typecheck`, `lint`, `build` (**72/72**), formula parity (`$3,047` exact), PDP JSON-LD (`1327` exact), and checkout quote (`$1,327 USD` default / `4204.86 CAD` upgraded).
 - **2027-01-01:** Completed **Step 2 — Global Styles & Chrome** (`e2fa26c`). Verbatim ported `globals.css` (safe `@layer base`, `.font-cormorant`, `.font-inter`, `.custom-scrollbar`, `36s` marquee), `AnnouncementBanner`, `Navbar` (wrapping `AnnouncementBanner` inside sticky `<header>`, `h-20`, `max-w-[1400px]` mega-menu, hover+click fix, live `US USD`/`CA CAD` switcher, centered `TRADELYZE` logo, nested mobile drawer), `Footer` (5-col `max-w-[1680px]`, live `/api/newsletter`, single-row payment pills & legal bar), `CartDrawer` (`max-w-[430px]`), and `SearchOverlay` (full-width top discovery sheet with live Drizzle `/api/search` & live `Trending Signatures`). Verified `typecheck`, `lint`, `build` (**72/72**, `5m` ISR), zero leaks/old colors, and full desktop (`1440×900`) + mobile (`390×844`) browser check.
-- **2027-01-01:** Completed **Step 3 — Homepage (`/`) — All 9 Sections Top to Bottom**. Verbatim ported all 9 `Bhavnagar-Ecom/components/home/*` sections (`Hero`, `TrustBar`, `FeaturedProducts` sliding rail, `BespokeLookbook`, `CategoryEditorialShowcase` cinema split stage, `DiamondShapeBar`, `SettingStyleShowcase`, `WhyLabGrown`, `Testimonials` + Atelier Guides band) and `src/app/page.tsx` (`5m` ISR) in Option 4 Plum Noir with ImageKit CDN media and live Drizzle catalog props. Verified `STEP3_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (**72/72**, `5m` ISR), and desktop (`1440×900`) + mobile (`390×844`) browser checks (fixed Hero `Unmute` position + Category 6-tab single-row fit).
+- **2027-01-01:** Completed **Step 3 — Homepage (`/`) — All 9 Sections Top to Bottom** (`1cd88f7`). Verbatim ported all 9 `Bhavnagar-Ecom/components/home/*` sections (`Hero`, `TrustBar`, `FeaturedProducts` sliding rail, `BespokeLookbook`, `CategoryEditorialShowcase` cinema split stage, `DiamondShapeBar`, `SettingStyleShowcase`, `WhyLabGrown`, `Testimonials` + Atelier Guides band) and `src/app/page.tsx` (`5m` ISR) in Option 4 Plum Noir with ImageKit CDN media and live Drizzle catalog props. Verified `STEP3_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (**72/72**, `5m` ISR), and desktop (`1440×900`) + mobile (`390×844`) browser checks (fixed Hero `Unmute` position + Category 6-tab single-row fit).
+- **2027-01-01:** Completed **Step 4 — Catalog & Product Detail (`/shop`, `/shop/[slug]`)**. Verbatim ported `ProductCard` (with shared `src/lib/wishlist.ts`, swatches, hover `Add to Bag`, `compact` prop wired into homepage sections), `ShopCatalogClient` + `/shop` (`5m` ISR, live snapshot strip, inline toolbar, 3/4-col density toggle, slide-out `Refine Selection` drawer), `ProductGallery` (vertical rail + lightbox zoom), `ProductConfigurator` (sticky gallery, Step 1 breakdown accordion, framed 3-step configurator, engraving popover, Find My Size modal, US/CA delivery estimator, Technical Dossier tabs, Velvet Noir Presentation Suite), `ProductReviews`, and `/shop/[slug]` (`5m` ISR + `Product` JSON-LD + Complete the Look). Verified `STEP4_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (**72/72**), and full browser pass (`$1,327` card === PDP initial → `$3,047` `18K`/`2.50 ct`/`US 8` → `CartDrawer` `$3,047`, ZIP `10001` estimate, `0` errors, `0` overflow).

@@ -412,7 +412,7 @@ export function CategoryEditorialShowcase({
               /* Balanced 2-Column Stage when category has 1 active piece */
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 flex-grow items-stretch">
                 <div className="h-full">
-                  <ProductCard product={displayedItems[0]} />
+                  <ProductCard product={displayedItems[0]} compact />
                 </div>
 
                 <div className="bg-pearl border border-border-pearl flex flex-col justify-between overflow-hidden">
@@ -469,7 +469,7 @@ export function CategoryEditorialShowcase({
                 }`}
               >
                 {displayedItems.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard key={product.id} product={product} compact />
                 ))}
               </div>
             ) : (
