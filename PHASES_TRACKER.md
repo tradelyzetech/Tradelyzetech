@@ -10,7 +10,7 @@
 | Phase | Name | Status | Completed Date |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Brand, Business & Stack Lock | `[x] DONE` | 2027-01-01 |
-| **Phase 1** | Accounts & Clean Foundation Setup | `[~] IN PROGRESS` | — |
+| **Phase 1** | Accounts & Clean Foundation Setup | `[x] DONE` | 2027-01-01 |
 | **Phase 2** | Database Schema & Drizzle ORM | `[ ] PENDING` | — |
 | **Phase 3** | ImageKit CDN, Auth & Security Baseline | `[ ] PENDING` | — |
 | **Phase 4** | Core Layout, Design System & Currency/WhatsApp | `[ ] PENDING` | — |
@@ -39,13 +39,13 @@
 ---
 
 ## Phase 1 — Accounts & Clean Foundation Setup
-**Status:** `[~] IN PROGRESS`
+**Status:** `[x] DONE` (2027-01-01)
 **Goal:** Set up a brand-new, clean, type-safe project connected to your new GitHub repo, Vercel project, and fresh Supabase project.
 
-**What You Need to Provide:**
-- Push commit `cb64b69` to `https://github.com/tradelyzetech/Tradelyzetech.git` (via GitHub Desktop)
-- Grant Vercel's GitHub App access to `tradelyzetech` org so `tradelyze-ecommerce` auto-deploys on push (currently Vercel only sees `dipak08v14`)
-- Add the **Supabase** plugin OR create a new Supabase project & share URL / Anon Key / Service Role Key / Postgres `DATABASE_URL` *(never reuse `Bhavnagar-Ecom` keys)*
+**What You Provided (All Complete):**
+- GitHub repo `https://github.com/tradelyzetech/Tradelyzetech.git` connected & initial commit pushed
+- New Vercel account `Tradelyze` (`team_QHA182k0afpFCFhlSzpTlnlr`) connected to Antigravity & linked to `tradelyzetech` GitHub org
+- Supabase project `tradelyzetech` (`wdiqhmfdspanypeepgsk`, `us-east-1`) + publishable/secret keys + `DATABASE_URL` (Transaction pooler `:6543`)
 
 **Tasks:**
 - [x] Initialize fresh **Next.js 16.5.3 (App Router) + React 19.3.1 + TypeScript 5.9 + Tailwind CSS 4.3.5** project
@@ -55,16 +55,18 @@
   - [x] `src/config/currency.ts` (`USD` for USA, `CAD` for Canada, symbols & formatting)
 - [x] Create clean `.env.example` (documented, no secrets) — `.env.local` pending Supabase keys
 - [x] Verify `.gitignore` covers `.env*`, `env.txt`, build outputs, and temp files
+- [x] Create `.env.local` (gitignored) with `tradelyzetech` (`us-east-1`) Supabase URL & keys
 - [x] Initial local git commit created (`cb64b69` on `main`)
-- [ ] Push to GitHub `origin main` (`https://github.com/tradelyzetech/Tradelyzetech.git`) & link to Vercel project
-- [x] Create fresh **Vercel** project `tradelyze-ecommerce` (`prj_Adfe3g3GFi6wSQzVD7iF446jXMT7`) & deploy live (`https://tradelyze-ecommerce.vercel.app`)
-- [ ] Connect new **Supabase** project & set `.env.local` + Vercel environment variables
+- [x] Push to GitHub `origin main` (`https://github.com/tradelyzetech/Tradelyzetech.git`) & link to new `Tradelyze` Vercel project (`tradelyzetech`, `prj_me2vmoRQ5Nl0Wc21LWyXXm1Yr9T9`, `iad1`, `https://tradelyzetech.vercel.app` — `READY`)
+- [x] Reconnect Antigravity Vercel plugin to `Tradelyze` (`tradelyzetech`) & sync Supabase env vars
+- [x] Create brand-new **Supabase** project `tradelyzetech` (`wdiqhmfdspanypeepgsk`, **`us-east-1`**, Postgres 17, `ACTIVE_HEALTHY`)
+- [x] Add `DATABASE_URL` (Transaction pooler `:6543` URI) to `.env.local` & Vercel env vars *(note: use `prepare: false` in Drizzle `postgres.js` for PgBouncer transaction mode)*
 
 **Check Gate:**
 - [x] `npm run typecheck`, `npm run lint`, and `npm run build` pass with 0 errors
 - [x] Live Vercel URL loads cleanly (`https://tradelyze-ecommerce.vercel.app` — `READY`)
 - [x] Zero client brand strings (`iratva`, `Blush & Brilliance`, `Bhavnagar`) in code or configs
-- [ ] GitHub ↔ Vercel auto-deploy linked & new Supabase project connected
+- [x] GitHub ↔ Vercel auto-deploy linked (`https://tradelyzetech.vercel.app`) & new Supabase project (`us-east-1`) connected with all env vars synced (TCP port `6543` reachable)
 
 ---
 
@@ -278,4 +280,4 @@
 
 ## Phase Log / Notes
 - **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete.
-- **2027-01-01:** Phase 1 foundation built & verified (`next 16.5.3`, `react 19.3.1`, `tailwindcss 4.3.5`, TypeScript strict, ESLint clean, initial commit `cb64b69`). Created Vercel project `tradelyze-ecommerce` and deployed live to `https://tradelyze-ecommerce.vercel.app`. Waiting on GitHub push/link & new Supabase project connection to close Phase 1.
+- **2027-01-01:** Saved & verified `DATABASE_URL` (Transaction pooler `:6543`, `TcpTestSucceeded: True`) in `.env.local` (gitignored) and encrypted on Vercel `tradelyzetech`. **Phase 1 is DONE ✅.** Waiting for user go-ahead to start Phase 2.
