@@ -1,29 +1,50 @@
 import type { Metadata } from "next";
-import { InfoPageShell } from "@/components/content/InfoPageShell";
+import { BRAND_CONFIG } from "@/config/brand";
+import { EDITORIAL_MEDIA } from "@/lib/constants";
+import { EditorialPageLayout } from "@/components/content/EditorialPageLayout";
 
 export const metadata: Metadata = {
-  title: "Diamond Education",
-  description: "Learn about the 4Cs—Cut, Color, Clarity, and Carat—for lab-grown diamonds.",
+  title: "Diamond & Metal Education",
+  description: `Learn the 4Cs of lab-grown diamonds, cut geometry, and precious metal choices at ${BRAND_CONFIG.name}.`,
   alternates: { canonical: "/learn" },
 };
 
 export default function LearnPage() {
   return (
-    <InfoPageShell
-      eyebrow="Education Hub"
-      title="Understanding the 4Cs"
-      intro="Choose your diamond with confidence using the four global grading standards: Cut, Color, Clarity, and Carat weight."
-      sections={[
+    <EditorialPageLayout
+      eyebrow="Education Guide"
+      title="The 4Cs & Precious Metals"
+      intro="A clear, specialist guide to choosing the ideal lab-grown diamond proportions, color, clarity, and solid gold or platinum setting."
+      heroImage={EDITORIAL_MEDIA.learnDiamondAnatomy}
+      heroImageAlt="Diamond anatomy and facet proportions diagram"
+      blocks={[
         {
-          heading: "Cut — The Source of Brilliance",
-          body: [
-            "Cut governs how well a diamond reflects light. An Ideal or Excellent cut produces vivid sparkle even in soft indoor lighting.",
+          eyebrow: "Cut & Light Return",
+          heading: "Why Cut Defines Brilliance",
+          paragraphs: [
+            "Among the 4Cs — Cut, Color, Clarity, and Carat — Cut has the strongest influence on how a diamond captures and returns light. Ideal proportions unlock crisp scintillation across indoor and natural daylight.",
+            "Every center stone curated by our gemologists is screened for symmetry, polish, and light performance rather than relying on paper grades alone.",
+          ],
+          image: EDITORIAL_MEDIA.whyDiamondMacro,
+          imageAlt: "Close-up macro photograph of lab-grown diamond facets",
+          bullets: [
+            "Color grades curated in D–F (Colorless) for crisp white brilliance",
+            "Clarity curated in VVS1–VS1 (eye-clean under natural viewing)",
+            "Ideal & Excellent cut proportions verified under magnification",
           ],
         },
         {
-          heading: "Color & Clarity",
-          body: [
-            "Most collectors select D–G color (colorless to near-colorless) paired with VVS2–VS1 clarity, which appears completely eye-clean.",
+          eyebrow: "Precious Alloys",
+          heading: "14K Gold, 18K Gold & 950 Platinum",
+          paragraphs: [
+            "Solid 14K gold offers exceptional everyday scratch resistance for engagement rings and bracelets. 18K gold provides a richer alloy density and heirloom feel, while 950 platinum delivers naturally white durability.",
+          ],
+          image: EDITORIAL_MEDIA.learnMetalAlloys,
+          imageAlt: "Solid gold and platinum jewelry metal alloys",
+          bullets: [
+            "14K Solid Gold: balanced strength and refined luster for daily wear",
+            "18K Solid Gold: higher pure-gold content for heirloom pieces",
+            "950 Platinum: hypoallergenic, dense, and naturally white",
           ],
         },
       ]}

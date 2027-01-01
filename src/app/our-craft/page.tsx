@@ -1,33 +1,47 @@
 import type { Metadata } from "next";
-import { InfoPageShell } from "@/components/content/InfoPageShell";
+import { EDITORIAL_MEDIA } from "@/lib/constants";
+import { EditorialPageLayout } from "@/components/content/EditorialPageLayout";
 
 export const metadata: Metadata = {
   title: "Our Craft",
-  description: "From 3D CAD design to micro-pavé hand setting and quality inspection.",
+  description: "From 3D CAD design to master hand setting and microscopic inspection.",
   alternates: { canonical: "/our-craft" },
 };
 
 export default function OurCraftPage() {
   return (
-    <InfoPageShell
+    <EditorialPageLayout
       eyebrow="Atelier Process"
       title="Our Craftsmanship"
-      intro="Every piece passes through four meticulous stages—precision engineering, lost-wax casting, master hand setting, and microscopic quality inspection."
-      sections={[
+      intro="Every piece travels through four meticulous stages — architectural CAD engineering, lost-wax casting, master hand setting, and microscopic quality inspection."
+      heroImage={EDITORIAL_MEDIA.craftGoldsmithBench}
+      heroImageAlt="Goldsmith bench inside the diamond atelier"
+      blocks={[
         {
-          heading: "1. Architectural CAD Design",
-          body: [
-            "Proportions, gallery height, and prong thickness are engineered digitally to balance maximum light return with effortless everyday comfort.",
+          eyebrow: "Stage 01–02",
+          heading: "Precision Hand Setting Under Magnification",
+          paragraphs: [
+            "Each diamond is matched by eye and loupe for color, clarity, and cut symmetry before master setters sculpt every prong for seamless hold and maximum light entry.",
           ],
+          image: EDITORIAL_MEDIA.craftSettingMacro,
+          imageAlt: "Close-up of diamond setting craftsmanship",
         },
         {
-          heading: "2. Master Hand Setting & Finishing",
-          body: [
-            "Each diamond is matched for color, clarity, and cut symmetry before being individually secured under magnification and mirror-polished.",
+          eyebrow: "Stage 03–04",
+          heading: "Mirror Finishing & Lifetime Durability",
+          paragraphs: [
+            "After multi-stage polishing, every mounting undergoes ultrasonic cleaning, prong security testing, and certificate verification prior to insured dispatch.",
+          ],
+          image: EDITORIAL_MEDIA.craftFinishedArtistry,
+          imageAlt: "Finished lab-grown diamond ring artistry",
+          bullets: [
+            "Balanced low-profile baskets to prevent snagging",
+            "Nickel-safe recycled 14K, 18K gold & 950 platinum",
+            "Full-value insured courier delivery with adult signature",
           ],
         },
       ]}
-      ctaLabel="Start a Bespoke Piece"
+      ctaLabel="Start Bespoke Piece"
       ctaHref="/custom-order"
     />
   );

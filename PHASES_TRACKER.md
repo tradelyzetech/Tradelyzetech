@@ -260,3 +260,7 @@
 ## Phase Log / Notes
 - **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete.
 - **2027-01-01:** Completed **Phase 8 QA** — Secrets/leak scan clean, Supabase Security Advisor `0` warnings, 11 Vercel env vars verified, ISR `s-maxage=300` + `X-Nextjs-Cache: HIT`, all 5 security headers, branded `404`, and 69/69 routes verified. Only external launch-day items (push to GitHub, Supabase Auth user, Cashfree/PayPal/Resend keys, final domain/brand, Search Console, alerts) remain.
+- **2027-01-01:** Completed **3-Batch UI & Catalog Transplant (Option 4 Plum Noir)** from `Bhavnagar-Ecom` onto TradeLyze's hardened engine:
+  - **Batch A (`a93265f`):** Mirrored all 29 studio/editorial images & hero video to ImageKit CDN (`ik.imagekit.io/Tradelyzetech/tradelyze/...`); seeded 6 collections, 15 setting styles, and 10 rich ImageKit-backed products into Supabase.
+  - **Batch B (`64c3b84`):** Upgraded marquee `AnnouncementBanner`, mega-menu `Navbar`, 5-column Velvet Noir `Footer`, and full 9-section editorial homepage with `Hero` video.
+  - **Batch C:** Upgraded `ProductCard` (`5/4` hover swap, savings badge, colour swatches), rebuilt all 8 editorial pages (`/about`, `/our-craft`, `/why-lab-grown`, `/learn`, `/certificate`, `/size-guide`, `/care`, `/offers`) in Plum Noir with ImageKit photography, cleared stale `.next` cache, and rebuilt **73/73 routes** cleanly with all 10 new product slugs prerendered (`5m` ISR).
