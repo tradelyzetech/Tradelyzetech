@@ -61,10 +61,61 @@ export interface DynamicPriceResult {
   formattedUsd: string;
 }
 
+export interface DefaultVariantSource {
+  karat?: string | null;
+  availableKarats?: string[];
+  sizeOptions?: string[];
+  diamondWeightVariants?: string[];
+  diamondPriceMatrix?: DiamondPriceMatrixRow[];
+}
+
+/**
+ * Returns the canonical default variant used consistently across:
+ * - Storefront listing cards (/, /shop, /offers)
+ * - Product Detail initial state (ProductConfigurator)
+ * - Schema.org Product JSON-LD price
+ * Eliminates price jumps when clicking from a card to its PDP.
+ */
+export function getDefaultProductVariant(
+  product: DefaultVariantSource
+): DynamicPriceVariant {
+  const defaultKarat = product.availableKarats?.[0] || product.karat || "14K";
+  const defaultSize = product.sizeOptions?.[0] || null;
+  const shapes = Array.from(
+    new Set(
+      (product.diamondPriceMatrix || [])
+        .map((r) => r.shape)
+        .filter((s) => Boolean(s && s.trim()))
+    )
+  );
+  const defaultShape = shapes[0] || null;
+
+  let defaultCarat: string | null = null;
+  if (defaultShape && product.diamondPriceMatrix?.length) {
+    const forShape = product.diamondPriceMatrix.filter(
+      (r) => r.shape.trim().toLowerCase() === defaultShape.trim().toLowerCase()
+    );
+    defaultCarat = forShape[0]?.carat || null;
+  }
+  if (!defaultCarat) {
+    defaultCarat =
+      product.diamondWeightVariants?.[0] ||
+      product.diamondPriceMatrix?.[0]?.carat ||
+      null;
+  }
+
+  return {
+    karat: defaultKarat,
+    size: defaultSize,
+    shape: defaultShape,
+    carat: defaultCarat,
+  };
+}
+
 /**
  * Computes the karat multiplier out of 24K reference rate.
  * Mirrors Bhavnagar-Ecom's dynamic pricing rules:
- * 22K -> 22, 18K -> 18, 14K -> 14, 10K -> 10, Platinum -> 24 reference.
+ * 22K -> 22, 18K -> 18, 14K -> 14, 10K -> 10, 9K -> 9, Platinum -> 24 reference.
  */
 export function getKaratMultiplier(karat?: string | null): number {
   const raw = String(karat || "14K").trim().toLowerCase();
@@ -73,6 +124,7 @@ export function getKaratMultiplier(karat?: string | null): number {
   if (raw.includes("18")) return 18;
   if (raw.includes("14")) return 14;
   if (raw.includes("10")) return 10;
+  if (raw.includes("9")) return 9;
   const match = raw.match(/(\d+)/);
   if (match) {
     const parsed = Number.parseInt(match[1], 10);
@@ -119,11 +171,13 @@ export function calculateDynamicPrice(
   const makingAmountUsd = Number(product.makingNetAmount) || 0;
   const otherAmountUsd = Number(product.otherNetAmount) || 0;
   const effectiveKarat = variant.karat || product.karat || "14K";
-  const productTax = Number(product.taxPercentage);
-  const taxPercentage =
-    Number.isFinite(productTax) && productTax > 0
-      ? productTax
-      : Number(config.defaultTaxPct) || 0;
+  const hasExplicitProductTax =
+    product.taxPercentage !== null &&
+    product.taxPercentage !== undefined &&
+    Number.isFinite(Number(product.taxPercentage));
+  const taxPercentage = hasExplicitProductTax
+    ? Math.max(0, Number(product.taxPercentage))
+    : Math.max(0, Number(config.defaultTaxPct) || 0);
 
   if (rate999Usd > 0 && netGoldWeight > 0) {
     const multiplier = getKaratMultiplier(effectiveKarat);
@@ -189,20 +243,20 @@ export function findDiamondMatrixRow(
   const normShape = shape?.trim().toLowerCase();
   const normCarat = carat?.trim().toLowerCase();
 
+  // Exact (shape, carat) match takes priority — never fall back across mismatched shapes
   if (normShape && normCarat) {
-    const exact = matrix.find(
+    return matrix.find(
       (row) =>
         row.shape.trim().toLowerCase() === normShape &&
         row.carat.trim().toLowerCase() === normCarat
     );
-    if (exact) return exact;
   }
 
-  if (normCarat) {
+  if (normCarat && !normShape) {
     return matrix.find((row) => row.carat.trim().toLowerCase() === normCarat);
   }
 
-  if (normShape) {
+  if (normShape && !normCarat) {
     return matrix.find((row) => row.shape.trim().toLowerCase() === normShape);
   }
 

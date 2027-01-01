@@ -1,0 +1,257 @@
+# TradeLyze — 1-to-1 `Bhavnagar-Ecom` Port Tracker
+
+> **Purpose:** Copy every storefront, editorial, policy, commerce, account, and admin UI file **verbatim** from `Bhavnagar-Ecom` onto TradeLyze's hardened core — one step at a time, marking each step **`DONE`** only after verification (including visual browser check) before moving to the next step.
+> **Companion Docs:** [PROJECT_PLAN.md](./PROJECT_PLAN.md) · [PHASES_TRACKER.md](./PHASES_TRACKER.md)
+
+---
+
+## Ground Rules (Non-Negotiable)
+
+1. **Core Files Are Locked (Never Touched Unless Fixing Step 1 Pricing Parity):**
+   - `src/db/schema/*`
+   - `src/lib/checkout/*`
+   - `src/lib/payments/*`
+   - `src/lib/supabase/*`
+   - `src/proxy.ts`
+   - `src/app/api/*`
+   - `drizzle/`
+   - `next.config.ts`
+2. **Copy Verbatim First — Zero "Inspired" Rewrites:**
+   - Start from the exact JSX, layout, Tailwind widths, heights, padding, spacing, font sizes, grids, breakpoints, and copy of the matching `Bhavnagar-Ecom` file.
+   - Never replace a dedicated `Bhavnagar-Ecom` component with a generic template.
+3. **Swap Only 4 Things Inside Each Copied File:**
+   1. **Brand & Socials:** `iratva` / `Blush & Brilliance` / `Tatvaan` → `BRAND_CONFIG` (`TradeLyze`)
+   2. **Media URLs:** `vwnboqjddkaenolrjkwj.supabase.co` → mirrored `https://ik.imagekit.io/Tradelyzetech/tradelyze/...` URLs
+   3. **Colors Only (Keep All Sizes/Spacing Intact):** Option 4 — Pure White × Imperial Plum Noir (`#FFFFFF`, `#F7F4F6`, `#230F1D`, `#160812`, `#110D10`, `#5C535A`, `#E3DCE1`) — zero warm, gold, silver, beige, or emerald tones
+   4. **Core Wiring:** Drizzle `catalog.ts`, `USD`/`CAD` currency (`tlz_country`), Cashfree/PayPal, Supabase Auth, ImageKit
+4. **One Step At A Time:** Verify every check gate + visual side-by-side in a browser, mark **`[x] DONE`**, commit locally, then wait for approval to start the next step.
+5. **Tailwind v4 Safety:** Never copy unlayered `* { margin: 0; padding: 0; }` from `Bhavnagar-Ecom/app/globals.css` (in Tailwind v4 it breaks utility padding/margins). Wrap base resets safely inside `@layer base`.
+6. **Public Caching Preserved:** Never copy `export const dynamic = "force-dynamic"` onto public storefront pages — keep `revalidate = 300` (`5m` ISR).
+
+---
+
+## Overall Progress Overview
+
+| Step | Title | Status | Completed Date | Commit |
+| :--- | :--- | :--- | :--- | :--- |
+| **Step 1** | Dynamic Pricing Audit & Parity Fix | `[x] DONE` | 2027-01-01 | `step-1` |
+| **Step 2** | Global Styles & Chrome (Banner, Navbar, Footer, CartDrawer, SearchOverlay) | `[ ] PENDING` | — | — |
+| **Step 3** | Homepage (`/`) — All 9 Sections Top to Bottom | `[ ] PENDING` | — | — |
+| **Step 4** | Catalog & Product Detail (`/shop`, `/shop/[slug]`) | `[ ] PENDING` | — | — |
+| **Step 5** | Dedicated Editorial Pages (8 Pages + `/connect`) | `[ ] PENDING` | — | — |
+| **Step 6** | Forms, Tracking & Policy Pages (8 Pages) | `[ ] PENDING` | — | — |
+| **Step 7** | Commerce & Account Pages (8 Pages) | `[ ] PENDING` | — | — |
+| **Step 8** | Admin Dashboard UI Polish | `[ ] PENDING` | — | — |
+| **Step 9** | Final Full-Site QA, Core Diff Check & Commit | `[ ] PENDING` | — | — |
+
+---
+
+## Side-by-Side Page Map (`Bhavnagar-Ecom` → `TradeLyze`)
+
+| Group | Route | `Bhavnagar-Ecom` Source | `TradeLyze` Target | Step |
+| :--- | :--- | :--- | :--- | :--- |
+| Global | `globals.css` / `layout` | `app/globals.css`, `app/layout.jsx` | `src/app/globals.css`, `src/app/layout.tsx` | Step 2 |
+| Chrome | Shared shell | `AnnouncementBanner`, `Navbar`, `Footer`, `CartDrawer`, `SearchOverlay` | `src/components/layout/*` | Step 2 |
+| Home | `/` | `app/page.jsx` + 9 components (`Hero`, `TrustBar`, `FeaturedProducts`, `BespokeLookbook`, `CategoryEditorialShowcase`, `DiamondShapeBar`, `SettingStyleShowcase`, `WhyLabGrown`, `Testimonials`) | `src/app/page.tsx` + `src/components/home/*` | Step 3 |
+| Catalog | `/shop` | `app/shop/page.jsx`, `ProductCard.jsx` | `src/app/shop/page.tsx`, `ShopCatalogClient.tsx`, `ProductCard.tsx` | Step 4 |
+| Product | `/shop/[slug]` | `app/shop/[slug]/page.jsx`, `ProductGallery`, `AddToCartButton`, `ReviewSection` | `src/app/shop/[slug]/page.tsx`, `ProductGallery`, `ProductConfigurator`, `ProductReviews` | Step 4 |
+| Editorial | `/about` | `app/about/page.jsx` + `AboutExperience.jsx` | `src/app/about/page.tsx` + `AboutExperience.tsx` | Step 5 |
+| Editorial | `/our-craft` | `app/our-craft/page.jsx` + `CraftShowcase.jsx` | `src/app/our-craft/page.tsx` + `CraftShowcase.tsx` | Step 5 |
+| Editorial | `/why-lab-grown` | `app/why-lab-grown/page.jsx` + `WhyLabGrownExperience.jsx` | `src/app/why-lab-grown/page.tsx` + `WhyLabGrownExperience.tsx` | Step 5 |
+| Editorial | `/learn` | `app/learn/page.jsx` + `DiamondEducationHub.jsx` | `src/app/learn/page.tsx` + `DiamondEducationHub.tsx` | Step 5 |
+| Editorial | `/certificate` | `app/certificate/page.jsx` + `CertificatePortal.jsx` | `src/app/certificate/page.tsx` + `CertificatePortal.tsx` | Step 5 |
+| Editorial | `/size-guide` | `app/size-guide/page.jsx` + `SizeGuideExperience.jsx` | `src/app/size-guide/page.tsx` + `SizeGuideExperience.tsx` | Step 5 |
+| Editorial | `/care` | `app/care/page.jsx` + `JewelryCareExperience.jsx` | `src/app/care/page.tsx` + `JewelryCareExperience.tsx` | Step 5 |
+| Editorial | `/offers` | `app/offers/page.jsx` + `OffersExperience.jsx` | `src/app/offers/page.tsx` + `OffersExperience.tsx` | Step 5 |
+| Social | `/connect` | `app/connect/page.jsx` | `src/app/connect/page.tsx` *(new)* | Step 5 |
+| Form | `/contact` | `app/contact/page.jsx` | `src/app/contact/page.tsx` | Step 6 |
+| Form | `/custom-order` | `app/custom-order/page.jsx` | `src/app/custom-order/page.tsx` | Step 6 |
+| Tracking | `/track-order` | `app/track-order/page.jsx` + `TrackOrderClient.jsx` | `src/app/track-order/page.tsx` + `TrackOrderClient.tsx` | Step 6 |
+| Policy | `/faq` | `app/faq/page.jsx` | `src/app/faq/page.tsx` | Step 6 |
+| Policy | `/shipping-warranty` | `app/shipping-warranty/page.jsx` | `src/app/shipping-warranty/page.tsx` | Step 6 |
+| Policy | `/privacy-policy` | `app/privacy-policy/page.jsx` | `src/app/privacy-policy/page.tsx` | Step 6 |
+| Policy | `/terms-and-conditions` | `app/terms-and-conditions/page.jsx` | `src/app/terms-and-conditions/page.tsx` | Step 6 |
+| Policy | `/return-refund-policy` | `app/return-refund-policy/page.jsx` | `src/app/return-refund-policy/page.tsx` | Step 6 |
+| Commerce | `/cart` | `app/cart/page.jsx` | `src/app/cart/page.tsx` | Step 7 |
+| Commerce | `/checkout` | `app/checkout/page.jsx` | `src/app/checkout/page.tsx` | Step 7 |
+| Commerce | `/order-confirmed/[id]` | `app/order-confirmed/[id]/page.jsx` | `src/app/order-confirmed/[id]/page.tsx` | Step 7 |
+| Commerce | `/wishlist` | `app/wishlist/page.jsx` | `src/app/wishlist/page.tsx` | Step 7 |
+| Account | `/account` | `app/account/page.jsx` | `src/app/account/page.tsx` | Step 7 |
+| Account | `/account/login` | `app/account/login/page.jsx` | `src/app/account/login/page.tsx` | Step 7 |
+| Account | `/account/register` | `app/account/register/page.jsx` | `src/app/account/register/page.tsx` | Step 7 |
+| Account | `/account/reset-password` | `app/account/reset-password/page.jsx` | `src/app/account/reset-password/page.tsx` | Step 7 |
+| Admin | `/admin/*` | `Sidebar`, `ProductForm`, `CollectionForm`, all admin pages | `src/components/admin/*`, `src/app/admin/*` (keep `/inquiries` & `requireAdmin()`) | Step 8 |
+| Skip | `/about-iratva`, `/why-tatvaan` | Legacy client redirects | **Skipped** (old client slugs) | — |
+
+---
+
+## Step-by-Step Checklist
+
+### Step 1 — Dynamic Pricing Audit & Parity Fix
+**Status:** `[x] DONE` (2027-01-01)
+**Goal:** Diagnose and fix every discrepancy between `Bhavnagar-Ecom` dynamic pricing and TradeLyze before porting UI pages.
+
+- [x] Compare `Bhavnagar-Ecom/lib/priceUtils.js` line-by-line with `src/lib/pricing.ts`
+- [x] Compare `Bhavnagar-Ecom/app/shop/[slug]/page.jsx` + `AddToCartButton.jsx` pricing logic vs `src/components/product/ProductConfigurator.tsx`
+- [x] Compare `Bhavnagar-Ecom/app/admin/gold-rate/page.jsx` & `ProductForm.jsx` pricing inputs vs TradeLyze's Supabase `pricing_config` / `products` columns and `/admin/gold-rate`
+- [x] Check live seeded rows in Supabase (`pricing_config`, `products`) for `net_gold_weight`, `diamond_net_amount`, `making_net_amount`, `other_net_amount`, `tax_percentage`, `size_weight_variants`, `diamond_price_matrix`, `available_karats`
+- [x] Fix every pricing calculation, variant-switching, breakdown display, or cache-refresh issue found
+- [x] Verify live calculated USD & CAD prices match `Bhavnagar-Ecom` formula on multiple products & variants (14K/18K/Platinum, sizes, diamond shapes/carats, rate change)
+
+**Check Gate:**
+- [x] Side-by-side price check passes with exact expected numbers on storefront, PDP variants, JSON-LD, DB cached `price_usd`, and checkout quote (`OVAL`: `$1,327` default, `$3,047 USD` / `CA$4,204.86` upgraded `18K` / Size `8` / `2.50 ct` — matches `Bhavnagar-Ecom` formula to the exact dollar/cent)
+- [x] `typecheck`, `lint`, and `build` pass (`0` errors, **72/72 routes**)
+- [ ] User confirms pricing works as expected (awaiting confirmation before Step 2)
+
+---
+
+### Step 2 — Global Styles & Chrome
+**Status:** `[ ] PENDING`
+**Goal:** Verbatim port global typography/utilities + top bar, navbar, footer, cart drawer, and search overlay.
+
+- [ ] Port `globals.css` utilities safely inside Tailwind v4 `@layer` (no unlayered `* { margin: 0; padding: 0; }`)
+- [ ] Port `AnnouncementBanner.jsx` → `src/components/layout/AnnouncementBanner.tsx`
+- [ ] Port `Navbar.jsx` → `src/components/layout/Navbar.tsx` (exact heights, padding, mega-menu, mobile menu; keep `US USD`/`CA CAD` switcher)
+- [ ] Port `Footer.jsx` → `src/components/layout/Footer.tsx` (exact 5-column layout, spacing, newsletter `/api/newsletter`, Option 4 colors)
+- [ ] Port `CartDrawer.jsx` → `src/components/layout/CartDrawer.tsx`
+- [ ] Port `SearchOverlay.jsx` → `src/components/layout/SearchOverlay.tsx` (keep Drizzle `/api/search`)
+- [ ] Mirror any missing `Bhavnagar-Ecom` assets referenced by these files to ImageKit CDN
+
+**Check Gate:**
+- [ ] `typecheck`, `lint`, and `build` pass
+- [ ] Visual browser check confirms exact heights, spacing, menus, and mobile layout in Option 4 Plum Noir
+- [ ] Zero client-brand strings or warm/gold/silver/emerald colors
+
+---
+
+### Step 3 — Homepage (`/`) — All 9 Sections Top to Bottom
+**Status:** `[ ] PENDING`
+**Goal:** Verbatim port `Bhavnagar-Ecom/app/page.jsx` and all 9 homepage components in exact order, sizes, and spacing.
+
+- [ ] `Hero.jsx` → `src/components/home/Hero.tsx`
+- [ ] `TrustBar.jsx` → `src/components/home/TrustBar.tsx`
+- [ ] `FeaturedProducts.jsx` → `src/components/home/FeaturedProducts.tsx`
+- [ ] `BespokeLookbook.jsx` → `src/components/home/BespokeLookbook.tsx`
+- [ ] `CategoryEditorialShowcase.jsx` → `src/components/home/CategoryEditorialShowcase.tsx`
+- [ ] `DiamondShapeBar.jsx` → `src/components/home/DiamondShapeBar.tsx`
+- [ ] `SettingStyleShowcase.jsx` → `src/components/home/SettingStyleShowcase.tsx`
+- [ ] `WhyLabGrown.jsx` → `src/components/home/WhyLabGrown.tsx`
+- [ ] `Testimonials.jsx` → `src/components/home/Testimonials.tsx`
+- [ ] `src/app/page.tsx` (exact section order & wrapper, keeping `export const revalidate = 300`)
+
+**Check Gate:**
+- [ ] `typecheck`, `lint`, and `build` pass (`/` stays `5m` ISR)
+- [ ] Visual browser check matches `Bhavnagar-Ecom` desktop & mobile top-to-bottom in Option 4 Plum Noir
+
+---
+
+### Step 4 — Catalog & Product Detail (`/shop`, `/shop/[slug]`)
+**Status:** `[ ] PENDING`
+**Goal:** Verbatim port `/shop` catalog, `ProductCard`, and `/shop/[slug]` PDP experience while keeping SEO JSON-LD, ISR, and fixed dynamic pricing.
+
+- [ ] `ProductCard.jsx` → `src/components/shop/ProductCard.tsx`
+- [ ] `app/shop/page.jsx` → `src/app/shop/page.tsx` + `src/components/shop/ShopCatalogClient.tsx`
+- [ ] `ProductGallery.jsx` → `src/components/product/ProductGallery.tsx`
+- [ ] `AddToCartButton.jsx` / `app/shop/[slug]/page.jsx` → `src/components/product/ProductConfigurator.tsx` + `src/app/shop/[slug]/page.tsx` (preserve `generateStaticParams`, `generateMetadata`, `Product` JSON-LD, US/CA delivery check, dynamic pricing)
+- [ ] `ReviewSection.jsx` → `src/components/product/ProductReviews.tsx`
+
+**Check Gate:**
+- [ ] `typecheck`, `lint`, and `build` pass (all active products prerendered `5m` ISR)
+- [ ] Visual browser check on `/shop` and `/shop/[slug]` matches `Bhavnagar-Ecom` sizes, layout, gallery, and variant controls
+- [ ] Dynamic pricing updates live on karat/size/shape/carat changes
+
+---
+
+### Step 5 — Dedicated Editorial Pages (8 Pages + `/connect`)
+**Status:** `[ ] PENDING`
+**Goal:** Replace generic `EditorialPageLayout` with each dedicated verbatim `Bhavnagar-Ecom` component.
+
+- [ ] `AboutExperience.jsx` → `/about`
+- [ ] `CraftShowcase.jsx` → `/our-craft`
+- [ ] `WhyLabGrownExperience.jsx` → `/why-lab-grown`
+- [ ] `DiamondEducationHub.jsx` → `/learn`
+- [ ] `CertificatePortal.jsx` → `/certificate`
+- [ ] `SizeGuideExperience.jsx` → `/size-guide`
+- [ ] `JewelryCareExperience.jsx` → `/care`
+- [ ] `OffersExperience.jsx` → `/offers` (keep `revalidate = 300`)
+- [ ] `app/connect/page.jsx` → `src/app/connect/page.tsx` (using `BRAND_CONFIG` links)
+
+**Check Gate:**
+- [ ] `typecheck`, `lint`, and `build` pass
+- [ ] Visual browser check on all 9 pages matches `Bhavnagar-Ecom` layouts & info in Option 4 Plum Noir
+- [ ] Zero client-brand strings or un-mirrored Supabase URLs
+
+---
+
+### Step 6 — Forms, Tracking & Policy Pages (8 Pages)
+**Status:** `[ ] PENDING`
+**Goal:** Verbatim port all inquiry, tracking, FAQ, and policy pages while keeping existing TradeLyze API routes and USA/Canada focus.
+
+- [ ] `app/contact/page.jsx` → `src/app/contact/page.tsx` (keep `/api/contact`)
+- [ ] `app/custom-order/page.jsx` → `src/app/custom-order/page.tsx` (keep ImageKit upload + `/api/custom-order`)
+- [ ] `TrackOrderClient.jsx` + `app/track-order/page.jsx` → `src/app/track-order/page.tsx` (keep `/api/orders/track`)
+- [ ] `app/faq/page.jsx` → `src/app/faq/page.tsx`
+- [ ] `app/shipping-warranty/page.jsx` → `src/app/shipping-warranty/page.tsx` (USA & Canada copy)
+- [ ] `app/privacy-policy/page.jsx` → `src/app/privacy-policy/page.tsx`
+- [ ] `app/terms-and-conditions/page.jsx` → `src/app/terms-and-conditions/page.tsx`
+- [ ] `app/return-refund-policy/page.jsx` → `src/app/return-refund-policy/page.tsx`
+
+**Check Gate:**
+- [ ] `typecheck`, `lint`, and `build` pass
+- [ ] Visual browser check on all 8 pages + form/track smoke check pass
+
+---
+
+### Step 7 — Commerce & Account Pages (8 Pages)
+**Status:** `[ ] PENDING`
+**Goal:** Verbatim port cart, checkout, confirmation, wishlist, and account pages while preserving server quote, Cashfree/PayPal, `USD`/`CAD`, and Supabase Auth.
+
+- [ ] `app/cart/page.jsx` → `src/app/cart/page.tsx`
+- [ ] `app/checkout/page.jsx` → `src/app/checkout/page.tsx` (keep server quote + Cashfree/PayPal)
+- [ ] `app/order-confirmed/[id]/page.jsx` → `src/app/order-confirmed/[id]/page.tsx`
+- [ ] `app/wishlist/page.jsx` → `src/app/wishlist/page.tsx`
+- [ ] `app/account/page.jsx` → `src/app/account/page.tsx`
+- [ ] `app/account/login/page.jsx` → `src/app/account/login/page.tsx`
+- [ ] `app/account/register/page.jsx` → `src/app/account/register/page.tsx`
+- [ ] `app/account/reset-password/page.jsx` → `src/app/account/reset-password/page.tsx`
+
+**Check Gate:**
+- [ ] `typecheck`, `lint`, and `build` pass
+- [ ] Visual browser check on all 8 pages
+- [ ] Anti-tamper checkout quote & auth redirects still pass
+
+---
+
+### Step 8 — Admin Dashboard UI Polish
+**Status:** `[ ] PENDING`
+**Goal:** Match `Bhavnagar-Ecom`'s admin visual layout and form ergonomics while preserving TradeLyze's `requireAdmin()`, Drizzle APIs, `/inquiries`, and ISR cache revalidation.
+
+- [ ] `Sidebar.jsx` → `src/components/admin/AdminSidebar.tsx`
+- [ ] `app/admin/page.jsx`, `login`, `reset-password`
+- [ ] `ProductForm.jsx` + `products` (`/`, `/new`, `/edit/[id]`)
+- [ ] `CollectionForm.jsx` + `collections` (match UI & decide if `/new` + `/edit/[id]` routes are needed)
+- [ ] `setting-styles`, `gold-rate`, `orders`, `promo-codes`, `reports`, `admins` (keep `inquiries`)
+
+**Check Gate:**
+- [ ] `typecheck`, `lint`, and `build` pass
+- [ ] All `/api/admin/*` endpoints still return `401` unauthenticated; `/admin` redirects `307 → /admin/login`
+- [ ] Visual browser check of `/admin/login` and admin components
+
+---
+
+### Step 9 — Final Full-Site QA, Core Diff Check & Commit
+**Status:** `[ ] PENDING`
+**Goal:** Full verification before pushing to GitHub Desktop / Vercel.
+
+- [ ] Clean rebuild (clear `.next`, run `typecheck`, `lint`, `build`) — `0` errors
+- [ ] Leak scan across `src/` (`iratva`, `Blush & Brilliance`, `Tatvaan`, `vwnboqjddkaenolrjkwj`, `dipak08v14`) — `0` hits
+- [ ] Color audit: zero unintended warm/gold/silver/beige/emerald utility classes
+- [ ] Core-files diff check confirming core DB/auth/payments/API/middleware files remain clean
+- [ ] Full browser pass across desktop & mobile (home, shop, PDP, editorial, policies, cart, checkout)
+- [ ] Commit final clean state locally & update `PHASES_TRACKER.md`
+
+---
+
+## Step Log / Notes
+- **2027-01-01:** Created `PORT_TRACKER.md` with complete side-by-side page map and 9-step 1-to-1 verbatim port plan. Ready to start **Step 1 — Dynamic Pricing Audit & Parity Fix** on approval.
+- **2027-01-01:** Completed **Step 1 — Dynamic Pricing Audit & Parity Fix**. Fixed card→PDP→JSON-LD price jump via canonical `getDefaultProductVariant()`, fixed multi-shape matrix fallback leak, updated explicit `0%` tax handling, matched breakdown display with live karat `$/g` & Subtotal, added admin live karat previews (`/admin/gold-rate`), live price column (`/admin/products`), live preview + `sizeWeightVariants` & `diamondPriceMatrix` editors (`ProductForm`), persisted matrices + auto-synced `priceUsd` in `/api/admin/products/*`, and seeded full size/diamond matrices across all 10 live Supabase products. Verified `db:seed`, `typecheck`, `lint`, `build` (**72/72**), formula parity (`$3,047` exact), PDP JSON-LD (`1327` exact), and checkout quote (`$1,327 USD` default / `4204.86 CAD` upgraded).

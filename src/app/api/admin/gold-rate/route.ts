@@ -78,7 +78,9 @@ export async function PATCH(request: Request) {
     revalidateTag("catalog", "max");
     revalidatePath("/");
     revalidatePath("/shop");
+    revalidatePath("/offers");
     revalidatePath("/shop/[slug]", "page");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ pricingConfig: updated });
   } catch (err) {

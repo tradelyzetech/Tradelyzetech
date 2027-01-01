@@ -18,6 +18,7 @@ import type {
 import {
   DEFAULT_PRICING_CONFIG,
   calculateDynamicPrice,
+  getDefaultProductVariant,
   type PricingConfigValues,
 } from "./pricing";
 
@@ -117,6 +118,17 @@ function mapProduct(row: Product, config: PricingConfigValues): ProductView {
   const otherNetAmount = Number(row.otherNetAmount) || 0;
   const taxPercentage = Number(row.taxPercentage) || 0;
 
+  const availableKarats = row.availableKarats?.length
+    ? row.availableKarats
+    : [row.karat || "14K"];
+  const defaultVariant = getDefaultProductVariant({
+    karat: row.karat,
+    availableKarats,
+    sizeOptions: row.sizeOptions || [],
+    diamondWeightVariants: row.diamondWeightVariants || [],
+    diamondPriceMatrix: row.diamondPriceMatrix || [],
+  });
+
   const dynamic = calculateDynamicPrice(
     {
       priceUsd: basePriceUsd,
@@ -130,7 +142,8 @@ function mapProduct(row: Product, config: PricingConfigValues): ProductView {
       sizeWeightVariants: row.sizeWeightVariants,
       diamondPriceMatrix: row.diamondPriceMatrix,
     },
-    config
+    config,
+    defaultVariant
   );
 
   return {

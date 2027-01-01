@@ -17,6 +17,7 @@ import {
 import type { ProductView } from "@/lib/catalog";
 import {
   calculateDynamicPrice,
+  getDefaultProductVariant,
   type PricingConfigValues,
 } from "@/lib/pricing";
 import { computeManufacturingSku } from "@/lib/sku";
@@ -53,28 +54,61 @@ export function ProductConfigurator({
   const { addItem } = useCart();
 
   const shapeOptions = useMemo(() => {
-    const unique = new Set(product.diamondPriceMatrix.map((r) => r.shape));
+    const unique = new Set(
+      product.diamondPriceMatrix
+        .map((r) => r.shape)
+        .filter((s) => Boolean(s && s.trim()))
+    );
     return Array.from(unique);
   }, [product.diamondPriceMatrix]);
 
-  const caratOptions = useMemo(() => {
-    if (product.diamondWeightVariants.length > 0) {
-      return product.diamondWeightVariants;
-    }
-    return Array.from(new Set(product.diamondPriceMatrix.map((r) => r.carat)));
-  }, [product.diamondWeightVariants, product.diamondPriceMatrix]);
+  const initialVariant = useMemo(
+    () => getDefaultProductVariant(product),
+    [product]
+  );
 
   const [selectedKarat, setSelectedKarat] = useState(
-    product.availableKarats[0] || product.karat
+    initialVariant.karat || product.karat
   );
   const [selectedColour, setSelectedColour] = useState(
     product.colourOptions[0]?.name || ""
   );
   const [selectedSize, setSelectedSize] = useState(
-    product.sizeOptions[0] || ""
+    initialVariant.size || ""
   );
-  const [selectedShape, setSelectedShape] = useState(shapeOptions[0] || "");
-  const [selectedCarat, setSelectedCarat] = useState(caratOptions[0] || "");
+  const [selectedShape, setSelectedShape] = useState(
+    initialVariant.shape || ""
+  );
+  const [selectedCarat, setSelectedCarat] = useState(
+    initialVariant.carat || ""
+  );
+
+  const caratOptions = useMemo(() => {
+    if (selectedShape && product.diamondPriceMatrix.length > 0) {
+      const forShape = product.diamondPriceMatrix
+        .filter(
+          (r) => r.shape.trim().toLowerCase() === selectedShape.trim().toLowerCase()
+        )
+        .map((r) => r.carat);
+      if (forShape.length > 0) {
+        return Array.from(new Set(forShape));
+      }
+    }
+    if (product.diamondWeightVariants.length > 0) {
+      return product.diamondWeightVariants;
+    }
+    return Array.from(new Set(product.diamondPriceMatrix.map((r) => r.carat)));
+  }, [selectedShape, product.diamondWeightVariants, product.diamondPriceMatrix]);
+
+  const handleSelectShape = (shape: string) => {
+    setSelectedShape(shape);
+    const forShape = product.diamondPriceMatrix
+      .filter((r) => r.shape.trim().toLowerCase() === shape.trim().toLowerCase())
+      .map((r) => r.carat);
+    if (forShape.length > 0 && !forShape.includes(selectedCarat)) {
+      setSelectedCarat(forShape[0]);
+    }
+  };
   const [engravingText, setEngravingText] = useState("");
   const [engravingFont, setEngravingFont] = useState("Cormorant");
   const [breakdownOpen, setBreakdownOpen] = useState(false);
@@ -321,7 +355,7 @@ export function ProductConfigurator({
                 <button
                   key={shape}
                   type="button"
-                  onClick={() => setSelectedShape(shape)}
+                  onClick={() => handleSelectShape(shape)}
                   className={`border px-3.5 py-2 text-xs transition-colors ${
                     selectedShape === shape
                       ? "border-plum-noir bg-plum-noir text-pure-white"
@@ -442,9 +476,15 @@ export function ProductConfigurator({
             </button>
             {breakdownOpen ? (
               <dl className="space-y-2 border-t border-border-pearl px-4 py-4 text-xs">
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-2">
                   <dt className="text-muted">
-                    Metal ({selectedKarat} · {livePrice.netGoldWeight.toFixed(2)}g)
+                    Precious Metal ({livePrice.netGoldWeight.toFixed(2)}g ×{" "}
+                    {selectedKarat}{" "}
+                    {formatFromUsd(livePrice.karatRateUsd, {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
+                    /g)
                   </dt>
                   <dd className="font-medium text-ink">
                     {formatFromUsd(livePrice.goldAmountUsd)}
@@ -457,20 +497,26 @@ export function ProductConfigurator({
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-muted">Atelier Craftsmanship</dt>
+                  <dt className="text-muted">Master Setting &amp; Craftsmanship</dt>
                   <dd className="font-medium text-ink">
                     {formatFromUsd(livePrice.makingAmountUsd)}
                   </dd>
                 </div>
                 {livePrice.otherAmountUsd > 0 ? (
                   <div className="flex justify-between">
-                    <dt className="text-muted">Certification &amp; Finish</dt>
+                    <dt className="text-muted">Additional Details</dt>
                     <dd className="font-medium text-ink">
                       {formatFromUsd(livePrice.otherAmountUsd)}
                     </dd>
                   </div>
                 ) : null}
-                {livePrice.taxAmountUsd > 0 ? (
+                <div className="flex justify-between border-t border-border-pearl pt-2">
+                  <dt className="font-medium text-ink">Subtotal</dt>
+                  <dd className="font-medium text-ink">
+                    {formatFromUsd(livePrice.subtotalUsd)}
+                  </dd>
+                </div>
+                {livePrice.taxPercentage > 0 ? (
                   <div className="flex justify-between">
                     <dt className="text-muted">Tax ({livePrice.taxPercentage}%)</dt>
                     <dd className="font-medium text-ink">
@@ -479,7 +525,7 @@ export function ProductConfigurator({
                   </div>
                 ) : null}
                 <div className="flex justify-between border-t border-border-pearl pt-2 font-semibold text-plum-noir">
-                  <dt>Total ({currency})</dt>
+                  <dt>Total Price ({currency})</dt>
                   <dd>{formatFromUsd(livePrice.priceUsd)}</dd>
                 </div>
               </dl>

@@ -1,10 +1,37 @@
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { products } from "@/db/schema";
+import { pricingConfig, products } from "@/db/schema";
+import {
+  DEFAULT_PRICING_CONFIG,
+  calculateDynamicPrice,
+  getDefaultProductVariant,
+} from "@/lib/pricing";
 import { requireAdmin } from "@/lib/supabase/admin";
+
+const sizeWeightVariantSchema = z.object({
+  size: z.string().min(1).max(40),
+  netGoldWeight: z.number().min(0),
+  weightGrams: z.number().min(0).optional(),
+});
+
+const diamondPriceMatrixRowSchema = z.object({
+  shape: z.string().min(1).max(40),
+  carat: z.string().min(1).max(40),
+  diamondNetAmount: z.number().min(0),
+  otherDiamondWeight: z.number().min(0).optional(),
+  comparePriceUsd: z.number().min(0).nullable().optional(),
+  skuSuffix: z.string().max(40).optional(),
+});
+
+const colourVariantSchema = z.object({
+  name: z.string().min(1).max(60),
+  hex: z.string().max(20).optional(),
+  images: z.array(z.string()).optional(),
+  videoUrl: z.string().nullable().optional(),
+});
 
 const productSchema = z.object({
   name: z.string().min(2).max(160),
@@ -32,7 +59,10 @@ const productSchema = z.object({
   sizeOptions: z.array(z.string()).default([]),
   colourOptions: z.array(z.string()).default([]),
   availableKarats: z.array(z.string()).default(["14K", "18K"]),
+  colourVariants: z.array(colourVariantSchema).default([]),
   diamondWeightVariants: z.array(z.string()).default([]),
+  sizeWeightVariants: z.array(sizeWeightVariantSchema).default([]),
+  diamondPriceMatrix: z.array(diamondPriceMatrixRowSchema).default([]),
   images: z.array(z.string()).default([]),
   videoUrl: z.string().nullable().optional(),
   stockQuantity: z.number().int().min(0).default(0),
@@ -79,6 +109,38 @@ export async function POST(request: Request) {
       .replace(/^-|-$/g, "");
 
     const db = getDb();
+    const [cfg] = await db
+      .select()
+      .from(pricingConfig)
+      .where(eq(pricingConfig.id, 1))
+      .limit(1);
+    const rate999Usd = Number(cfg?.rate999Usd) || DEFAULT_PRICING_CONFIG.rate999Usd;
+    const defaultTaxPct = Number(cfg?.defaultTaxPct) || 0;
+    const defaultVariant = getDefaultProductVariant({
+      karat: d.karat,
+      availableKarats: d.availableKarats,
+      sizeOptions: d.sizeOptions,
+      diamondWeightVariants: d.diamondWeightVariants,
+      diamondPriceMatrix: d.diamondPriceMatrix,
+    });
+    const calculated = calculateDynamicPrice(
+      {
+        priceUsd: d.priceUsd,
+        comparePriceUsd: d.comparePriceUsd ?? null,
+        karat: d.karat,
+        netGoldWeight: d.netGoldWeight,
+        diamondNetAmount: d.diamondNetAmount,
+        makingNetAmount: d.makingNetAmount,
+        otherNetAmount: d.otherNetAmount,
+        taxPercentage: d.taxPercentage,
+        sizeWeightVariants: d.sizeWeightVariants,
+        diamondPriceMatrix: d.diamondPriceMatrix,
+      },
+      { rate999Usd, defaultTaxPct },
+      defaultVariant
+    );
+    const syncedPriceUsd = calculated.hasLivePrice ? calculated.priceUsd : d.priceUsd;
+
     const [created] = await db
       .insert(products)
       .values({
@@ -92,7 +154,7 @@ export async function POST(request: Request) {
         collectionIds: d.collectionIds,
         seoTitle: d.seoTitle?.trim() || null,
         seoDescription: d.seoDescription?.trim() || null,
-        priceUsd: d.priceUsd.toFixed(2),
+        priceUsd: syncedPriceUsd.toFixed(2),
         comparePriceUsd: d.comparePriceUsd ? d.comparePriceUsd.toFixed(2) : null,
         metalType: d.metalType,
         karat: d.karat,
@@ -107,7 +169,10 @@ export async function POST(request: Request) {
         sizeOptions: d.sizeOptions,
         colourOptions: d.colourOptions,
         availableKarats: d.availableKarats,
+        colourVariants: d.colourVariants,
         diamondWeightVariants: d.diamondWeightVariants,
+        sizeWeightVariants: d.sizeWeightVariants,
+        diamondPriceMatrix: d.diamondPriceMatrix,
         images: d.images,
         videoUrl: d.videoUrl || null,
         stockQuantity: d.stockQuantity,
@@ -119,6 +184,7 @@ export async function POST(request: Request) {
     revalidateTag("catalog", "max");
     revalidatePath("/");
     revalidatePath("/shop");
+    revalidatePath("/offers");
     revalidatePath(`/shop/${created.slug}`);
     revalidatePath("/sitemap.xml");
 

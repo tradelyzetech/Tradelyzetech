@@ -61,8 +61,26 @@ export default function AdminGoldRatePage() {
   const inputClass =
     "w-full border border-border-pearl bg-pure-white px-4 py-3 text-sm focus:border-plum-noir focus:outline-none";
 
+  const liveRateNum = Number(rate999Usd) || 0;
+  const liveCadFx = Number(cadPerUsd) || 1.38;
+  const karatPreviews = [
+    { label: "9K Gold", multiplier: 9 },
+    { label: "10K Gold", multiplier: 10 },
+    { label: "14K Gold", multiplier: 14 },
+    { label: "18K Gold", multiplier: 18 },
+    { label: "22K Gold", multiplier: 22 },
+    { label: "Platinum (24K Ref)", multiplier: 24 },
+  ].map(({ label, multiplier }) => {
+    const usdPerGram = (liveRateNum / 24) * multiplier;
+    return {
+      label,
+      usdPerGram,
+      cadPerGram: usdPerGram * liveCadFx,
+    };
+  });
+
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="space-y-6 max-w-4xl">
       <div className="border-b border-border-pearl pb-5">
         <p className="text-[11px] uppercase tracking-[0.22em] text-muted">
           Dynamic Pricing
@@ -72,13 +90,13 @@ export default function AdminGoldRatePage() {
         </h1>
         <p className="mt-2 text-sm text-muted">
           Saving immediately revalidates cached storefront prices across `/`,
-          `/shop`, and every product page.
+          `/shop`, `/offers`, and every product page.
         </p>
       </div>
 
       <form
         onSubmit={handleSave}
-        className="border border-border-pearl bg-pearl p-6 space-y-5"
+        className="border border-border-pearl bg-pearl p-6 space-y-6"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -158,6 +176,36 @@ export default function AdminGoldRatePage() {
               onChange={(e) => setCaShippingFeeUsd(e.target.value)}
               className={inputClass}
             />
+          </div>
+        </div>
+
+        {/* Live Karat Rate Preview (mirrors Bhavnagar-Ecom) */}
+        <div className="border-t border-border-pearl pt-5 space-y-3">
+          <div>
+            <h2 className="font-serif text-2xl font-light text-ink">
+              Live Karat Preview Calculations
+            </h2>
+            <p className="text-xs text-muted">
+              Per-gram metal rates calculated live from the 24K (999) rate above.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {karatPreviews.map((k) => (
+              <div
+                key={k.label}
+                className="border border-border-pearl bg-pure-white p-3 space-y-1"
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                  {k.label}
+                </p>
+                <p className="text-sm font-semibold text-plum-noir">
+                  ${k.usdPerGram.toFixed(2)}/g
+                </p>
+                <p className="text-[11px] text-muted">
+                  CA${k.cadPerGram.toFixed(2)}/g
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 

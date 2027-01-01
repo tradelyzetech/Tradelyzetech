@@ -1,9 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Upload, X } from "lucide-react";
+import { Plus, Trash2, Upload, X } from "lucide-react";
 import { MediaImage } from "@/components/media/MediaImage";
+import {
+  DEFAULT_PRICING_CONFIG,
+  calculateDynamicPrice,
+  getDefaultProductVariant,
+} from "@/lib/pricing";
+import { convertFromUsd, formatMoney } from "@/config/currency";
+import type {
+  DiamondPriceMatrixRow,
+  SizeWeightVariant,
+} from "@/db/schema/types";
+
+export interface ProductFormPricingConfig {
+  rate999Usd: number;
+  cadPerUsd: number;
+  defaultTaxPct: number;
+}
 
 export interface ProductFormValues {
   id?: string;
@@ -28,6 +44,8 @@ export interface ProductFormValues {
   colourOptionsCsv: string;
   availableKaratsCsv: string;
   diamondWeightVariantsCsv: string;
+  sizeWeightVariants: SizeWeightVariant[];
+  diamondPriceMatrix: DiamondPriceMatrixRow[];
   images: string[];
   videoUrl: string;
   stockQuantity: string;
@@ -57,6 +75,8 @@ const DEFAULT_VALUES: ProductFormValues = {
   colourOptionsCsv: "White Gold|#E5E7EB, Yellow Gold|#D4AF6A, Rose Gold|#D69E8C",
   availableKaratsCsv: "14K, 18K, Platinum",
   diamondWeightVariantsCsv: "1.00 ct, 1.50 ct, 2.00 ct",
+  sizeWeightVariants: [],
+  diamondPriceMatrix: [],
   images: [],
   videoUrl: "",
   stockQuantity: "10",
@@ -74,9 +94,15 @@ function splitCsv(raw: string): string[] {
 export function ProductForm({
   initialValues,
   mode,
+  pricingConfig = {
+    rate999Usd: DEFAULT_PRICING_CONFIG.rate999Usd,
+    cadPerUsd: DEFAULT_PRICING_CONFIG.cadPerUsd,
+    defaultTaxPct: DEFAULT_PRICING_CONFIG.defaultTaxPct,
+  },
 }: {
   initialValues?: Partial<ProductFormValues>;
   mode: "create" | "edit";
+  pricingConfig?: ProductFormPricingConfig;
 }) {
   const router = useRouter();
   const [form, setForm] = useState<ProductFormValues>({
@@ -91,6 +117,35 @@ export function ProductForm({
     key: K,
     value: ProductFormValues[K]
   ) => setForm((prev) => ({ ...prev, [key]: value }));
+
+  const livePreview = useMemo(() => {
+    const sizeOptions = splitCsv(form.sizeOptionsCsv);
+    const availableKarats = splitCsv(form.availableKaratsCsv);
+    const diamondWeightVariants = splitCsv(form.diamondWeightVariantsCsv);
+    const defaultVariant = getDefaultProductVariant({
+      karat: form.karat,
+      availableKarats,
+      sizeOptions,
+      diamondWeightVariants,
+      diamondPriceMatrix: form.diamondPriceMatrix,
+    });
+    return calculateDynamicPrice(
+      {
+        priceUsd: Number(form.priceUsd) || 0,
+        comparePriceUsd: form.comparePriceUsd ? Number(form.comparePriceUsd) : null,
+        karat: form.karat,
+        netGoldWeight: Number(form.netGoldWeight) || 0,
+        diamondNetAmount: Number(form.diamondNetAmount) || 0,
+        makingNetAmount: Number(form.makingNetAmount) || 0,
+        otherNetAmount: Number(form.otherNetAmount) || 0,
+        taxPercentage: Number(form.taxPercentage) || 0,
+        sizeWeightVariants: form.sizeWeightVariants,
+        diamondPriceMatrix: form.diamondPriceMatrix,
+      },
+      pricingConfig,
+      defaultVariant
+    );
+  }, [form, pricingConfig]);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -138,7 +193,9 @@ export function ProductForm({
       description: form.description || null,
       seoTitle: form.seoTitle || null,
       seoDescription: form.seoDescription || null,
-      priceUsd: Number(form.priceUsd) || 0,
+      priceUsd: livePreview.hasLivePrice
+        ? livePreview.priceUsd
+        : Number(form.priceUsd) || 0,
       comparePriceUsd: form.comparePriceUsd ? Number(form.comparePriceUsd) : null,
       karat: form.karat,
       weightGrams: Number(form.weightGrams) || 0,
@@ -151,6 +208,20 @@ export function ProductForm({
       colourOptions: splitCsv(form.colourOptionsCsv),
       availableKarats: splitCsv(form.availableKaratsCsv),
       diamondWeightVariants: splitCsv(form.diamondWeightVariantsCsv),
+      sizeWeightVariants: form.sizeWeightVariants
+        .filter((r) => r.size.trim())
+        .map((r) => ({
+          size: r.size.trim(),
+          netGoldWeight: Number(r.netGoldWeight) || 0,
+        })),
+      diamondPriceMatrix: form.diamondPriceMatrix
+        .filter((r) => r.shape.trim() && r.carat.trim())
+        .map((r) => ({
+          shape: r.shape.trim(),
+          carat: r.carat.trim(),
+          diamondNetAmount: Number(r.diamondNetAmount) || 0,
+          ...(r.comparePriceUsd ? { comparePriceUsd: Number(r.comparePriceUsd) } : {}),
+        })),
       images: form.images,
       videoUrl: form.videoUrl || null,
       stockQuantity: Number.parseInt(form.stockQuantity, 10) || 0,
@@ -280,8 +351,15 @@ export function ProductForm({
       </section>
 
       {/* Dynamic Pricing */}
-      <section className="border border-border-pearl bg-pearl p-6 space-y-4">
-        <h2 className="font-serif text-2xl text-ink">Dynamic Pricing (USD Basis)</h2>
+      <section className="border border-border-pearl bg-pearl p-6 space-y-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-serif text-2xl text-ink">Dynamic Pricing (USD Basis)</h2>
+          <p className="text-xs text-muted">
+            24K Ref Rate: {formatMoney(pricingConfig.rate999Usd, "USD")}/g · FX 1 USD ={" "}
+            {pricingConfig.cadPerUsd} CAD
+          </p>
+        </div>
+
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {[
             { label: "Default Karat", key: "karat" as const },
@@ -291,6 +369,7 @@ export function ProductForm({
             { label: "Making Amt ($)", key: "makingNetAmount" as const },
             { label: "Other Amt ($)", key: "otherNetAmount" as const },
             { label: "Tax %", key: "taxPercentage" as const },
+            { label: "Compare At ($)", key: "comparePriceUsd" as const },
             { label: "Fallback Price ($)", key: "priceUsd" as const },
           ].map(({ label, key }) => (
             <div key={key}>
@@ -305,6 +384,200 @@ export function ProductForm({
             </div>
           ))}
         </div>
+
+        {/* Live Calculated Price Preview */}
+        <div className="border border-plum-noir/25 bg-pure-white p-4 space-y-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-pearl pb-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-plum-noir">
+              Live Default Variant Price Preview ({livePreview.hasLivePrice ? "Dynamic" : "Manual Fallback"})
+            </span>
+            <span className="text-base font-semibold text-plum-noir">
+              {formatMoney(livePreview.priceUsd, "USD")}{" "}
+              <span className="text-xs font-normal text-muted">
+                / {formatMoney(convertFromUsd(livePreview.priceUsd, "CAD", pricingConfig.cadPerUsd), "CAD")}
+              </span>
+            </span>
+          </div>
+          {livePreview.hasLivePrice ? (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 text-muted">
+              <div>
+                Metal ({livePreview.netGoldWeight.toFixed(2)}g × ${livePreview.karatRateUsd.toFixed(2)}/g):{" "}
+                <strong className="text-ink">{formatMoney(livePreview.goldAmountUsd, "USD")}</strong>
+              </div>
+              <div>
+                Diamond:{" "}
+                <strong className="text-ink">{formatMoney(livePreview.diamondAmountUsd, "USD")}</strong>
+              </div>
+              <div>
+                Making:{" "}
+                <strong className="text-ink">{formatMoney(livePreview.makingAmountUsd, "USD")}</strong>
+              </div>
+              <div>
+                Other:{" "}
+                <strong className="text-ink">{formatMoney(livePreview.otherAmountUsd, "USD")}</strong>
+              </div>
+              <div>
+                Tax ({livePreview.taxPercentage}%):{" "}
+                <strong className="text-ink">{formatMoney(livePreview.taxAmountUsd, "USD")}</strong>
+              </div>
+            </div>
+          ) : (
+            <p className="text-muted">
+              Enter a Net Gold Weight &gt; 0 to enable live gold-rate calculation.
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Size Weight Variants */}
+      <section className="border border-border-pearl bg-pearl p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif text-2xl text-ink">Size Weight Overrides</h2>
+            <p className="text-xs text-muted">
+              Optional per-size net gold weight (g) so larger ring/bracelet sizes update price automatically.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              update("sizeWeightVariants", [
+                ...form.sizeWeightVariants,
+                { size: "", netGoldWeight: Number(form.netGoldWeight) || 0 },
+              ])
+            }
+            className="inline-flex items-center gap-1.5 border border-plum-noir bg-pure-white px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-plum-noir hover:bg-plum-noir hover:text-pure-white transition-colors"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add Size
+          </button>
+        </div>
+
+        {form.sizeWeightVariants.length > 0 ? (
+          <div className="space-y-2">
+            {form.sizeWeightVariants.map((row, idx) => (
+              <div key={idx} className="flex items-center gap-3">
+                <input
+                  placeholder="Size (e.g. 6)"
+                  value={row.size}
+                  onChange={(e) => {
+                    const next = [...form.sizeWeightVariants];
+                    next[idx] = { ...row, size: e.target.value };
+                    update("sizeWeightVariants", next);
+                  }}
+                  className={inputClass}
+                />
+                <input
+                  type="number"
+                  step="0.01"
+                  placeholder="Net Gold Wt (g)"
+                  value={row.netGoldWeight}
+                  onChange={(e) => {
+                    const next = [...form.sizeWeightVariants];
+                    next[idx] = { ...row, netGoldWeight: Number(e.target.value) || 0 };
+                    update("sizeWeightVariants", next);
+                  }}
+                  className={inputClass}
+                />
+                <button
+                  type="button"
+                  aria-label="Remove size override"
+                  onClick={() =>
+                    update(
+                      "sizeWeightVariants",
+                      form.sizeWeightVariants.filter((_, i) => i !== idx)
+                    )
+                  }
+                  className="border border-border-pearl bg-pure-white p-2.5 text-muted hover:border-plum-noir hover:text-plum-noir"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </section>
+
+      {/* Diamond Price Matrix */}
+      <section className="border border-border-pearl bg-pearl p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif text-2xl text-ink">Diamond Price Matrix</h2>
+            <p className="text-xs text-muted">
+              Per-(shape, carat) diamond cost in USD so selecting shape or carat updates live price automatically.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              update("diamondPriceMatrix", [
+                ...form.diamondPriceMatrix,
+                { shape: "Oval", carat: "1.00 ct", diamondNetAmount: 0 },
+              ])
+            }
+            className="inline-flex items-center gap-1.5 border border-plum-noir bg-pure-white px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-plum-noir hover:bg-plum-noir hover:text-pure-white transition-colors"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add Row
+          </button>
+        </div>
+
+        {form.diamondPriceMatrix.length > 0 ? (
+          <div className="space-y-2">
+            {form.diamondPriceMatrix.map((row, idx) => (
+              <div key={idx} className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
+                <input
+                  placeholder="Shape (e.g. Oval)"
+                  value={row.shape}
+                  onChange={(e) => {
+                    const next = [...form.diamondPriceMatrix];
+                    next[idx] = { ...row, shape: e.target.value };
+                    update("diamondPriceMatrix", next);
+                  }}
+                  className={inputClass}
+                />
+                <input
+                  placeholder="Carat (e.g. 1.50 ct)"
+                  value={row.carat}
+                  onChange={(e) => {
+                    const next = [...form.diamondPriceMatrix];
+                    next[idx] = { ...row, carat: e.target.value };
+                    update("diamondPriceMatrix", next);
+                  }}
+                  className={inputClass}
+                />
+                <input
+                  type="number"
+                  step="0.01"
+                  placeholder="Diamond Amt ($)"
+                  value={row.diamondNetAmount}
+                  onChange={(e) => {
+                    const next = [...form.diamondPriceMatrix];
+                    next[idx] = {
+                      ...row,
+                      diamondNetAmount: Number(e.target.value) || 0,
+                    };
+                    update("diamondPriceMatrix", next);
+                  }}
+                  className={inputClass}
+                />
+                <button
+                  type="button"
+                  aria-label="Remove diamond matrix row"
+                  onClick={() =>
+                    update(
+                      "diamondPriceMatrix",
+                      form.diamondPriceMatrix.filter((_, i) => i !== idx)
+                    )
+                  }
+                  className="border border-border-pearl bg-pure-white p-2.5 text-muted hover:border-plum-noir hover:text-plum-noir"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </section>
 
       {/* Variants */}

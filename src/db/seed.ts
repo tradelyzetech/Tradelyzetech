@@ -16,6 +16,10 @@ import {
   EDITORIAL_MEDIA,
   SETTING_STYLE_CATALOG,
 } from "../lib/constants";
+import {
+  calculateDynamicPrice,
+  getDefaultProductVariant,
+} from "../lib/pricing";
 
 const OLD_PLACEHOLDER_SLUGS = [
   "solstice-oval-solitaire-ring",
@@ -193,10 +197,16 @@ async function seed() {
       ],
       diamondWeightVariants: ["1.00 ct", "1.50 ct", "2.00 ct", "2.50 ct"],
       sizeWeightVariants: [
+        { size: "4", netGoldWeight: 2.75 },
+        { size: "4.5", netGoldWeight: 2.82 },
         { size: "5", netGoldWeight: 2.9 },
+        { size: "5.5", netGoldWeight: 2.98 },
         { size: "6", netGoldWeight: 3.05 },
+        { size: "6.5", netGoldWeight: 3.13 },
         { size: "7", netGoldWeight: 3.2 },
+        { size: "7.5", netGoldWeight: 3.3 },
         { size: "8", netGoldWeight: 3.4 },
+        { size: "9", netGoldWeight: 3.6 },
       ],
       diamondPriceMatrix: [
         { shape: "Oval", carat: "1.00 ct", diamondNetAmount: 820 },
@@ -241,6 +251,17 @@ async function seed() {
         { name: "White Gold", hex: "#E5E7EB", images: [CATALOG_MEDIA.p01White, EDITORIAL_MEDIA.certFolioRing] },
       ],
       diamondWeightVariants: ["1.25 ct", "1.50 ct", "2.00 ct"],
+      sizeWeightVariants: [
+        { size: "4", netGoldWeight: 3.1 },
+        { size: "4.5", netGoldWeight: 3.18 },
+        { size: "5", netGoldWeight: 3.26 },
+        { size: "5.5", netGoldWeight: 3.34 },
+        { size: "6", netGoldWeight: 3.42 },
+        { size: "6.5", netGoldWeight: 3.5 },
+        { size: "7", netGoldWeight: 3.58 },
+        { size: "7.5", netGoldWeight: 3.68 },
+        { size: "8", netGoldWeight: 3.78 },
+      ],
       diamondPriceMatrix: [
         { shape: "Radiant", carat: "1.25 ct", diamondNetAmount: 1180 },
         { shape: "Radiant", carat: "1.50 ct", diamondNetAmount: 1520 },
@@ -277,6 +298,23 @@ async function seed() {
       sizeOptions: ["4", "4.5", "5", "5.5", "6", "6.5", "7", "7.5", "8"],
       colourOptions: ["White Gold|#E5E7EB", "Yellow Gold|#D4AF6A"],
       availableKarats: ["14K", "18K", "Platinum"],
+      diamondWeightVariants: ["0.50 ctw", "0.75 ctw", "1.00 ctw"],
+      sizeWeightVariants: [
+        { size: "4", netGoldWeight: 2.1 },
+        { size: "4.5", netGoldWeight: 2.18 },
+        { size: "5", netGoldWeight: 2.25 },
+        { size: "5.5", netGoldWeight: 2.33 },
+        { size: "6", netGoldWeight: 2.4 },
+        { size: "6.5", netGoldWeight: 2.48 },
+        { size: "7", netGoldWeight: 2.55 },
+        { size: "7.5", netGoldWeight: 2.65 },
+        { size: "8", netGoldWeight: 2.75 },
+      ],
+      diamondPriceMatrix: [
+        { shape: "Baguette", carat: "0.50 ctw", diamondNetAmount: 480 },
+        { shape: "Baguette", carat: "0.75 ctw", diamondNetAmount: 650 },
+        { shape: "Baguette", carat: "1.00 ctw", diamondNetAmount: 890 },
+      ],
       images: [CATALOG_MEDIA.p03White, EDITORIAL_MEDIA.learnDiamondAnatomy],
       stockQuantity: 15,
       isFeatured: true,
@@ -304,10 +342,19 @@ async function seed() {
       diamondNetAmount: "820.00",
       makingNetAmount: "180.00",
       otherNetAmount: "45.00",
-      sizeOptions: ["1.00 ctw", "1.50 ctw", "2.00 ctw"],
+      sizeOptions: ["Screw Back", "Push Back"],
       colourOptions: ["White Gold|#E5E7EB", "Yellow Gold|#D4AF6A", "Rose Gold|#D69E8C"],
       availableKarats: ["14K", "18K", "Platinum"],
       diamondWeightVariants: ["1.00 ctw", "1.50 ctw", "2.00 ctw"],
+      sizeWeightVariants: [
+        { size: "Screw Back", netGoldWeight: 1.9 },
+        { size: "Push Back", netGoldWeight: 1.65 },
+      ],
+      diamondPriceMatrix: [
+        { shape: "Round", carat: "1.00 ctw", diamondNetAmount: 620 },
+        { shape: "Round", carat: "1.50 ctw", diamondNetAmount: 820 },
+        { shape: "Round", carat: "2.00 ctw", diamondNetAmount: 1190 },
+      ],
       images: [CATALOG_MEDIA.p04White, EDITORIAL_MEDIA.whyCraftInspection],
       stockQuantity: 18,
       isFeatured: true,
@@ -339,6 +386,21 @@ async function seed() {
       colourOptions: ["Yellow Gold|#D4AF6A", "White Gold|#E5E7EB"],
       availableKarats: ["14K", "18K"],
       diamondWeightVariants: ["1.50 ct", "2.00 ct", "2.50 ct"],
+      sizeWeightVariants: [
+        { size: "4.5", netGoldWeight: 3.3 },
+        { size: "5", netGoldWeight: 3.38 },
+        { size: "5.5", netGoldWeight: 3.47 },
+        { size: "6", netGoldWeight: 3.55 },
+        { size: "6.5", netGoldWeight: 3.65 },
+        { size: "7", netGoldWeight: 3.75 },
+        { size: "7.5", netGoldWeight: 3.85 },
+        { size: "8", netGoldWeight: 3.95 },
+      ],
+      diamondPriceMatrix: [
+        { shape: "Pear", carat: "1.50 ct", diamondNetAmount: 1380 },
+        { shape: "Pear", carat: "2.00 ct", diamondNetAmount: 1620 },
+        { shape: "Pear", carat: "2.50 ct", diamondNetAmount: 2150 },
+      ],
       images: [CATALOG_MEDIA.p05Yellow, EDITORIAL_MEDIA.certGirdleLoupe],
       stockQuantity: 7,
       isFeatured: true,
@@ -370,6 +432,15 @@ async function seed() {
       colourOptions: ["Yellow Gold|#D4AF6A", "White Gold|#E5E7EB"],
       availableKarats: ["14K", "18K"],
       diamondWeightVariants: ["0.50 ct", "0.75 ct", "1.00 ct"],
+      sizeWeightVariants: [
+        { size: "16 in", netGoldWeight: 2.6 },
+        { size: "18 in", netGoldWeight: 2.95 },
+      ],
+      diamondPriceMatrix: [
+        { shape: "Round", carat: "0.50 ct", diamondNetAmount: 420 },
+        { shape: "Round", carat: "0.75 ct", diamondNetAmount: 640 },
+        { shape: "Round", carat: "1.00 ct", diamondNetAmount: 890 },
+      ],
       images: [CATALOG_MEDIA.p06Yellow, EDITORIAL_MEDIA.whyEverydayLuxury],
       stockQuantity: 11,
       isFeatured: true,
@@ -401,6 +472,15 @@ async function seed() {
       colourOptions: ["White Gold|#E5E7EB", "Yellow Gold|#D4AF6A"],
       availableKarats: ["14K", "18K"],
       diamondWeightVariants: ["0.75 ct", "1.00 ct", "1.50 ct"],
+      sizeWeightVariants: [
+        { size: "16 in", netGoldWeight: 2.55 },
+        { size: "18 in", netGoldWeight: 2.85 },
+      ],
+      diamondPriceMatrix: [
+        { shape: "Emerald", carat: "0.75 ct", diamondNetAmount: 620 },
+        { shape: "Emerald", carat: "1.00 ct", diamondNetAmount: 860 },
+        { shape: "Emerald", carat: "1.50 ct", diamondNetAmount: 1320 },
+      ],
       images: [CATALOG_MEDIA.p07Pendant, EDITORIAL_MEDIA.learnMetalAlloys],
       stockQuantity: 10,
       isFeatured: true,
@@ -432,6 +512,16 @@ async function seed() {
       colourOptions: ["White Gold|#E5E7EB", "Yellow Gold|#D4AF6A"],
       availableKarats: ["14K", "18K"],
       diamondWeightVariants: ["3.00 ctw", "4.00 ctw", "5.00 ctw"],
+      sizeWeightVariants: [
+        { size: "6.5 in", netGoldWeight: 6.7 },
+        { size: "7.0 in", netGoldWeight: 7.2 },
+        { size: "7.5 in", netGoldWeight: 7.7 },
+      ],
+      diamondPriceMatrix: [
+        { shape: "Round", carat: "3.00 ctw", diamondNetAmount: 1580 },
+        { shape: "Round", carat: "4.00 ctw", diamondNetAmount: 1980 },
+        { shape: "Round", carat: "5.00 ctw", diamondNetAmount: 2580 },
+      ],
       images: [CATALOG_MEDIA.p08Bracelet, EDITORIAL_MEDIA.craftGoldsmithBench],
       stockQuantity: 6,
       isFeatured: true,
@@ -462,6 +552,11 @@ async function seed() {
       sizeOptions: ["Small", "Medium", "Large"],
       colourOptions: ["Yellow Gold|#D4AF6A", "White Gold|#E5E7EB", "Rose Gold|#D69E8C"],
       availableKarats: ["14K", "18K"],
+      sizeWeightVariants: [
+        { size: "Small", netGoldWeight: 9.4 },
+        { size: "Medium", netGoldWeight: 10.2 },
+        { size: "Large", netGoldWeight: 11.1 },
+      ],
       images: [CATALOG_MEDIA.p09Bangle, EDITORIAL_MEDIA.aboutWear],
       stockQuantity: 5,
       isFeatured: false,
@@ -492,6 +587,22 @@ async function seed() {
       sizeOptions: ["4.5", "5", "5.5", "6", "6.5", "7", "7.5", "8"],
       colourOptions: ["White Gold|#E5E7EB", "Yellow Gold|#D4AF6A"],
       availableKarats: ["14K", "18K", "Platinum"],
+      diamondWeightVariants: ["1.50 ctw", "2.00 ctw", "2.50 ctw"],
+      sizeWeightVariants: [
+        { size: "4.5", netGoldWeight: 6.35 },
+        { size: "5", netGoldWeight: 6.55 },
+        { size: "5.5", netGoldWeight: 6.72 },
+        { size: "6", netGoldWeight: 6.9 },
+        { size: "6.5", netGoldWeight: 7.1 },
+        { size: "7", netGoldWeight: 7.3 },
+        { size: "7.5", netGoldWeight: 7.5 },
+        { size: "8", netGoldWeight: 7.75 },
+      ],
+      diamondPriceMatrix: [
+        { shape: "Round", carat: "1.50 ctw", diamondNetAmount: 2150 },
+        { shape: "Round", carat: "2.00 ctw", diamondNetAmount: 2650 },
+        { shape: "Round", carat: "2.50 ctw", diamondNetAmount: 3290 },
+      ],
       images: [CATALOG_MEDIA.p10Bridal1, CATALOG_MEDIA.p10Bridal2, CATALOG_MEDIA.microPaveWhite],
       stockQuantity: 4,
       isFeatured: false,
@@ -500,9 +611,42 @@ async function seed() {
   ];
 
   for (const prod of richProducts) {
+    const defaultVariant = getDefaultProductVariant({
+      karat: prod.karat,
+      availableKarats: prod.availableKarats,
+      sizeOptions: prod.sizeOptions,
+      diamondWeightVariants: prod.diamondWeightVariants,
+      diamondPriceMatrix: prod.diamondPriceMatrix,
+    });
+    const calculated = calculateDynamicPrice(
+      {
+        priceUsd: Number(prod.priceUsd),
+        comparePriceUsd: Number(prod.comparePriceUsd),
+        karat: prod.karat,
+        netGoldWeight: Number(prod.netGoldWeight),
+        diamondNetAmount: Number(prod.diamondNetAmount),
+        makingNetAmount: Number(prod.makingNetAmount),
+        otherNetAmount: Number(prod.otherNetAmount),
+        taxPercentage: 0,
+        sizeWeightVariants: prod.sizeWeightVariants,
+        diamondPriceMatrix: prod.diamondPriceMatrix,
+      },
+      { rate999Usd: 95, defaultTaxPct: 0 },
+      defaultVariant
+    );
+    const syncedPriceUsd = calculated.priceUsd.toFixed(2);
+    const syncedCompareUsd = Math.max(
+      Number(prod.comparePriceUsd),
+      Math.round(calculated.priceUsd * 1.18)
+    ).toFixed(2);
+
     await db
       .insert(products)
-      .values(prod)
+      .values({
+        ...prod,
+        priceUsd: syncedPriceUsd,
+        comparePriceUsd: syncedCompareUsd,
+      })
       .onConflictDoUpdate({
         target: products.slug,
         set: {
@@ -511,6 +655,18 @@ async function seed() {
           colourVariants: prod.colourVariants || [],
           collectionIds: prod.collectionIds,
           settingStyle: prod.settingStyle,
+          priceUsd: syncedPriceUsd,
+          comparePriceUsd: syncedCompareUsd,
+          netGoldWeight: prod.netGoldWeight,
+          diamondNetAmount: prod.diamondNetAmount,
+          makingNetAmount: prod.makingNetAmount,
+          otherNetAmount: prod.otherNetAmount,
+          karat: prod.karat,
+          availableKarats: prod.availableKarats,
+          sizeOptions: prod.sizeOptions,
+          diamondWeightVariants: prod.diamondWeightVariants || [],
+          sizeWeightVariants: prod.sizeWeightVariants || [],
+          diamondPriceMatrix: prod.diamondPriceMatrix || [],
           updatedAt: new Date(),
         },
       });

@@ -3,8 +3,35 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { products } from "@/db/schema";
+import { pricingConfig, products } from "@/db/schema";
+import {
+  DEFAULT_PRICING_CONFIG,
+  calculateDynamicPrice,
+  getDefaultProductVariant,
+} from "@/lib/pricing";
 import { requireAdmin } from "@/lib/supabase/admin";
+
+const sizeWeightVariantSchema = z.object({
+  size: z.string().min(1).max(40),
+  netGoldWeight: z.number().min(0),
+  weightGrams: z.number().min(0).optional(),
+});
+
+const diamondPriceMatrixRowSchema = z.object({
+  shape: z.string().min(1).max(40),
+  carat: z.string().min(1).max(40),
+  diamondNetAmount: z.number().min(0),
+  otherDiamondWeight: z.number().min(0).optional(),
+  comparePriceUsd: z.number().min(0).nullable().optional(),
+  skuSuffix: z.string().max(40).optional(),
+});
+
+const colourVariantSchema = z.object({
+  name: z.string().min(1).max(60),
+  hex: z.string().max(20).optional(),
+  images: z.array(z.string()).optional(),
+  videoUrl: z.string().nullable().optional(),
+});
 
 const patchProductSchema = z.object({
   name: z.string().min(2).max(160).optional(),
@@ -30,7 +57,10 @@ const patchProductSchema = z.object({
   sizeOptions: z.array(z.string()).optional(),
   colourOptions: z.array(z.string()).optional(),
   availableKarats: z.array(z.string()).optional(),
+  colourVariants: z.array(colourVariantSchema).optional(),
   diamondWeightVariants: z.array(z.string()).optional(),
+  sizeWeightVariants: z.array(sizeWeightVariantSchema).optional(),
+  diamondPriceMatrix: z.array(diamondPriceMatrixRowSchema).optional(),
   images: z.array(z.string()).optional(),
   videoUrl: z.string().nullable().optional(),
   stockQuantity: z.number().int().min(0).optional(),
@@ -104,7 +134,10 @@ export async function PATCH(request: Request, context: RouteContext) {
     if (d.sizeOptions !== undefined) updates.sizeOptions = d.sizeOptions;
     if (d.colourOptions !== undefined) updates.colourOptions = d.colourOptions;
     if (d.availableKarats !== undefined) updates.availableKarats = d.availableKarats;
+    if (d.colourVariants !== undefined) updates.colourVariants = d.colourVariants;
     if (d.diamondWeightVariants !== undefined) updates.diamondWeightVariants = d.diamondWeightVariants;
+    if (d.sizeWeightVariants !== undefined) updates.sizeWeightVariants = d.sizeWeightVariants;
+    if (d.diamondPriceMatrix !== undefined) updates.diamondPriceMatrix = d.diamondPriceMatrix;
     if (d.images !== undefined) updates.images = d.images;
     if (d.videoUrl !== undefined) updates.videoUrl = d.videoUrl;
     if (d.stockQuantity !== undefined) updates.stockQuantity = d.stockQuantity;
@@ -112,6 +145,61 @@ export async function PATCH(request: Request, context: RouteContext) {
     if (d.isActive !== undefined) updates.isActive = d.isActive;
 
     const db = getDb();
+    const [existing] = await db
+      .select()
+      .from(products)
+      .where(eq(products.id, id))
+      .limit(1);
+    if (!existing) {
+      return NextResponse.json({ error: "Product not found." }, { status: 404 });
+    }
+
+    // Keep cached DB priceUsd synced with live dynamic calculation
+    const [cfg] = await db
+      .select()
+      .from(pricingConfig)
+      .where(eq(pricingConfig.id, 1))
+      .limit(1);
+    const rate999Usd = Number(cfg?.rate999Usd) || DEFAULT_PRICING_CONFIG.rate999Usd;
+    const defaultTaxPct = Number(cfg?.defaultTaxPct) || 0;
+    const mergedKarat = d.karat ?? existing.karat ?? "14K";
+    const mergedAvailableKarats = d.availableKarats ?? existing.availableKarats;
+    const mergedSizeOptions = d.sizeOptions ?? existing.sizeOptions;
+    const mergedDiamondWeights = d.diamondWeightVariants ?? existing.diamondWeightVariants;
+    const mergedMatrix = d.diamondPriceMatrix ?? existing.diamondPriceMatrix;
+    const mergedSizeWeights = d.sizeWeightVariants ?? existing.sizeWeightVariants;
+    const defaultVariant = getDefaultProductVariant({
+      karat: mergedKarat,
+      availableKarats: mergedAvailableKarats,
+      sizeOptions: mergedSizeOptions,
+      diamondWeightVariants: mergedDiamondWeights,
+      diamondPriceMatrix: mergedMatrix,
+    });
+    const calculated = calculateDynamicPrice(
+      {
+        priceUsd: d.priceUsd ?? (Number(existing.priceUsd) || 0),
+        comparePriceUsd:
+          d.comparePriceUsd !== undefined
+            ? d.comparePriceUsd
+            : existing.comparePriceUsd
+              ? Number(existing.comparePriceUsd)
+              : null,
+        karat: mergedKarat,
+        netGoldWeight: d.netGoldWeight ?? (Number(existing.netGoldWeight) || 0),
+        diamondNetAmount: d.diamondNetAmount ?? (Number(existing.diamondNetAmount) || 0),
+        makingNetAmount: d.makingNetAmount ?? (Number(existing.makingNetAmount) || 0),
+        otherNetAmount: d.otherNetAmount ?? (Number(existing.otherNetAmount) || 0),
+        taxPercentage: d.taxPercentage ?? (Number(existing.taxPercentage) || 0),
+        sizeWeightVariants: mergedSizeWeights,
+        diamondPriceMatrix: mergedMatrix,
+      },
+      { rate999Usd, defaultTaxPct },
+      defaultVariant
+    );
+    if (calculated.hasLivePrice) {
+      updates.priceUsd = calculated.priceUsd.toFixed(2);
+    }
+
     const [updated] = await db
       .update(products)
       .set(updates)
@@ -125,6 +213,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     revalidateTag("catalog", "max");
     revalidatePath("/");
     revalidatePath("/shop");
+    revalidatePath("/offers");
     revalidatePath(`/shop/${updated.slug}`);
     revalidatePath("/sitemap.xml");
 
@@ -153,6 +242,7 @@ export async function DELETE(request: Request, context: RouteContext) {
   revalidateTag("catalog", "max");
   revalidatePath("/");
   revalidatePath("/shop");
+  revalidatePath("/offers");
   revalidatePath(`/shop/${deleted.slug}`);
   revalidatePath("/sitemap.xml");
 
