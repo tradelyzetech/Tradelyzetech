@@ -12,7 +12,7 @@
 | **Phase 0** | Brand, Business & Stack Lock | `[x] DONE` | 2027-01-01 |
 | **Phase 1** | Accounts & Clean Foundation Setup | `[x] DONE` | 2027-01-01 |
 | **Phase 2** | Database Schema & Drizzle ORM | `[x] DONE` | 2027-01-01 |
-| **Phase 3** | ImageKit CDN, Auth & Security Baseline | `[~] IN PROGRESS` | — |
+| **Phase 3** | ImageKit CDN, Auth & Security Baseline | `[x] DONE` | 2027-01-01 |
 | **Phase 4** | Core Layout, Design System & Currency/WhatsApp | `[ ] PENDING` | — |
 | **Phase 5** | SEO-First Storefront Pages (SSR + ISR) | `[ ] PENDING` | — |
 | **Phase 6** | Cart, Account, Checkout, Payments & Emails | `[ ] PENDING` | — |
@@ -101,14 +101,11 @@
 ---
 
 ## Phase 3 — ImageKit CDN, Auth & Security Baseline
-**Status:** `[~] IN PROGRESS`
+**Status:** `[x] DONE` (2027-01-01)
 **Goal:** Wire fast global media delivery via ImageKit, customer/admin authentication via Supabase Auth, and lock down server-side security rules.
 
-**What You Need to Provide (to close Phase 3):**
-- **ImageKit** account keys from ImageKit Dashboard → Developer Options:
-  - `NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT`
-  - `NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY`
-  - `IMAGEKIT_PRIVATE_KEY`
+**What You Provided (All Complete):**
+- **ImageKit** keys saved in `.env.local` (gitignored) & synced to Vercel (`tradelyzetech`, `IMAGEKIT_PRIVATE_KEY` encrypted)
 
 **Tasks:**
 - [x] Installed `@supabase/supabase-js`, `@supabase/ssr`, `@imagekit/nodejs` (official latest SDK), and `zod`
@@ -125,7 +122,7 @@
 **Check Gate:**
 - [x] Unauthenticated requests to `/api/admin/verify`, `/api/admin/imagekit-auth`, and `POST /api/admin/upload` return **`401`** (verified live)
 - [x] `typecheck`, `lint`, and `next build` pass with 0 errors (`GET /` returns `200`)
-- [ ] Add ImageKit keys to `.env.local` & Vercel, then verify 1 live test upload returns optimized WebP/AVIF from `ik.imagekit.io`
+- [x] Added ImageKit keys to `.env.local` & Vercel (`failed: []`); live smoke test verified signed auth (`AUTH_OK`), upload to `ik.imagekit.io/Tradelyzetech`, optimized **`image/webp`** delivery (`HTTP 200`), and cleanup (`CLEANUP_OK`)
 
 ---
 
@@ -280,4 +277,4 @@
 
 ## Phase Log / Notes
 - **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete.
-- **2027-01-01:** Phase 3 code built & verified (`@supabase/ssr`, `@imagekit/nodejs`, `zod`, Next.js 16 `src/proxy.ts`, `requireAdmin()`, ImageKit upload routes, `<MediaImage />`/`<MediaVideo />`, security headers). Verified live `401` guards on all admin routes. Waiting on ImageKit keys + 1 live upload test to close Phase 3.
+- **2027-01-01:** Completed **Phase 3** — ImageKit keys saved locally & on Vercel; live smoke test verified signed auth, upload, auto `image/webp` delivery (`200`), and cleanup. Waiting for user go-ahead to start Phase 4.
