@@ -1,39 +1,35 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { X } from "lucide-react";
+import { BRAND_CONFIG } from "@/config/brand";
 
-interface AnnouncementBannerProps {
-  text?: string;
-  href?: string;
-}
+const MARQUEE_MESSAGES = [
+  "Complimentary Insured Express Shipping to USA & Canada on Orders Over $500",
+  "IGI & GIA Certified Lab-Grown Diamonds · Laser-Inscribed Authenticity",
+  "Country-Wise USD & CAD Checkout · Cashfree & PayPal Protected",
+  "30-Day Returns & Lifetime Atelier Care on Every Piece",
+];
 
-export function AnnouncementBanner({
-  text = "Complimentary insured express delivery across USA & Canada on orders over $500",
-  href = "/shop",
-}: AnnouncementBannerProps) {
-  const [dismissed, setDismissed] = useState(false);
-
-  if (dismissed || !text) return null;
+export function AnnouncementBanner() {
+  const repeated = [...MARQUEE_MESSAGES, ...MARQUEE_MESSAGES];
 
   return (
-    <div className="relative bg-plum-noir text-pure-white">
-      <div className="w-full flex items-center justify-center px-10 py-2.5 text-center">
-        <Link
-          href={href}
-          className="text-[11px] font-medium uppercase tracking-[0.2em] hover:opacity-85 transition-opacity"
-        >
-          {text}
-        </Link>
-        <button
-          type="button"
-          onClick={() => setDismissed(true)}
-          aria-label="Dismiss announcement"
-          className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-pure-white/75 hover:text-pure-white transition-colors"
-        >
-          <X className="h-3.5 w-3.5" />
-        </button>
+    <div
+      role="region"
+      aria-label={`${BRAND_CONFIG.name} announcements`}
+      className="relative w-full overflow-hidden bg-plum-noir text-pure-white py-2.5 select-none"
+    >
+      <div className="animate-announcement-marquee flex items-center gap-12 whitespace-nowrap">
+        {repeated.map((msg, idx) => (
+          <Link
+            key={`${idx}-${msg.slice(0, 12)}`}
+            href="/shop"
+            className="inline-flex items-center gap-12 text-[10.5px] font-medium uppercase tracking-[0.22em] text-pure-white/95 hover:text-pure-white transition-opacity"
+          >
+            <span>{msg}</span>
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-pure-white/50" />
+          </Link>
+        ))}
       </div>
     </div>
   );
