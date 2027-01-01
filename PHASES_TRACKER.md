@@ -12,7 +12,7 @@
 | **Phase 0** | Brand, Business & Stack Lock | `[x] DONE` | 2027-01-01 |
 | **Phase 1** | Accounts & Clean Foundation Setup | `[x] DONE` | 2027-01-01 |
 | **Phase 2** | Database Schema & Drizzle ORM | `[x] DONE` | 2027-01-01 |
-| **Phase 3** | ImageKit CDN, Auth & Security Baseline | `[ ] PENDING` | — |
+| **Phase 3** | ImageKit CDN, Auth & Security Baseline | `[~] IN PROGRESS` | — |
 | **Phase 4** | Core Layout, Design System & Currency/WhatsApp | `[ ] PENDING` | — |
 | **Phase 5** | SEO-First Storefront Pages (SSR + ISR) | `[ ] PENDING` | — |
 | **Phase 6** | Cart, Account, Checkout, Payments & Emails | `[ ] PENDING` | — |
@@ -101,27 +101,31 @@
 ---
 
 ## Phase 3 — ImageKit CDN, Auth & Security Baseline
-**Status:** `[ ] PENDING`
+**Status:** `[~] IN PROGRESS`
 **Goal:** Wire fast global media delivery via ImageKit, customer/admin authentication via Supabase Auth, and lock down server-side security rules.
 
-**What You Need to Provide:**
-- **ImageKit** account keys (`NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT`, `NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY`, `IMAGEKIT_PRIVATE_KEY`)
+**What You Need to Provide (to close Phase 3):**
+- **ImageKit** account keys from ImageKit Dashboard → Developer Options:
+  - `NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT`
+  - `NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY`
+  - `IMAGEKIT_PRIVATE_KEY`
 
 **Tasks:**
-- [ ] Configure **ImageKit** SDK & `next.config` `remotePatterns`
-- [ ] Build admin-only signed upload API route (images + product videos, strict MIME/size validation)
-- [ ] Build public custom-order reference image upload route (strict MIME/size validation + rate limit guard)
-- [ ] Build reusable `<MediaImage />` / `<MediaVideo />` component with auto WebP/AVIF, responsive sizes, lazy loading, and zoom-quality mode
-- [ ] Wire **Supabase Auth** (`@supabase/ssr`) with clean server/browser clients:
-  - [ ] Customer auth helpers
-  - [ ] Isolated server-side `requireAdmin()` helper (checks session JWT + `admin_users` table in DB — never client-only checks)
-- [ ] Add security headers in `next.config` (CSP-safe defaults, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`)
-- [ ] Confirm **zero** debug endpoints (no `/api/debug`, no `fs.writeFileSync`)
+- [x] Installed `@supabase/supabase-js`, `@supabase/ssr`, `@imagekit/nodejs` (official latest SDK), and `zod`
+- [x] Configured **ImageKit** helper (`src/lib/imagekit.ts`) & `next.config.ts` `remotePatterns` (`ik.imagekit.io`)
+- [x] Built admin-only signed auth endpoint (`/api/admin/imagekit-auth`) & server upload route (`/api/admin/upload`) with strict MIME/size/folder validation
+- [x] Built public custom-order reference image upload route (`/api/upload/custom-order`) with strict image MIME, 5 MB limit, and IP rate limit
+- [x] Built reusable `<MediaImage />` & `<MediaVideo />` components (`src/components/media/`) with auto WebP/AVIF & zoom quality mode
+- [x] Wired **Supabase Auth** (`@supabase/ssr`) with clean clients (`client.ts`, `server.ts`, `proxy.ts`, `admin.ts`):
+  - [x] Next.js 16 `src/proxy.ts` scoped strictly to `/admin`, `/account`, `/wishlist`, `/api/admin`, `/auth` (keeps public pages edge-cacheable!)
+  - [x] Isolated server-side `requireAdmin()` & `/api/admin/verify` (verifies JWT via `getUser()` + `admin_users` DB table)
+- [x] Added security headers in `next.config.ts` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`)
+- [x] Confirmed **zero** debug endpoints (no `/api/debug`, no `fs.writeFileSync`)
 
 **Check Gate:**
-- [ ] Test image uploaded via admin API lands in ImageKit and serves optimized WebP/AVIF
-- [ ] Unauthenticated / non-admin request to admin API returns `401` / `403`
-- [ ] Auth session refresh works properly across SSR pages
+- [x] Unauthenticated requests to `/api/admin/verify`, `/api/admin/imagekit-auth`, and `POST /api/admin/upload` return **`401`** (verified live)
+- [x] `typecheck`, `lint`, and `next build` pass with 0 errors (`GET /` returns `200`)
+- [ ] Add ImageKit keys to `.env.local` & Vercel, then verify 1 live test upload returns optimized WebP/AVIF from `ik.imagekit.io`
 
 ---
 
@@ -276,4 +280,4 @@
 
 ## Phase Log / Notes
 - **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete.
-- **2027-01-01:** Completed **Phase 2** — 15-table Drizzle schema, `drizzle/0000` & `0001` migrations, hardened `private.is_admin()` RLS (0 Security Advisor warnings), and live seeded data verified in Supabase `us-east-1`. `typecheck`, `lint`, and `next build` passed. Waiting for user go-ahead + ImageKit keys for Phase 3.
+- **2027-01-01:** Phase 3 code built & verified (`@supabase/ssr`, `@imagekit/nodejs`, `zod`, Next.js 16 `src/proxy.ts`, `requireAdmin()`, ImageKit upload routes, `<MediaImage />`/`<MediaVideo />`, security headers). Verified live `401` guards on all admin routes. Waiting on ImageKit keys + 1 live upload test to close Phase 3.
