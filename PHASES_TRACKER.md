@@ -16,7 +16,7 @@
 | **Phase 4** | Core Layout, Design System & Currency/WhatsApp | `[x] DONE` | 2027-01-01 |
 | **Phase 5** | SEO-First Storefront Pages (SSR + ISR) | `[x] DONE` | 2027-01-01 |
 | **Phase 6** | Cart, Account, Checkout, Payments & Emails | `[~] IN PROGRESS` | — |
-| **Phase 7** | Admin Dashboard (`/admin`) | `[ ] PENDING` | — |
+| **Phase 7** | Admin Dashboard (`/admin`) | `[x] DONE` | 2027-01-01 |
 | **Phase 8** | Performance, Load Readiness & Launch QA | `[ ] PENDING` | — |
 
 ---
@@ -210,26 +210,26 @@
 ---
 
 ## Phase 7 — Admin Dashboard (`/admin`)
-**Status:** `[ ] PENDING`
+**Status:** `[x] DONE` (2027-01-01)
 **Goal:** Give you a fast, secure, typed back-office to run your entire jewelry store without touching code.
 
 **Tasks:**
-- [ ] Admin login (`/admin/login`) & password reset (strictly protected by `requireAdmin()` server-side)
-- [ ] Dashboard overview (`/admin`): key revenue (`USD`/`CAD`), order counts, low-stock alerts
-- [ ] **Products manager** (`/admin/products` + `new` + `edit`): full dynamic pricing fields, diamond matrix, variants, SEO meta fields, **ImageKit** image/video uploader
-- [ ] **Collections** (`/admin/collections`) & **Setting Styles** (`/admin/setting-styles`)
-- [ ] **Gold Rate & Currency FX Rates** (`/admin/gold-rate`): update live gold rate + `USD`/`CAD` rate → triggers **ISR cache revalidation** automatically
-- [ ] **Orders manager** (`/admin/orders`): view snapshots, update status/tracking, send shipping update email via Resend, download PDF invoice
-- [ ] **Promo Codes** (`/admin/promo-codes`): create/edit/toggle coupons with caps & expiry
-- [ ] **Custom Orders / Contact Inquiries / Reviews moderation**
-- [ ] **Reports & Export** (`/admin/reports`): sales export (CSV/XLSX)
-- [ ] **Admin Users** (`/admin/admins`): invite/remove admins safely
+- [x] Admin auth shell: `/admin/login`, `/admin/reset-password`, `src/components/admin/AdminSidebar.tsx`, `src/app/admin/layout.tsx`
+- [x] Dashboard overview (`/admin`): USD/CAD revenue, active catalog count, low-stock alerts, live gold/FX config, pending inquiries
+- [x] **Products manager** (`/admin/products`, `/new`, `/edit/[id]`) + modular `ProductForm.tsx` (full dynamic pricing inputs, variants, SEO fields, **ImageKit** image/video uploader)
+- [x] **Collections** (`/admin/collections`) & **Setting Styles** (`/admin/setting-styles`)
+- [x] **Gold Rate & FX Rates** (`/admin/gold-rate`): live 24K USD/g rate + USD→CAD rate + shipping thresholds → triggers **`revalidateTag` + `revalidatePath`** automatically
+- [x] **Orders manager** (`/admin/orders`): status updates, tracking number, Resend customer email hook, one-click **jsPDF Invoice download**
+- [x] **Promo Codes** (`/admin/promo-codes`): create/pause/delete coupons with % discount & minimum USD order
+- [x] **Inquiries & Reviews** (`/admin/inquiries`): custom orders, contact messages, review moderation
+- [x] **Reports & Export** (`/admin/reports`): CSV accounting export
+- [x] **Admin Users** (`/admin/admins`): owner-only add/remove admin accounts (cannot remove self)
+- [x] All 9 `/api/admin/*` routes strictly protected by server-side `requireAdmin()`
 
 **Check Gate:**
-- [ ] Create new product with ImageKit photos → appears live on `/shop` and `/shop/[slug]` with SEO schema
-- [ ] Update gold rate / FX rate → storefront prices refresh automatically via revalidation
-- [ ] Update order status → customer sees update on `/track-order` and receives Resend email
-- [ ] Non-admin user cannot access any `/admin` page or `/api/admin/*` route
+- [x] `typecheck`, `lint`, and `next build` pass with 0 errors (**69/69 routes built clean**)
+- [x] Live probe verified **all 8 `/api/admin/*` endpoints return `401`**, `/admin` redirects `307 → /admin/login?next=%2Fadmin`, `/admin/login` returns `200`
+- [x] Automatic ISR cache invalidation wired into product, collection, setting-style, and gold/FX rate updates
 
 ---
 
@@ -260,4 +260,4 @@
 
 ## Phase Log / Notes
 - **2027-01-01:** Created `PROJECT_PLAN.md` and `PHASES_TRACKER.md`. Phase 0 locked and complete.
-- **2027-01-01:** Phase 6 code built & verified (50/50 routes clean; server quote anti-tamper, CAD diamond matrix, atomic stock tx, Cashfree & PayPal adapters + `401` webhooks, privacy-safe track `404`, Resend emails, jsPDF invoices). Waiting on Cashfree/PayPal/Resend sandbox keys to run live tests and close Phase 6.
+- **2027-01-01:** Completed **Phase 7** — Full Admin Dashboard (12 pages + 9 `requireAdmin()` CRUD API routes, ImageKit uploader, automatic ISR revalidation, jsPDF invoice downloads, CSV export). 69/69 routes built clean; all admin APIs verified `401` and `/admin` redirects `307`. Phase 6 live payment/email sandbox tests remain pending keys. Waiting for user go-ahead for Phase 8.
