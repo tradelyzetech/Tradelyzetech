@@ -39,8 +39,8 @@
 | **Step 3** | Homepage (`/`) — All 9 Sections Top to Bottom | `[x] DONE` | 2027-01-01 | `1cd88f7` |
 | **Step 4** | Catalog & Product Detail (`/shop`, `/shop/[slug]`) | `[x] DONE` | 2027-01-01 | `072bf96` |
 | **Step 5** | Dedicated Editorial Pages (8 Pages + `/connect`) | `[x] DONE` | 2027-01-01 | `a2e1c29` |
-| **Step 6** | Forms, Tracking & Policy Pages (8 Pages) | `[x] DONE` | 2027-01-02 | *(this commit)* |
-| **Step 7** | Commerce & Account Pages (8 Pages) | `[ ] PENDING` | — | — |
+| **Step 6** | Forms, Tracking & Policy Pages (8 Pages) | `[x] DONE` | 2027-01-02 | `bee8eae` |
+| **Step 7** | Commerce & Account Pages (8 Pages) | `[x] DONE` | 2027-01-02 | *(this commit)* |
 | **Step 8** | Admin Dashboard UI Polish | `[ ] PENDING` | — | — |
 | **Step 9** | Final Full-Site QA, Core Diff Check & Commit | `[ ] PENDING` | — | — |
 
@@ -204,22 +204,22 @@
 ---
 
 ### Step 7 — Commerce & Account Pages (8 Pages)
-**Status:** `[ ] PENDING`
+**Status:** `[x] DONE` (2027-01-02)
 **Goal:** Verbatim port cart, checkout, confirmation, wishlist, and account pages while preserving server quote, Cashfree/PayPal, `USD`/`CAD`, and Supabase Auth.
 
-- [ ] `app/cart/page.jsx` → `src/app/cart/page.tsx`
-- [ ] `app/checkout/page.jsx` → `src/app/checkout/page.tsx` (keep server quote + Cashfree/PayPal)
-- [ ] `app/order-confirmed/[id]/page.jsx` → `src/app/order-confirmed/[id]/page.tsx`
-- [ ] `app/wishlist/page.jsx` → `src/app/wishlist/page.tsx`
-- [ ] `app/account/page.jsx` → `src/app/account/page.tsx`
-- [ ] `app/account/login/page.jsx` → `src/app/account/login/page.tsx`
-- [ ] `app/account/register/page.jsx` → `src/app/account/register/page.tsx`
-- [ ] `app/account/reset-password/page.jsx` → `src/app/account/reset-password/page.tsx`
+- [x] `app/cart/page.jsx` → `src/components/cart/CartClient.tsx` + `src/app/cart/page.tsx` (`5m` ISR, 3-step tracker, `Save for Later` ↔ `tlz_wishlist_v1`, smart 4-card shelf)
+- [x] `app/checkout/page.jsx` → `src/components/checkout/CheckoutClient.tsx` + `src/app/checkout/page.tsx` (`58%/42%` split, US states + CA provinces, server quote `/api/checkout/quote`, Cashfree Intl + PayPal Business, `USD`/`CAD`)
+- [x] `app/order-confirmed/[id]/page.jsx` → `src/app/order-confirmed/[id]/page.tsx` (ownership-gated details + `DownloadInvoiceButton` via `jsPDF`)
+- [x] `app/wishlist/page.jsx` → `src/components/wishlist/WishlistClient.tsx` + `src/app/wishlist/page.tsx` (`5m` ISR, `tlz_wishlist_v1`, `Move All to Bag`, two-step clear)
+- [x] `app/account/page.jsx` → `src/components/account/AccountClient.tsx` + `src/app/account/page.tsx` (`force-dynamic` private portal, batched orders + `DownloadInvoiceButton`)
+- [x] `app/account/login/page.jsx` → `src/components/account/LoginClient.tsx` + `src/app/account/login/page.tsx` (inline reset toggle, resend confirmation, `?redirect=`)
+- [x] `app/account/register/page.jsx` → `src/components/account/RegisterClient.tsx` + `src/app/account/register/page.tsx` (`full_name` metadata)
+- [x] `app/account/reset-password/page.jsx` → `src/components/account/ResetPasswordClient.tsx` + `src/app/account/reset-password/page.tsx` (recovery flow + email reset request)
 
 **Check Gate:**
-- [ ] `typecheck`, `lint`, and `build` pass
-- [ ] Visual browser check on all 8 pages
-- [ ] Anti-tamper checkout quote & auth redirects still pass
+- [x] `typecheck`, `lint`, and `build` pass (`0` errors, `0` warnings, **73/73 routes**)
+- [x] Visual browser check on all 8 pages on desktop (`1440×900`) & mobile (`390×844`) — `0` console errors, `0` broken visible images, `0` overflow, `STEP7_CLEAN_SCAN: OK`
+- [x] Anti-tamper checkout quote & live US/CA recalculation verified (`$1` tampered payload ignored → `$1,844 USD` / `$2,544.72 CAD`; real cart Tennis Bracelet `×2` = `$4,922.00 USD` / `$6,792.36 CAD`)
 
 ---
 
@@ -260,4 +260,5 @@
 - **2027-01-01:** Completed **Step 3 — Homepage (`/`) — All 9 Sections Top to Bottom** (`1cd88f7`). Verbatim ported all 9 `Bhavnagar-Ecom/components/home/*` sections (`Hero`, `TrustBar`, `FeaturedProducts` sliding rail, `BespokeLookbook`, `CategoryEditorialShowcase` cinema split stage, `DiamondShapeBar`, `SettingStyleShowcase`, `WhyLabGrown`, `Testimonials` + Atelier Guides band) and `src/app/page.tsx` (`5m` ISR) in Option 4 Plum Noir with ImageKit CDN media and live Drizzle catalog props. Verified `STEP3_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (**72/72**, `5m` ISR), and desktop (`1440×900`) + mobile (`390×844`) browser checks (fixed Hero `Unmute` position + Category 6-tab single-row fit).
 - **2027-01-01:** Completed **Step 4 — Catalog & Product Detail (`/shop`, `/shop/[slug]`)** (`072bf96`). Verbatim ported `ProductCard` (with shared `src/lib/wishlist.ts`, swatches, hover `Add to Bag`, `compact` prop wired into homepage sections), `ShopCatalogClient` + `/shop` (`5m` ISR, live snapshot strip, inline toolbar, 3/4-col density toggle, slide-out `Refine Selection` drawer), `ProductGallery` (vertical rail + lightbox zoom), `ProductConfigurator` (sticky gallery, Step 1 breakdown accordion, framed 3-step configurator, engraving popover, Find My Size modal, US/CA delivery estimator, Technical Dossier tabs, Velvet Noir Presentation Suite), `ProductReviews`, and `/shop/[slug]` (`5m` ISR + `Product` JSON-LD + Complete the Look). Verified `STEP4_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (**72/72**), and full browser pass (`$1,327` card === PDP initial → `$3,047` `18K`/`2.50 ct`/`US 8` → `CartDrawer` `$3,047`, ZIP `10001` estimate, `0` errors, `0` overflow).
 - **2027-01-01:** Completed **Step 5 — Dedicated Editorial Pages (8 Pages + `/connect`)** (`a2e1c29`). Added `getActivePromoCodes()` to `src/lib/catalog.ts`; verbatim ported `AboutExperience`, `CraftShowcase`, `WhyLabGrownExperience` (with `useCurrency()`), `DiamondEducationHub`, `CertificatePortal`, `SizeGuideExperience`, `JewelryCareExperience`, `OffersExperience` (server-fetched `products` & `promos`, `5m` ISR, `/shop?collection=...`), and new `/connect` (removed `prefetch={false}` in `Footer.tsx`) in Option 4 Plum Noir with ImageKit CDN `EDITORIAL_MEDIA` and `BRAND_CONFIG`. Verified `STEP5_CLEAN_SCAN: OK`, `typecheck`/`lint`/`build` (`0` errors/warnings, **73/73**, all 9 routes `5m` ISR), and full desktop (`1440×900`) + mobile (`390×844`) interactive browser pass. *(Minor polish logged for Step 9: marquee `X` fade mask, mobile `/learn` hero anchor truncation, mobile `/offers` budget pill visibility & floating Concierge FAB clearance.)*
-- **2027-01-02:** Completed **Step 6 — Forms, Tracking & Policy Pages (8 Pages)**. Verbatim ported `/contact`, `/custom-order` (ImageKit `/api/upload/custom-order` + `/api/custom-order`, USA/Canada selector, diamond cut picker), `/track-order` (`5m` ISR, privacy-safe `/api/orders/track` requiring order number + email, sample preview), `/faq`, `/shipping-warranty` (`priority` hero image), `/privacy-policy`, `/terms-and-conditions`, and `/return-refund-policy` in Option 4 Plum Noir with zero old client/India/Razorpay/green leaks. Verified `STEP6_CLEAN_SCAN: OK`, API validation (`400`/`404`), `typecheck`/`lint`/`build` (**73/73**, `5m` ISR), and full desktop (`1440×900`) + mobile (`390×844`) browser check. Fixed mobile `/track-order` stepper wrap & `/shipping-warranty` hero LCP priority. *(Minor note for Step 9: check native `<select>` caret vs custom chevron on `/contact` & `/custom-order`.)*
+- **2027-01-02:** Completed **Step 6 — Forms, Tracking & Policy Pages (8 Pages)** (`bee8eae`). Verbatim ported `/contact`, `/custom-order` (ImageKit `/api/upload/custom-order` + `/api/custom-order`, USA/Canada selector, diamond cut picker), `/track-order` (`5m` ISR, privacy-safe `/api/orders/track` requiring order number + email, sample preview), `/faq`, `/shipping-warranty` (`priority` hero image), `/privacy-policy`, `/terms-and-conditions`, and `/return-refund-policy` in Option 4 Plum Noir with zero old client/India/Razorpay/green leaks. Verified `STEP6_CLEAN_SCAN: OK`, API validation (`400`/`404`), `typecheck`/`lint`/`build` (**73/73**, `5m` ISR), and full desktop (`1440×900`) + mobile (`390×844`) browser check. Fixed mobile `/track-order` stepper wrap & `/shipping-warranty` hero LCP priority. *(Minor note for Step 9: check native `<select>` caret vs custom chevron on `/contact` & `/custom-order`.)*
+- **2027-01-02:** Completed **Step 7 — Commerce & Account Pages (8 Pages)**. Verbatim ported `/cart` (3-step tracker, `Save for Later`, smart 4-card shelf), `/wishlist` (`tlz_wishlist_v1`, `Move All to Bag`, two-step clear), `/checkout` (`58%/42%`, US states + CA provinces, server quote `/api/checkout/quote`, Cashfree Intl + PayPal Business, `USD`/`CAD`), `/order-confirmed/[id]` (ownership-gated details + `jsPDF` invoice download), `/account` (private SSR portal + batched orders + invoice download), `/account/login`, `/account/register`, and `/account/reset-password`. Verified `STEP7_CLEAN_SCAN: OK`, anti-tamper quote (`$1` ignored → `$1,844 USD` / `$2,544.72 CAD`; real cart Tennis Bracelet `×2` = `$4,922.00 USD` / `$6,792.36 CAD`), `typecheck`/`lint`/`build` (**73/73**), and full desktop + mobile browser check. Fixed `/account` `Create Account` button wrap & `/cart` mobile 3-step tracker wrap. *(Notes for Step 9: `en-CA` CAD symbol renders `$` instead of `CA$` in `formatMoney` when currency label says `CAD`, and verify `/api/checkout/quote` fallback when variant fields are omitted.)*
