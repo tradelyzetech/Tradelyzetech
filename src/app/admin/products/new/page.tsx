@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { eq } from "drizzle-orm";
+import { ArrowLeft } from "lucide-react";
 import { getDb } from "@/db";
 import { pricingConfig } from "@/db/schema";
 import { DEFAULT_PRICING_CONFIG } from "@/lib/pricing";
@@ -23,18 +25,27 @@ export default async function AdminNewProductPage() {
   return (
     <div className="space-y-6">
       <div className="border-b border-border-pearl pb-5">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-muted">
-          Catalog
-        </p>
-        <h1 className="mt-1 font-serif text-4xl font-light text-ink">
+        <Link
+          href="/admin/products"
+          className="mb-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[1.4px] text-muted transition-colors hover:text-plum-noir"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Products
+        </Link>
+        <h1 className="font-serif text-[32px] font-normal uppercase tracking-wide text-ink sm:text-[36px]">
           Add New Product
         </h1>
+        <p className="mt-1 text-[13px] font-light text-muted">
+          Create a new lab-grown diamond piece with live karat and matrix pricing.
+        </p>
       </div>
-      <ProductForm
-        mode="create"
-        pricingConfig={pricing}
-        initialValues={{ taxPercentage: String(pricing.defaultTaxPct) }}
-      />
+      <div className="rounded-lg border border-border-pearl bg-pure-white p-5 shadow-sm sm:p-8">
+        <ProductForm
+          mode="create"
+          pricingConfig={pricing}
+          initialValues={{ taxPercentage: String(pricing.defaultTaxPct) }}
+        />
+      </div>
     </div>
   );
 }

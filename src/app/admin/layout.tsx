@@ -14,10 +14,12 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-svh bg-pure-white text-ink">
+    <div className="min-h-svh bg-pearl text-ink">
       <AdminSidebar />
-      <main className="lg:pl-64">
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">{children}</div>
+      <main className="lg:pl-[240px]">
+        <div className="mx-auto w-full max-w-7xl px-4 py-7 sm:px-6 md:px-10 md:py-10 lg:px-12 lg:py-12">
+          {children}
+        </div>
       </main>
     </div>
   );
