@@ -90,8 +90,8 @@ export default function CartClient({ catalogProducts }: CartClientProps) {
   return (
     <div className="w-full bg-pure-white text-ink">
       {/* 1. Editorial Bag Masthead + 3-Step Checkout Tracker */}
-      <section className="w-full bg-pearl border-b border-border-pearl py-10 md:py-14 px-6 sm:px-10 lg:px-12">
-        <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <section className="w-full bg-pearl border-b border-border-pearl py-10 md:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <div className="inline-flex items-center gap-2 mb-2.5">
               <ShoppingBag className="w-3.5 h-3.5 text-plum-noir" />
@@ -145,8 +145,8 @@ export default function CartClient({ catalogProducts }: CartClientProps) {
       </section>
 
       {/* 2. Bag Content */}
-      <section className="py-12 md:py-16 px-6 sm:px-10 lg:px-12 bg-pure-white">
-        <div className="max-w-[1280px] mx-auto w-full">
+      <section className="w-full py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-pure-white">
+        <div className="w-full">
           {savedNotice ? (
             <div className="mb-8 bg-pearl border border-plum-noir/30 rounded-[6px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
               <span className="font-inter text-[13px] text-ink">
@@ -508,8 +508,8 @@ export default function CartClient({ catalogProducts }: CartClientProps) {
       </section>
 
       {/* 4. Custom & Concierge Support Strip */}
-      <section className="w-full bg-pearl border-t border-border-pearl py-12 px-6 sm:px-10 lg:px-12">
-        <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <section className="w-full bg-pearl border-t border-border-pearl py-12 px-4 sm:px-6 lg:px-8">
+        <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-start gap-3.5">
             <ShieldCheck className="w-5 h-5 text-plum-noir shrink-0 mt-0.5" />
             <div>
