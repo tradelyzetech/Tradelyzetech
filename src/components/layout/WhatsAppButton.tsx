@@ -10,12 +10,10 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with TradeLyze concierge on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-plum-noir px-4 py-3 text-pure-white shadow-lg ring-1 ring-pure-white/15 hover:bg-velvet-noir transition-all duration-200 hover:-translate-y-0.5"
+      title="Chat with Concierge on WhatsApp"
+      className="fixed bottom-24 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-plum-noir text-pure-white shadow-lg ring-1 ring-pure-white/15 hover:bg-velvet-noir transition-all duration-200 hover:-translate-y-0.5"
     >
       <MessageCircle className="h-5 w-5" />
-      <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-[0.18em]">
-        Concierge
-      </span>
     </a>
   );
 }

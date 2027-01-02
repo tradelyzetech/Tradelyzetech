@@ -93,12 +93,13 @@ export function AnnouncementBanner() {
         {renderSlideGroup("track-b")}
       </div>
 
-      {/* Subtle right fade + dismiss button */}
-      <div className="absolute right-0 top-0 bottom-0 flex items-center pl-8 pr-3 sm:pr-4 bg-gradient-to-l from-plum-noir via-plum-noir/95 to-transparent z-10">
+      {/* Solid backing behind dismiss button + left fade shim so text fades before hitting X */}
+      <div className="pointer-events-none absolute right-10 top-0 bottom-0 w-10 bg-gradient-to-l from-plum-noir to-transparent z-10" />
+      <div className="absolute right-0 top-0 bottom-0 w-10 flex items-center justify-center bg-plum-noir z-10">
         <button
           type="button"
           onClick={handleDismiss}
-          className="p-1 text-pearl/70 hover:text-pure-white transition-colors"
+          className="p-1 text-pearl/75 hover:text-pure-white transition-colors"
           aria-label="Dismiss announcement"
         >
           <X className="w-3.5 h-3.5" />

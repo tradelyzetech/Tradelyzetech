@@ -47,14 +47,24 @@ export function formatMoney(
   currency: SupportedCurrency = DEFAULT_CURRENCY,
   options?: { minimumFractionDigits?: number; maximumFractionDigits?: number }
 ): string {
-  const locale = currency === "CAD" ? "en-CA" : "en-US";
   const safeAmount = Number.isFinite(amount) ? amount : 0;
+  const minFrac = options?.minimumFractionDigits ?? 0;
+  const maxFrac = options?.maximumFractionDigits ?? 0;
 
-  return new Intl.NumberFormat(locale, {
+  if (currency === "CAD") {
+    const absFormatted = new Intl.NumberFormat("en-CA", {
+      style: "decimal",
+      minimumFractionDigits: minFrac,
+      maximumFractionDigits: maxFrac,
+    }).format(Math.abs(safeAmount));
+    return `${safeAmount < 0 ? "-" : ""}CA$${absFormatted}`;
+  }
+
+  return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency,
-    minimumFractionDigits: options?.minimumFractionDigits ?? 0,
-    maximumFractionDigits: options?.maximumFractionDigits ?? 0,
+    currency: "USD",
+    minimumFractionDigits: minFrac,
+    maximumFractionDigits: maxFrac,
   }).format(safeAmount);
 }
 

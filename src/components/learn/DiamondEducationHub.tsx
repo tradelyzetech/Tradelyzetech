@@ -358,17 +358,17 @@ export default function DiamondEducationHub() {
             </p>
 
             {/* Quick Chapter Directory */}
-            <div className="mt-7 pt-6 border-t border-border-pearl grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div className="mt-7 pt-6 border-t border-border-pearl grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-2.5">
               {CHAPTERS.map((chap) => (
                 <a
                   key={chap.num}
                   href={chap.href}
                   className="group flex items-center gap-2.5 px-3.5 py-3 bg-pure-white hover:bg-plum-noir border border-border-pearl hover:border-plum-noir transition-colors"
                 >
-                  <span className="font-cormorant italic text-[17px] text-plum-noir group-hover:text-pearl">
+                  <span className="font-cormorant italic text-[17px] text-plum-noir group-hover:text-pearl shrink-0">
                     {chap.num}
                   </span>
-                  <span className="font-inter font-medium text-[11px] tracking-[0.6px] uppercase text-ink group-hover:text-pure-white truncate">
+                  <span className="font-inter font-medium text-[11px] leading-tight tracking-[0.6px] uppercase text-ink group-hover:text-pure-white">
                     {chap.label}
                   </span>
                 </a>

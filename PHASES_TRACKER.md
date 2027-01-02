@@ -244,10 +244,10 @@
 - [x] **Vercel env vars (`tradelyzetech`):** All **11** core env vars verified (`DATABASE_URL`, `SUPABASE_SECRET_KEY`, `IMAGEKIT_PRIVATE_KEY` encrypted across prod/preview/dev)
 - [x] **Heavy-load ISR cache headers verified live:** `/`, `/shop`, and `/shop/solstice-oval-solitaire-ring` all return `Cache-Control: s-maxage=300, stale-while-revalidate=31535700` + `X-Nextjs-Cache: HIT`
 - [x] **Security headers verified live:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security`, `Permissions-Policy`
-- [x] **Build & routes verified:** `typecheck`, `lint`, and `next build` → **0 errors, 69/69 routes**, branded `404` returns HTTP `404`
+- [x] **Build & routes verified:** `typecheck`, `lint`, and clean `next build` → **0 errors, 0 warnings, 73/73 routes**, branded `404` returns HTTP `404`
 
 **Remaining Launch-Day Manual Actions:**
-- [ ] Push local commits from **GitHub Desktop** to `tradelyzetech/Tradelyzetech` so Vercel deploys all **69 routes** live
+- [ ] Push local commits from **GitHub Desktop** to `tradelyzetech/Tradelyzetech` so Vercel deploys all **73 routes** live
 - [ ] Create Auth user `tradelyzetech@gmail.com` in **Supabase Dashboard → Authentication → Users → Add User** (to sign in at `/admin/login`)
 - [ ] Add **Cashfree International**, **PayPal Business (India)**, and **Resend** keys → run sandbox test orders + email test (closes Phase 6)
 - [ ] Upload real product photos/videos via `/admin/products` → **ImageKit**
@@ -264,3 +264,4 @@
   - **Batch A (`a93265f`):** Mirrored all 29 studio/editorial images & hero video to ImageKit CDN (`ik.imagekit.io/Tradelyzetech/tradelyze/...`); seeded 6 collections, 15 setting styles, and 10 rich ImageKit-backed products into Supabase.
   - **Batch B (`64c3b84`):** Upgraded marquee `AnnouncementBanner`, mega-menu `Navbar`, 5-column Velvet Noir `Footer`, and full 9-section editorial homepage with `Hero` video.
   - **Batch C:** Upgraded `ProductCard` (`5/4` hover swap, savings badge, colour swatches), rebuilt all 8 editorial pages (`/about`, `/our-craft`, `/why-lab-grown`, `/learn`, `/certificate`, `/size-guide`, `/care`, `/offers`) in Plum Noir with ImageKit photography, cleared stale `.next` cache, and rebuilt **73/73 routes** cleanly with all 10 new product slugs prerendered (`5m` ISR).
+- **2027-01-02:** Completed all **9/9 verbatim `Bhavnagar-Ecom` Port Steps** (see [PORT_TRACKER.md](./PORT_TRACKER.md)): Step 1 pricing parity (`6d76385`), Step 2 chrome (`e2fa26c`), Step 3 9-section homepage (`1cd88f7`), Step 4 `/shop` & `/shop/[slug]` (`072bf96`), Step 5 8 editorial pages + `/connect` (`a2e1c29`), Step 6 8 forms/tracking/policy pages (`bee8eae`), Step 7 8 commerce/account pages (`83786ab`), Step 8 admin dashboard polish (`f8c7d65`), and Step 9 final full-site QA, polish fixes, leak/color/core-diff audits, and clean **73/73-route** rebuild. Only external launch-day actions remain (push via GitHub Desktop, Supabase Auth user, Cashfree/PayPal/Resend keys, real product media, final brand/domain, Search Console, usage alerts).

@@ -145,6 +145,7 @@ export default function AboutExperience() {
                   src={EDITORIAL_MEDIA.aboutWear}
                   alt="Editorial lookbook featuring oval lab-grown diamond solitaire ring, eternity band, and 14K gold tennis bracelet"
                   fill
+                  priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   transformWidth={1100}
                   className="object-cover"

@@ -1359,6 +1359,9 @@ export function ProductConfigurator({
           onClick={() => setIsSizeGuideOpen(false)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="find-size-modal-title"
             className="bg-pure-white border border-border-pearl shadow-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative"
             onClick={(e) => e.stopPropagation()}
           >
@@ -1374,7 +1377,10 @@ export function ProductConfigurator({
             <span className="font-inter text-[10px] font-semibold uppercase tracking-[2px] text-plum-noir block mb-1">
               US &amp; Canada Standard Sizing
             </span>
-            <h2 className="font-cormorant text-3xl text-ink mb-2">
+            <h2
+              id="find-size-modal-title"
+              className="font-cormorant text-3xl text-ink mb-2"
+            >
               Find Your Ring Size
             </h2>
             <p className="font-inter text-[12.5px] text-muted leading-relaxed mb-5">

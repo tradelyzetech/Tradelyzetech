@@ -52,6 +52,13 @@
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
+select.appearance-none {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
 /* Custom subtle scrollbar utility (ported from Bhavnagar-Ecom in Option 4 Plum Noir) */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;

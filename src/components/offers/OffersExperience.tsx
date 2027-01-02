@@ -513,7 +513,7 @@ export default function OffersExperience({
                   </div>
 
                   {/* Offer Budget Quick-Pills */}
-                  <div className="hidden md:flex items-center gap-1.5 pl-3 border-l border-border-pearl">
+                  <div className="flex flex-wrap items-center gap-1.5 md:pl-3 md:border-l border-border-pearl">
                     <span className="font-inter text-[10px] uppercase tracking-[1.4px] text-muted mr-1">
                       Budget:
                     </span>
